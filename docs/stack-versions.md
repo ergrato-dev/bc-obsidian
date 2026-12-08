@@ -14,6 +14,8 @@ Versiones fijadas para todo el bootcamp. Cada una tiene **7 días o más** desde
 | git | 2.43 (Ubuntu 24.04) | Laboratorio, tu equipo | |
 | Dataview (community plugin) | **0.5.68** (2025-03-15) | Vault, desde la semana 09 | La última es 0.5.70. Se instala con `scripts/instalar-plugin.sh`, que comprueba los hashes de abajo |
 | Templater (community plugin, id `templater-obsidian`) | **2.26.0** (2026-10-11) | Vault, desde la semana 10 | La última es 2.27.0. Mismo script e igual comprobación de hashes |
+| Tasks (community plugin, id `obsidian-tasks-plugin`) | **8.6.0** (2026-10-16) | Vault, desde la semana 11 | La última es 8.7.0. Mismo script e igual comprobación de hashes |
+| QuickAdd (community plugin, id `quickadd`) | **2.33.3** (2026-11-17) | Vault, desde la semana 11 | La última es 2.34.1. Mismo script e igual comprobación de hashes |
 
 Herramientas que entran en semanas posteriores (se fijan al escribir esas semanas, con la misma regla): Node.js y **pnpm** (nunca npm) para Quartz y el desarrollo de plugins; CouchDB para Self-hosted LiveSync; **PostgreSQL** (nunca MySQL) y FastAPI con uv para la integración de la semana 15.
 
@@ -29,6 +31,12 @@ Herramientas que entran en semanas posteriores (se fijan al escribir esas semana
 | templater-obsidian 2.26.0 | `main.js` | `0acd45cfdb3a7337e2bef511699bc1f819dc64645ad3480df33579d42d2dcbaa` |
 | templater-obsidian 2.26.0 | `manifest.json` | `91c9fa8510082fffa0b3d022aac4986e3b392295b1126e847ead7ed7289169b8` |
 | templater-obsidian 2.26.0 | `styles.css` | `67a6dd2d1d6dedca1287c334ca884ec4196433f71ca47388a0bd3eac14cf8b5f` |
+| obsidian-tasks-plugin 8.6.0 | `main.js` | `500f8106d05ddb483bbfec135cac7948022bf6ba7386d1851b28f4d087866e8f` |
+| obsidian-tasks-plugin 8.6.0 | `manifest.json` | `2efc88df9e973247360d486b420791c266c8824516919303b948d0192e159127` |
+| obsidian-tasks-plugin 8.6.0 | `styles.css` | `d70d8ebd41fc23bfd5d59873b1a93ed9554b154546a3e637bd4e042e62d1cf23` |
+| quickadd 2.33.3 | `main.js` | `4bd82a3b4c1016383e322c2a0f7d012956125101cb74ac71db22802bb43c2567` |
+| quickadd 2.33.3 | `manifest.json` | `c045df3bf9601eef8a8f84335f65cd5c424cecee61ac3b3819f994a9a3aece6c` |
+| quickadd 2.33.3 | `styles.css` | `349a2972e2e274fbe6293a4479200114c5057a148c8f3edf3716d437ff89d39e` |
 
 Para fijar otra versión: descarga sus tres archivos, calcula los hashes con `sha256sum` y actualiza esta tabla y el script a la vez.
 
@@ -42,6 +50,8 @@ gh api repos/astral-sh/uv/releases --jq '.[] | "\(.tag_name) \(.published_at)"' 
 # Community plugins de Obsidian
 gh api repos/SilentVoid13/Templater/releases --jq '.[] | "\(.tag_name) \(.published_at)"' | head
 gh api repos/blacksmithgu/obsidian-dataview/releases --jq '.[] | "\(.tag_name) \(.published_at)"' | head
+gh api repos/obsidian-tasks-group/obsidian-tasks/releases --jq '.[] | "\(.tag_name) \(.published_at)"' | head
+gh api repos/chhoumann/quickadd/releases --jq '.[] | "\(.tag_name) \(.published_at)"' | head
 # Paquetes de PyPI
 curl -s https://pypi.org/pypi/pyyaml/json | jq -r '.releases | to_entries[] | "\(.key) \(.value[0].upload_time)"' | tail
 ```

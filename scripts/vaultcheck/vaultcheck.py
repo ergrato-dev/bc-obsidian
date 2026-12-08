@@ -7,6 +7,7 @@ por nombre de archivo en cualquier carpeta, o por ruta si el enlace la trae.
 Uso: python vaultcheck.py <subcomando> VAULT [args]  (lista: --help)
      python vaultcheck.py yaml ARCHIVO...  (un .base como JSON, para jq)
      python vaultcheck.py blocks VAULT --lang dataview  (consultas, para jq -s)
+     python vaultcheck.py tasks VAULT --filter "#task"  (tareas, para jq -s)
 Salida: 0 si la condicion se cumple, 1 si no, 2 por uso incorrecto.
 """
 
@@ -15,6 +16,7 @@ import json
 import re
 import sys
 import unicodedata
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -38,6 +40,22 @@ CODE_BLOCK = re.compile(r"^(```|~~~)[ \t]*([^\s`]*)[^\n]*\n(.*?)^\1", re.M | re.
 # elemento de lista) y "[clave:: valor]" o "(clave:: valor)" dentro del texto.
 FIELD_LINE = re.compile(r"^[ \t]*(?:[-*+][ \t]+(?:\[.\][ \t]+)?)?(?:\*\*|__)?([^\s:*_\[\]()][^:*\[\]()\n]*?)(?:\*\*|__)?::", re.M)
 FIELD_BRACKET = re.compile(r"[\[(]([^\s:\[\]()][^:\[\]()\n]*?)::")
+TASK = re.compile(r"^[ \t>]*(?:[-*+]|\d+[.)])[ \t]+\[(.)\][ \t]+(.*)$")
+# Campos del formato emoji de Tasks. Como el plugin, solo cuentan al final de
+# la linea: "📅 2026-12-10 para Jupiter" deja la tarea sin fecha.
+TASK_FIELDS = [
+    ("priority", re.compile(r"\s*(🔺|⏫|🔼|🔽|⏬)\ufe0f?$")),
+    ("start", re.compile(r"\s*🛫\ufe0f? *(\d{4}-\d{2}-\d{2})$")),
+    ("created", re.compile(r"\s*➕\ufe0f? *(\d{4}-\d{2}-\d{2})$")),
+    ("scheduled", re.compile(r"\s*(?:⏳|⌛)\ufe0f? *(\d{4}-\d{2}-\d{2})$")),
+    ("due", re.compile(r"\s*(?:📅|📆|🗓)\ufe0f? *(\d{4}-\d{2}-\d{2})$")),
+    ("done", re.compile(r"\s*✅\ufe0f? *(\d{4}-\d{2}-\d{2})$")),
+    ("cancelled", re.compile(r"\s*❌\ufe0f? *(\d{4}-\d{2}-\d{2})$")),
+    ("recurrence", re.compile(r"\s*🔁\ufe0f? *([a-zA-Z0-9, !]+)$")),
+    ("tag", re.compile(r"\s*(#[^\s#]+)$")),
+    ("block", re.compile(r"\s*\^([A-Za-z0-9-]+)$")),
+]
+PRIORITY = {"🔺": "highest", "⏫": "high", "🔼": "medium", "🔽": "low", "⏬": "lowest"}
 
 
 def norm(s: str) -> str:
@@ -297,6 +315,55 @@ def cmd_blocks(v: Vault, a):
     return 0
 
 
+def blank(m) -> str:
+    return "\n" * m.group(0).count("\n")
+
+
+def parse_task(text: str) -> dict:
+    """Separa los campos de Tasks del final de la descripcion, del ultimo al primero."""
+    task, rest = {}, text.rstrip()
+    while True:
+        for key, rx in TASK_FIELDS:
+            m = rx.search(rest)
+            if m:
+                if key == "priority":
+                    task[key] = PRIORITY[m.group(1)]
+                elif key not in ("tag", "block"):
+                    task[key] = m.group(1).strip()
+                rest = rest[:m.start()]
+                break
+        else:
+            return task
+
+
+def cmd_tasks(v: Vault, a):
+    # Una linea JSON por casilla - [ ]: los checks cuentan tareas y fechas con
+    # jq -s. Con --filter, solo las que contienen el filtro global de Tasks.
+    for n in v.notes:
+        if not in_folder(v, n, a.folder):
+            continue
+        text = v.raw(n)
+        for rx in (FRONTMATTER, FENCE, COMMENT):
+            text = rx.sub(blank, text)
+        for i, line in enumerate(text.split("\n"), 1):
+            m = TASK.match(line)
+            if not m or (a.filter and a.filter not in m.group(2)):
+                continue
+            task = {"file": v.rel(n), "line": i, "status": m.group(1), "text": m.group(2)}
+            task.update(parse_task(m.group(2)))
+            bad = []
+            for key in ("start", "created", "scheduled", "due", "done", "cancelled"):
+                if key in task:
+                    try:
+                        date.fromisoformat(task[key])
+                    except ValueError:
+                        bad.append(key)
+            if bad:
+                task["invalid"] = bad
+            print(json.dumps(task, ensure_ascii=False))
+    return 0
+
+
 def cmd_fields(v: Vault, a):
     # body() ya quita codigo y comentarios: un campo dentro de `...` no cuenta,
     # igual que en Dataview.
@@ -340,6 +407,9 @@ def main(argv=None) -> int:
     add("tags", cmd_tags, "tags del vault o de una nota").add_argument("--note")
     s = add("blocks", cmd_blocks, "bloques de codigo como JSON, uno por linea")
     s.add_argument("--lang")
+    s.add_argument("--folder")
+    s = add("tasks", cmd_tasks, "tareas (- [ ]) con sus campos de Tasks como JSON, una por linea")
+    s.add_argument("--filter", help="filtro global de Tasks, p. ej. #task")
     s.add_argument("--folder")
     add("fields", cmd_fields, "campos inline de Dataview (clave:: valor)").add_argument("--folder")
     s = sub.add_parser("yaml", help="imprime cada archivo YAML (.base) como JSON")

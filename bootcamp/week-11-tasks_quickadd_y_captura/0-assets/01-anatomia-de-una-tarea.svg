@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img">
+<title>Anatomía de una tarea de Tasks: casilla, filtro global, descripción con enlaces y, al final de la línea, los campos con emoji: prioridad, fecha límite y fecha de cierre. Un campo seguido de más texto deja de ser un campo</title>
+<rect width="900" height="360" fill="#0d1117"/>
+<text x="40" y="44" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Una tarea es una línea de una nota</text>
+<rect x="40" y="70" width="820" height="56" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="60" y="105" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#f0f6fc">- [x] #task Ver los anillos de [[Saturno]] ⏫ 📅 2026-12-09 ✅ 2026-12-08</text>
+<line x1="75" y1="132" x2="75" y2="190" stroke="#58a6ff" stroke-width="2"/>
+<line x1="125" y1="132" x2="125" y2="250" stroke="#a882ff" stroke-width="2"/>
+<line x1="300" y1="132" x2="300" y2="190" stroke="#58a6ff" stroke-width="2"/>
+<line x1="500" y1="132" x2="500" y2="250" stroke="#f78166" stroke-width="2"/>
+<line x1="590" y1="132" x2="590" y2="190" stroke="#f78166" stroke-width="2"/>
+<line x1="740" y1="132" x2="740" y2="250" stroke="#3fb950" stroke-width="2"/>
+<text x="75" y="210" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#58a6ff" text-anchor="middle">casilla</text>
+<text x="75" y="228" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">[ ] abierta, [x] hecha</text>
+<text x="300" y="210" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#58a6ff" text-anchor="middle">descripción</text>
+<text x="300" y="228" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">texto y [[enlaces]]</text>
+<text x="590" y="210" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#f78166" text-anchor="middle">prioridad</text>
+<text x="590" y="228" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">⏫ alta, 🔼 media, 🔽 baja</text>
+<text x="125" y="270" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#a882ff" text-anchor="middle">filtro global</text>
+<text x="125" y="288" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">#task: sin él no es tarea de Tasks</text>
+<text x="500" y="270" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#f78166" text-anchor="middle">📅 fecha límite</text>
+<text x="500" y="288" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">AAAA-MM-DD</text>
+<text x="740" y="270" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#3fb950" text-anchor="middle">✅ fecha de cierre</text>
+<text x="740" y="288" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">la escribe Tasks al marcar</text>
+<rect x="40" y="308" width="820" height="36" rx="8" fill="#161b22" stroke="#e3b341"/>
+<text x="60" y="331" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#e3b341">Los campos solo cuentan al final de la línea: «📅 2026-12-09 para Júpiter» deja la tarea sin fecha.</text>
+</svg>

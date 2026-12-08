@@ -1,0 +1,9 @@
+{
+  "globalFilter": "#task",
+  "removeGlobalFilter": false,
+  "taskFormat": "tasksPluginEmoji",
+  "setCreatedDate": false,
+  "setDoneDate": true,
+  "setCancelledDate": true,
+  "recurrenceOnNextLine": false
+}

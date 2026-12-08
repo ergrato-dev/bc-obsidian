@@ -56,6 +56,7 @@ Función disponible en todo `cmd` y comando del laboratorio (`docker compose run
 | `yaml ARCHIVO...` | todos son YAML válido | cada archivo como JSON, para leerlo con `jq` (los `.base`) |
 | `blocks VAULT [--lang L] [--folder F]` | siempre | un JSON por línea por cada bloque de código (`file`, `lang`, `code`), para `jq -s` |
 | `fields VAULT [--folder F]` | hay al menos un campo inline | `nota<TAB>clave` por cada campo inline de Dataview (`clave:: valor`) |
+| `tasks VAULT [--filter F] [--folder D]` | siempre | un JSON por línea por cada casilla `- [ ]` fuera de bloques de código (`file`, `line`, `status`, `text` y los campos de Tasks que reconoce al final de la línea: `due`, `scheduled`, `start`, `created`, `done`, `cancelled`, `recurrence`, `priority`; `invalid` lista las fechas imposibles). Con `--filter`, solo las que contienen el filtro global |
 
 Para los JSON de `.obsidian/` y los `.canvas` se usa `jq` directamente; los `.base` pasan antes por `vaultcheck yaml`.
 

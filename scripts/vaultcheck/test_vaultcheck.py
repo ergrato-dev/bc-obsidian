@@ -1,5 +1,6 @@
 """Prueba minima de vaultcheck: uv run --project scripts/vaultcheck python -m unittest"""
 
+import json
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -68,6 +69,24 @@ class VaultcheckTest(unittest.TestCase):
         self.assertEqual((code, out), (0, '{"file": "Panel.md", "lang": "dataview", "code": "LIST FROM \\"sub\\"\\n"}'))
         self.assertEqual(run("fields", self.v), (0, "Panel.md\tRating\nPanel.md\tdue"))
         self.assertEqual(run("fields", self.v, "--folder", "sub")[0], 1)
+
+    def test_tasks(self):
+        Path(self.v, "T.md").write_text(
+            "- [ ] #task Filtro 📅 2026-12-10 ⏫\n"
+            "- [x] #task Hecha ✅ 2026-12-01 🔁 every week\n"
+            "- [ ] #task Fecha 📅 2026-12-10 para luego\n"
+            "- [ ] #task Mala 📅 2026-13-01\n"
+            "- [ ] sin filtro 📅 2026-12-10\n"
+            "```md\n- [ ] #task en codigo\n```\n",
+            encoding="utf-8")
+        code, out = run("tasks", self.v, "--filter", "#task")
+        rows = [json.loads(l) for l in out.splitlines()]
+        self.assertEqual(code, 0)
+        self.assertEqual(len(rows), 4)
+        self.assertEqual((rows[0]["due"], rows[0]["priority"], rows[0]["line"]), ("2026-12-10", "high", 1))
+        self.assertEqual((rows[1]["status"], rows[1]["done"], rows[1]["recurrence"]), ("x", "2026-12-01", "every week"))
+        self.assertNotIn("due", rows[2])
+        self.assertEqual(rows[3]["invalid"], ["due"])
 
 
 if __name__ == "__main__":

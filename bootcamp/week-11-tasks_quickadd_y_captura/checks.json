@@ -1,0 +1,132 @@
+{
+  "semana": "11",
+  "titulo": "Tasks, QuickAdd y captura",
+  "checks": [
+    {
+      "id": "home-copiado",
+      "descripcion": "Home.md viene de la semana 10, sin marcadores TODO",
+      "cmd": "test -f {proyecto}/Home.md && ! grep -q TODO {proyecto}/Home.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "plugins-anteriores",
+      "descripcion": "Dataview 0.5.68 y Templater 2.26.0 siguen instalados",
+      "cmd": "jq -e '.version == \"0.5.68\"' {proyecto}/.obsidian/plugins/dataview/manifest.json && jq -e '.version == \"2.26.0\"' {proyecto}/.obsidian/plugins/templater-obsidian/manifest.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "tasks-version",
+      "descripcion": "Tasks instalado en .obsidian/plugins/obsidian-tasks-plugin/ con la versión fijada 8.6.0",
+      "cmd": "jq -e '.id == \"obsidian-tasks-plugin\" and .version == \"8.6.0\"' {proyecto}/.obsidian/plugins/obsidian-tasks-plugin/manifest.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "quickadd-version",
+      "descripcion": "QuickAdd instalado en .obsidian/plugins/quickadd/ con la versión fijada 2.33.3",
+      "cmd": "jq -e '.id == \"quickadd\" and .version == \"2.33.3\"' {proyecto}/.obsidian/plugins/quickadd/manifest.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "plugins-activos",
+      "descripcion": "Los cuatro plugins están activados en community-plugins.json",
+      "cmd": "jq -e 'index(\"dataview\") and index(\"templater-obsidian\") and index(\"obsidian-tasks-plugin\") and index(\"quickadd\")' {proyecto}/.obsidian/community-plugins.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "filtro-global",
+      "descripcion": "Tasks tiene un tag como filtro global (Global task filter)",
+      "cmd": "jq -e '(.globalFilter // \"\") | test(\"^#[^\\\\s#]+$\")' {proyecto}/.obsidian/plugins/obsidian-tasks-plugin/data.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "diez-tareas",
+      "descripcion": "Hay al menos 10 tareas con el filtro global",
+      "cmd": "g=$(jq -r '.globalFilter // empty' {proyecto}/.obsidian/plugins/obsidian-tasks-plugin/data.json) && test -n \"$g\" && vaultcheck tasks {proyecto} --filter \"$g\" | jq -e -s 'length >= 10'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "tareas-con-fecha",
+      "descripcion": "Al menos 4 tareas tienen fecha límite (📅) que Tasks reconoce",
+      "cmd": "g=$(jq -r '.globalFilter // empty' {proyecto}/.obsidian/plugins/obsidian-tasks-plugin/data.json) && test -n \"$g\" && vaultcheck tasks {proyecto} --filter \"$g\" | jq -e -s 'map(select(.due)) | length >= 4'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "fechas-validas",
+      "descripcion": "Ninguna tarea tiene una fecha imposible",
+      "cmd": "g=$(jq -r '.globalFilter // empty' {proyecto}/.obsidian/plugins/obsidian-tasks-plugin/data.json) && test -n \"$g\" && vaultcheck tasks {proyecto} --filter \"$g\" | jq -e -s 'length > 0 and all(.[]; .invalid == null)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "tarea-recurrente",
+      "descripcion": "Al menos una tarea se repite (🔁)",
+      "cmd": "g=$(jq -r '.globalFilter // empty' {proyecto}/.obsidian/plugins/obsidian-tasks-plugin/data.json) && test -n \"$g\" && vaultcheck tasks {proyecto} --filter \"$g\" | jq -e -s 'any(.[]; .recurrence)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "hechas-con-fecha",
+      "descripcion": "Al menos 2 tareas hechas, todas con fecha de cierre (✅)",
+      "cmd": "g=$(jq -r '.globalFilter // empty' {proyecto}/.obsidian/plugins/obsidian-tasks-plugin/data.json) && test -n \"$g\" && vaultcheck tasks {proyecto} --filter \"$g\" | jq -e -s 'map(select(.status == \"x\" or .status == \"X\")) | length >= 2 and all(.[]; .done)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "consultas-tasks",
+      "descripcion": "Una nota de maps/ tiene al menos 2 consultas tasks",
+      "cmd": "vaultcheck blocks {proyecto} --lang tasks --folder maps | jq -e -s 'group_by(.file) | any(length >= 2)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "consulta-agrupada",
+      "descripcion": "Una consulta tasks muestra las pendientes (not done) agrupadas (group by)",
+      "cmd": "vaultcheck blocks {proyecto} --lang tasks | jq -e -s 'any(.[]; (.code | split(\"\\n\") | map(gsub(\"^\\\\s+|\\\\s+$\"; \"\"))) as $l | ($l | index(\"not done\") != null) and ($l | any(startswith(\"group by \"))))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "captura-comando",
+      "descripcion": "QuickAdd tiene una captura (Capture) disponible como comando",
+      "cmd": "jq -e '[.. | objects | select(.type? == \"Capture\" and .command == true)] | length >= 1' {proyecto}/.obsidian/plugins/quickadd/data.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "captura-tarea",
+      "descripcion": "Una captura escribe una tarea con el filtro global de Tasks",
+      "cmd": "g=$(jq -r '.globalFilter // empty' {proyecto}/.obsidian/plugins/obsidian-tasks-plugin/data.json) && test -n \"$g\" && jq -e --arg g \"$g\" '[.. | objects | select(.type? == \"Capture\" and .task == true and .format.enabled == true and (.format.format | contains($g)))] | length >= 1' {proyecto}/.obsidian/plugins/quickadd/data.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "plantilla-quickadd",
+      "descripcion": "QuickAdd crea notas desde una plantilla que existe (Template), disponible como comando",
+      "cmd": "jq -r '.. | objects | select(.type? == \"Template\" and .command == true) | .templatePath' {proyecto}/.obsidian/plugins/quickadd/data.json | grep -q . && jq -r '.. | objects | select(.type? == \"Template\" and .command == true) | .templatePath' {proyecto}/.obsidian/plugins/quickadd/data.json | while IFS= read -r t; do test -f \"{proyecto}/$t\" || exit 1; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 8"
+    },
+    {
+      "id": "veintiuna-notas",
+      "descripcion": "domain/ tiene al menos 21 notas con type, status y created",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 21 && vaultcheck require-props {proyecto} --folder domain --keys type,status,created",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 9"
+    },
+    {
+      "id": "sin-enlaces-rotos",
+      "descripcion": "Ningún enlace interno roto, tampoco a encabezados ni bloques",
+      "cmd": "test -f {proyecto}/.obsidian/plugins/quickadd/manifest.json && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 10"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "choices": [
+    {
+      "id": "7d1f0a52-3c4e-4b8a-9f61-2a5e8c0d4b11",
+      "name": "Anotar en el diario",
+      "type": "Capture",
+      "command": true,
+      "captureToActiveFile": false,
+      "captureToCanvasNodeId": "",
+      "activeFileWritePosition": "cursor",
+      "prepend": false,
+      "appendLink": false,
+      "copyLinkToClipboard": false,
+      "openFile": false,
+      "newLineCapture": {
+        "enabled": false,
+        "direction": "below"
+      },
+      "insertBefore": {
+        "enabled": false,
+        "before": "",
+        "createIfNotFound": false,
+        "createIfNotFoundLocation": "top"
+      },
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "templater": {
+        "afterCapture": "none"
+      },
+      "captureTo": "journal/{{DATE:YYYY-MM-DD}}.md",
+      "createFileIfItDoesntExist": {
+        "enabled": true,
+        "createWithTemplate": true,
+        "template": "templates/Daily.md"
+      },
+      "format": {
+        "enabled": true,
+        "format": "- {{VALUE}} ({{DATE:HH:mm}})"
+      },
+      "task": false,
+      "insertAfter": {
+        "enabled": true,
+        "after": "## Aprendí",
+        "insertAtEnd": true,
+        "considerSubsections": false,
+        "createIfNotFound": true,
+        "createIfNotFoundLocation": "top",
+        "inline": false,
+        "replaceExisting": false,
+        "blankLineAfterMatchMode": "auto",
+        "promptHeading": false
+      }
+    },
+    {
+      "id": "b3a9e6c4-1d2f-4e7a-8c05-6f4d2b9a1e73",
+      "name": "Nueva tarea",
+      "type": "Capture",
+      "command": true,
+      "captureToActiveFile": false,
+      "captureToCanvasNodeId": "",
+      "activeFileWritePosition": "cursor",
+      "prepend": false,
+      "appendLink": false,
+      "copyLinkToClipboard": false,
+      "openFile": false,
+      "newLineCapture": {
+        "enabled": false,
+        "direction": "below"
+      },
+      "insertBefore": {
+        "enabled": false,
+        "before": "",
+        "createIfNotFound": false,
+        "createIfNotFoundLocation": "top"
+      },
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "templater": {
+        "afterCapture": "none"
+      },
+      "captureTo": "journal/{{DATE:YYYY-MM-DD}}.md",
+      "createFileIfItDoesntExist": {
+        "enabled": true,
+        "createWithTemplate": true,
+        "template": "templates/Daily.md"
+      },
+      "format": {
+        "enabled": true,
+        "format": "#task {{VALUE}} 📅 {{VDATE:fecha límite,YYYY-MM-DD}}"
+      },
+      "task": true,
+      "insertAfter": {
+        "enabled": true,
+        "after": "## Tareas",
+        "insertAtEnd": true,
+        "considerSubsections": false,
+        "createIfNotFound": true,
+        "createIfNotFoundLocation": "top",
+        "inline": false,
+        "replaceExisting": false,
+        "blankLineAfterMatchMode": "auto",
+        "promptHeading": false
+      }
+    },
+    {
+      "id": "e5c2d8f1-9a4b-4c3e-a7d6-0b8f1e2c5a94",
+      "name": "Nuevo objeto",
+      "type": "Template",
+      "command": true,
+      "templatePath": "templates/Object.md",
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "domain"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "fileNameFormat": {
+        "enabled": false,
+        "format": ""
+      },
+      "appendLink": false,
+      "copyLinkToClipboard": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    }
+  ],
+  "inputPrompt": "single-line",
+  "persistInputPromptDrafts": true,
+  "useSelectionAsCaptureValue": true,
+  "devMode": false,
+  "templateFolderPaths": [],
+  "announceUpdates": "major",
+  "version": "2.33.3",
+  "globalVariables": {},
+  "onePageInputEnabled": false,
+  "disableOnlineFeatures": true,
+  "enableUriCallbacks": false,
+  "enableRibbonIcon": false,
+  "showCaptureNotification": true,
+  "showInputCancellationNotification": false,
+  "enableTemplatePropertyTypes": false,
+  "showDateCalendar": true
+}

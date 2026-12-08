@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img">
+<title>Flujo de captura: una idea o una tarea entra por un comando de QuickAdd y cae en la daily note, en inbox o en domain; Tasks la reúne en una consulta de maps/Tareas; en la revisión semanal se procesa y se marca hecha</title>
+<rect width="900" height="400" fill="#0d1117"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker></defs>
+<text x="40" y="44" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Capturar rápido, procesar con calma</text>
+<rect x="40" y="160" width="150" height="70" rx="8" fill="#161b22" stroke="#f78166"/>
+<text x="115" y="191" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc" text-anchor="middle">Ctrl+P</text>
+<text x="115" y="211" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">comando de QuickAdd</text>
+<line x1="190" y1="195" x2="280" y2="100" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/><line x1="190" y1="195" x2="280" y2="195" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/><line x1="190" y1="195" x2="280" y2="290" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+<rect x="280" y="70" width="230" height="60" rx="8" fill="#161b22" stroke="#a882ff"/>
+<text x="395" y="96" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc" text-anchor="middle">Anotar en el diario</text>
+<text x="395" y="116" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">línea en ## Aprendí de la daily</text>
+<rect x="280" y="165" width="230" height="60" rx="8" fill="#161b22" stroke="#a882ff"/>
+<text x="395" y="191" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc" text-anchor="middle">Nueva tarea</text>
+<text x="395" y="211" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">#task + 📅 en ## Tareas de la daily</text>
+<rect x="280" y="260" width="230" height="60" rx="8" fill="#161b22" stroke="#a882ff"/>
+<text x="395" y="286" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc" text-anchor="middle">Nuevo objeto</text>
+<text x="395" y="306" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">nota en domain/ con la plantilla Object</text>
+<line x1="510" y1="100" x2="600" y2="185" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/><line x1="510" y1="195" x2="600" y2="195" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/><line x1="510" y1="290" x2="600" y2="215" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+<rect x="600" y="150" width="260" height="90" rx="8" fill="#161b22" stroke="#58a6ff"/>
+<text x="730" y="191" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc" text-anchor="middle">maps/Tareas</text>
+<text x="730" y="211" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">consultas de Tasks: por nota, por fecha</text>
+<line x1="730" y1="240" x2="730" y2="300" stroke="#3fb950" stroke-width="2" marker-end="url(#a)"/>
+<rect x="600" y="305" width="260" height="60" rx="8" fill="#161b22" stroke="#3fb950"/>
+<text x="730" y="331" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc" text-anchor="middle">Revisión semanal</text>
+<text x="730" y="351" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">procesar, marcar ✅, borrar</text>
+</svg>

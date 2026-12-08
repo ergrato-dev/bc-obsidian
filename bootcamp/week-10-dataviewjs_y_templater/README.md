@@ -70,6 +70,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 09 — Community plugins y Dataview](../week-09-community_plugins_y_dataview/README.md) | **Semana 10 — DataviewJS y Templater** | Semana 11 — Tasks, QuickAdd y captura |
+| [← Semana 09 — Community plugins y Dataview](../week-09-community_plugins_y_dataview/README.md) | **Semana 10 — DataviewJS y Templater** | [Semana 11 — Tasks, QuickAdd y captura →](../week-11-tasks_quickadd_y_captura/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)

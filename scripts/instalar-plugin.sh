@@ -40,8 +40,22 @@ case "$plugin" in
 91c9fa8510082fffa0b3d022aac4986e3b392295b1126e847ead7ed7289169b8  manifest.json
 67a6dd2d1d6dedca1287c334ca884ec4196433f71ca47388a0bd3eac14cf8b5f  styles.css"
     ;;
+  obsidian-tasks-plugin)
+    repo=obsidian-tasks-group/obsidian-tasks
+    version=8.6.0
+    hashes="500f8106d05ddb483bbfec135cac7948022bf6ba7386d1851b28f4d087866e8f  main.js
+2efc88df9e973247360d486b420791c266c8824516919303b948d0192e159127  manifest.json
+d70d8ebd41fc23bfd5d59873b1a93ed9554b154546a3e637bd4e042e62d1cf23  styles.css"
+    ;;
+  quickadd)
+    repo=chhoumann/quickadd
+    version=2.33.3
+    hashes="4bd82a3b4c1016383e322c2a0f7d012956125101cb74ac71db22802bb43c2567  main.js
+c045df3bf9601eef8a8f84335f65cd5c424cecee61ac3b3819f994a9a3aece6c  manifest.json
+349a2972e2e274fbe6293a4479200114c5057a148c8f3edf3716d437ff89d39e  styles.css"
+    ;;
   *)
-    echo "plugin desconocido: $plugin (disponibles: dataview, templater-obsidian)" >&2
+    echo "plugin desconocido: $plugin (disponibles: dataview, templater-obsidian, obsidian-tasks-plugin, quickadd)" >&2
     exit 2
     ;;
 esac
