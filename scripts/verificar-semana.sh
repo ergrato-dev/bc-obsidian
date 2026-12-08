@@ -145,11 +145,17 @@ verificar_semana() {
   echo "Semana $semana — $(jq -r '.titulo' "$archivo")"
   echo
 
-  local total=0 pasados=0
-  local _id descripcion cmd asercion pista codigo salida
+  local total pasados=0 i descripcion cmd asercion pista codigo salida
+  total=$(jq '.checks | length' "$archivo")
 
-  while IFS=$'\t' read -r _id descripcion cmd asercion pista; do
-    total=$(( total + 1 ))
+  # Un jq por campo y no @tsv: @tsv duplica las barras invertidas y cambiaria
+  # el significado de las regex de los checks.
+  for (( i = 0; i < total; i++ )); do
+    campo() { jq -r ".checks[$i].$1" "$archivo"; }
+    descripcion=$(campo descripcion)
+    cmd=$(campo cmd)
+    asercion=$(campo assert)
+    pista=$(campo pista)
 
     # Los marcadores dejan el checks.json independiente de rutas y plataforma.
     cmd=${cmd//\{semana\}/$dir}
@@ -168,7 +174,7 @@ verificar_semana() {
       printf '  \033[0;31m❌\033[0m %s\n' "$descripcion"
       printf '     \033[0;90mpista: %s\033[0m\n' "$pista"
     fi
-  done < <(jq -r '.checks[] | [.id, .descripcion, .cmd, .assert, .pista] | @tsv' "$archivo")
+  done
 
   echo
   if (( pasados == total )); then

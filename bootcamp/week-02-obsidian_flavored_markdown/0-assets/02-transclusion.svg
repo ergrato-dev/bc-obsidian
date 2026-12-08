@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img">
+  <title>Transclusión: la nota Plan de observación contiene el embed de la sección Qué buscar de la nota Luna y muestra ese texto; el texto solo existe en Luna.md</title>
+  <rect width="800" height="360" fill="#0d1117"/>
+  <text x="400" y="32" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600">Un texto, un archivo, varios lugares</text>
+  <rect x="30" y="60" width="330" height="250" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="50" y="90" fill="#a882ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Luna.md</text>
+  <text x="50" y="125" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14"># Luna</text>
+  <text x="50" y="150" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">Único satélite natural…</text>
+  <rect x="42" y="168" width="306" height="104" rx="6" fill="#1f1a2e" stroke="#a882ff" stroke-dasharray="5 4"/>
+  <text x="54" y="192" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">## Qué buscar</text>
+  <text x="54" y="217" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">- Mares</text>
+  <text x="54" y="239" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">- Cráteres Tycho y Copérnico</text>
+  <text x="54" y="261" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">- Cadenas montañosas</text>
+  <rect x="440" y="60" width="330" height="250" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="460" y="90" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Plan de observación.md</text>
+  <text x="460" y="125" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Esta noche, la Luna:</text>
+  <text x="460" y="150" fill="#f78166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">![[Luna#Qué buscar]]</text>
+  <rect x="452" y="168" width="306" height="104" rx="6" fill="#1f1a2e" stroke="#a882ff" stroke-dasharray="5 4"/>
+  <text x="464" y="192" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Qué buscar</text>
+  <text x="464" y="217" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">• Mares</text>
+  <text x="464" y="239" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">• Cráteres Tycho y Copérnico</text>
+  <text x="464" y="261" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">• Cadenas montañosas</text>
+  <g stroke="#a882ff" stroke-width="2" fill="#a882ff">
+    <line x1="348" y1="220" x2="444" y2="220"/><polygon points="444,214 454,220 444,226"/>
+  </g>
+  <text x="400" y="210" text-anchor="middle" fill="#a882ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">se muestra</text>
+  <text x="400" y="340" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Editas Luna.md y el plan muestra el cambio: el embed no copia, apunta</text>
+</svg>

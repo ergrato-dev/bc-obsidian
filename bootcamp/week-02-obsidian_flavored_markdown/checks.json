@@ -1,0 +1,97 @@
+{
+  "semana": "02",
+  "titulo": "Obsidian Flavored Markdown",
+  "checks": [
+    {
+      "id": "home-copiado",
+      "descripcion": "Home.md viene de la semana 01, sin marcadores TODO",
+      "cmd": "test -f {proyecto}/Home.md && ! grep -q TODO {proyecto}/Home.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "cinco-notas",
+      "descripcion": "domain/ tiene al menos 5 notas",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 5",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "callouts",
+      "descripcion": "Las notas del dominio tienen al menos 3 callouts",
+      "cmd": "test \"$(cat {proyecto}/domain/*.md | grep -cE '^(> )*> \\[![A-Za-z-]+\\]')\" -ge 3",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "tipos-de-callout",
+      "descripcion": "Los callouts usan al menos 2 tipos distintos",
+      "cmd": "test \"$(cat {proyecto}/domain/*.md | grep -oE '^(> )*> \\[![A-Za-z-]+\\]' | tr 'A-Z' 'a-z' | sed 's/^[> ]*//' | sort -u | wc -l)\" -ge 2",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "callout-plegable",
+      "descripcion": "Hay al menos un callout plegable",
+      "cmd": "cat {proyecto}/domain/*.md | grep -qE '^(> )*> \\[![A-Za-z-]+\\][+-]'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "embed-de-seccion",
+      "descripcion": "Una nota incrusta una sección de otra con ![[Nota#Encabezado]]",
+      "cmd": "cat {proyecto}/domain/*.md | grep -qE '!\\[\\[[^]#|]+#[^]^|][^]|]*(\\|[^]]*)?\\]\\]'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "imagen-en-attachments",
+      "descripcion": "Una imagen de attachments/ está incrustada en una nota",
+      "cmd": "ls {proyecto}/attachments | grep -qiE '\\.(png|jpe?g|gif|webp|svg|avif)$' && cat {proyecto}/domain/*.md | grep -qiE '!\\[\\[[^]|]+\\.(png|jpe?g|gif|webp|svg|avif)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "tabla",
+      "descripcion": "Hay al menos una tabla",
+      "cmd": "cat {proyecto}/domain/*.md | grep -qE '^\\|( *:?-+:? *\\|)+ *$'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "footnote",
+      "descripcion": "Hay al menos una footnote con su definición",
+      "cmd": "cat {proyecto}/domain/*.md | grep -qE '^\\[\\^[^]]+\\]:'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "formula",
+      "descripcion": "Hay al menos una fórmula LaTeX",
+      "cmd": "cat {proyecto}/domain/*.md | grep -qE '\\$[^$ ][^$]*\\$'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "mermaid",
+      "descripcion": "Hay al menos un diagrama Mermaid",
+      "cmd": "cat {proyecto}/domain/*.md | grep -qE '^```mermaid'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "comentario",
+      "descripcion": "Hay al menos un comentario %% %%",
+      "cmd": "cat {proyecto}/domain/*.md | grep -q '%%'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "sin-enlaces-rotos",
+      "descripcion": "Ningún enlace ni embed apunta a una nota, sección o archivo inexistente",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 5 && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 8"
+    }
+  ]
+}

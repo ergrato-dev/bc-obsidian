@@ -28,6 +28,10 @@ COPY scripts/vaultcheck/pyproject.toml scripts/vaultcheck/uv.lock /opt/src/vault
 RUN uv sync --frozen --no-install-project --project /opt/src/vaultcheck \
  && chown -R alumno:alumno /opt/vaultcheck
 
+# vaultcheck como comando del laboratorio: los labs lo usan igual que el autograding.
+RUN printf '#!/usr/bin/env bash\nexec uv run --quiet --frozen --project /bc-obsidian/scripts/vaultcheck python /bc-obsidian/scripts/vaultcheck/vaultcheck.py "$@"\n' > /usr/local/bin/vaultcheck \
+ && chmod +x /usr/local/bin/vaultcheck
+
 USER alumno
 WORKDIR /bc-obsidian
 

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" role="img">
+  <title>Anatomía de un callout: a la izquierda el texto en el archivo, con la primera línea que define tipo, plegado y título y las líneas con mayor que como cuerpo; a la derecha cómo se ve renderizado</title>
+  <rect width="800" height="380" fill="#0d1117"/>
+  <text x="200" y="36" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">En el archivo (.md)</text>
+  <text x="600" y="36" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">En Obsidian</text>
+  <rect x="30" y="60" width="350" height="120" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="50" y="100" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">&gt;</text>
+  <text x="68" y="100" fill="#a882ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">[!warning]</text>
+  <text x="158" y="100" fill="#f78166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">-</text>
+  <text x="176" y="100" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">Nunca mires al Sol</text>
+  <text x="50" y="130" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">&gt;</text>
+  <text x="68" y="130" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">Usa un filtro solar</text>
+  <text x="50" y="156" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">&gt;</text>
+  <text x="68" y="156" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">certificado.</text>
+  <g font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">
+    <line x1="54" y1="185" x2="54" y2="220" stroke="#8b949e"/><text x="40" y="238" fill="#8b949e">&gt; = cita</text>
+    <line x1="113" y1="185" x2="113" y2="260" stroke="#a882ff"/><text x="80" y="278" fill="#a882ff">tipo: icono y color</text>
+    <line x1="162" y1="185" x2="162" y2="300" stroke="#f78166"/><text x="120" y="318" fill="#f78166">+ desplegado / - plegado</text>
+    <line x1="260" y1="185" x2="260" y2="220" stroke="#58a6ff"/><text x="215" y="238" fill="#58a6ff">título (opcional)</text>
+  </g>
+  <text x="40" y="355" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Cada línea del cuerpo también empieza con &gt;</text>
+  <rect x="420" y="60" width="350" height="120" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="2"/>
+  <rect x="420" y="60" width="350" height="40" rx="8" fill="#2a2313"/>
+  <polygon points="442,92 452,72 462,92" fill="none" stroke="#e3b341" stroke-width="2"/>
+  <text x="474" y="86" fill="#e3b341" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Nunca mires al Sol</text>
+  <text x="750" y="86" text-anchor="end" fill="#e3b341" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15">▸</text>
+  <text x="440" y="130" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Plegado (-): el cuerpo aparece</text>
+  <text x="440" y="152" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">al hacer clic en el título.</text>
+  <text x="440" y="230" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Sin título: se muestra el nombre del tipo</text>
+  <text x="440" y="254" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Tipo desconocido: estilo de note</text>
+  <text x="440" y="278" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Fuera de Obsidian: una cita normal</text>
+</svg>

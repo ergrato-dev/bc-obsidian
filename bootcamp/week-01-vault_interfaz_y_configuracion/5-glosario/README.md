@@ -24,6 +24,6 @@
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Recursos — web](../4-recursos/webgrafia/README.md) | — |
+| ← [Recursos — web](../4-recursos/webgrafia/README.md) | [Semana 02 — Obsidian Flavored Markdown](../../week-02-obsidian_flavored_markdown/README.md) → |
 
 [↑ Semana 01](../README.md)

@@ -40,7 +40,7 @@ No hace falta tener Obsidian abierto: los checks leen los archivos del vault, ig
 
 ### `vaultcheck`
 
-Función disponible en todo `cmd`. Lee el vault como Obsidian: ignora carpetas que empiezan por punto, resuelve `[[enlaces]]` por nombre o por ruta y salta bloques de código y comentarios `%% %%`. Código: `scripts/vaultcheck/vaultcheck.py`.
+Función disponible en todo `cmd` y comando del laboratorio (`docker compose run --rm lab`, luego `vaultcheck --help`). Lee el vault como Obsidian: ignora carpetas que empiezan por punto, resuelve `[[enlaces]]` por nombre o por ruta y salta bloques de código y comentarios `%% %%`. Código: `scripts/vaultcheck/vaultcheck.py`.
 
 | Subcomando | Sale con 0 si… | Imprime |
 |---|---|---|

@@ -71,6 +71,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| — | **Semana 01 — Vault, interfaz y configuración** | Semana 02 — Obsidian Flavored Markdown |
+| — | **Semana 01 — Vault, interfaz y configuración** | [Semana 02 — Obsidian Flavored Markdown →](../week-02-obsidian_flavored_markdown/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)
