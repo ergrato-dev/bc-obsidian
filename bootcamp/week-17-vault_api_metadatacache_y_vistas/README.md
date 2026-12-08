@@ -74,6 +74,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 16 — Primer plugin en TypeScript](../week-16-primer_plugin_typescript/README.md) | **Semana 17 — Vault API, MetadataCache y vistas** | Semana 18 — Editor, CodeMirror 6 y post processors |
+| [← Semana 16 — Primer plugin en TypeScript](../week-16-primer_plugin_typescript/README.md) | **Semana 17 — Vault API, MetadataCache y vistas** | [Semana 18 — Editor, CodeMirror 6 y post processors →](../week-18-editor_codemirror_y_postprocessors/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)

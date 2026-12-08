@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img">
+  <title>Del comando al texto: tu plugin llama a la API Editor de Obsidian, que convierte cada llamada en una transacción de CodeMirror 6; el EditorState inmutable guarda documento, selección y extensiones, y la EditorView lo dibuja</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f78166"/></marker>
+  </defs>
+  <rect width="960" height="460" fill="#0d1117"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Del comando de tu plugin al texto en pantalla</text>
+  <rect x="30" y="70" width="300" height="70" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="50" y="98" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">Tu plugin</text>
+  <text x="50" y="122" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">addCommand · registerEditorExtension</text>
+  <rect x="400" y="70" width="530" height="70" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="420" y="98" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">Editor (API de Obsidian)</text>
+  <text x="420" y="122" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">getLine · replaceSelection · setCursor   { line, ch } desde 0</text>
+  <line x1="334" y1="105" x2="396" y2="105" stroke="#f78166" stroke-width="2" marker-end="url(#o)"/>
+  <rect x="30" y="180" width="900" height="250" rx="12" fill="none" stroke="#30363d" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="50" y="206" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#8b949e">CodeMirror 6 (viene dentro de Obsidian)</text>
+  <rect x="60" y="225" width="380" height="180" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="80" y="253" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">EditorView</text>
+  <text x="80" y="278" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">el DOM: lo que ves y tocas</text>
+  <text x="80" y="310" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">ViewPlugin · decoraciones pintadas</text>
+  <text x="80" y="335" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">visibleRanges · foco · teclado</text>
+  <rect x="520" y="225" width="380" height="180" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="540" y="253" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">EditorState (inmutable)</text>
+  <text x="540" y="278" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">doc · selection · extensiones</text>
+  <text x="540" y="310" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">StateField: valores propios</text>
+  <text x="540" y="335" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">posiciones: un número desde 0</text>
+  <line x1="665" y1="144" x2="665" y2="221" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <text x="675" y="190" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#58a6ff">cada llamada = una transacción</text>
+  <line x1="516" y1="300" x2="444" y2="300" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <text x="480" y="422" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#58a6ff">el estado nuevo se dibuja</text>
+</svg>

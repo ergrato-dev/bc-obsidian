@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img">
+  <title>El texto Ver [[Luna]] y [[Cometa]] pasa por build, que busca enlaces sin destino y añade rangos en orden a un RangeSetBuilder; el StateField guarda el RangeSet y, con provide, EditorView.decorations lo pinta: [[Cometa]] queda subrayado en rojo con la clase vc-unresolved</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f78166"/></marker>
+  </defs>
+  <rect width="960" height="460" fill="#0d1117"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Decoraciones: del texto a las marcas en pantalla</text>
+  <rect x="30" y="75" width="420" height="110" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="50" y="102" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#8b949e">state.doc</text>
+  <text x="50" y="132" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#f0f6fc">Ver [[Luna]] y [[Cometa]].</text>
+  <text x="50" y="160" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">[[Cometa]] ocupa las posiciones 15 a 25</text>
+  <rect x="510" y="75" width="420" height="110" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="530" y="102" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#f0f6fc">build(state)</text>
+  <text x="530" y="130" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">matchAll + getFirstLinkpathDest</text>
+  <text x="530" y="156" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">RangeSetBuilder: de menor a mayor</text>
+  <line x1="454" y1="130" x2="506" y2="130" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="510" y="225" width="420" height="100" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="530" y="253" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#f0f6fc">StateField&lt;DecorationSet&gt;</text>
+  <text x="530" y="280" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">RangeSet: 15–25 → mark vc-unresolved</text>
+  <text x="530" y="305" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">update: build si tr.docChanged</text>
+  <line x1="720" y1="189" x2="720" y2="221" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="30" y="225" width="420" height="100" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="50" y="253" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#f0f6fc">EditorView.decorations</text>
+  <text x="50" y="280" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">provide: (f) =&gt; …from(f)</text>
+  <text x="50" y="305" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">sin provide, nadie lo pinta</text>
+  <line x1="506" y1="275" x2="454" y2="275" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="30" y="360" width="900" height="75" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="50" y="388" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#8b949e">En pantalla</text>
+  <text x="50" y="418" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#f0f6fc">Ver [[Luna]] y <tspan fill="#f85149" text-decoration="underline">[[Cometa]]</tspan>.</text>
+  <text x="520" y="418" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#8b949e">← &lt;span class="vc-unresolved"&gt;</text>
+  <line x1="240" y1="329" x2="240" y2="392" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+</svg>

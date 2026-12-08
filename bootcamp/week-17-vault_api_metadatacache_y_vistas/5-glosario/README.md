@@ -25,6 +25,6 @@
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Recursos — web](../4-recursos/webgrafia/README.md) | — |
+| ← [Recursos — web](../4-recursos/webgrafia/README.md) | [Semana 18 — Editor, CodeMirror 6 y post processors](../../week-18-editor_codemirror_y_postprocessors/README.md) → |
 
 [↑ Semana 17](../README.md)

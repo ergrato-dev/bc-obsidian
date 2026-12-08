@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img">
+  <title>Un EditorState con el texto Luna recibe una transacción que inserta La al principio y produce un EditorState nuevo; el cursor pasa de 4 a 7 con mapPos y el StateField linkCount recibe su valor anterior y la transacción para dar el nuevo</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f78166"/></marker>
+  </defs>
+  <rect width="960" height="460" fill="#0d1117"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Una transacción produce un estado nuevo</text>
+  <rect x="30" y="80" width="250" height="150" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="50" y="108" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">EditorState</text>
+  <text x="50" y="134" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">doc: "Luna"</text>
+  <text x="50" y="158" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">selection: 4</text>
+  <text x="50" y="182" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#a882ff">linkCount: 0</text>
+  <rect x="355" y="80" width="250" height="150" rx="10" fill="#161b22" stroke="#f78166" stroke-width="2"/>
+  <text x="375" y="108" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">Transaction</text>
+  <text x="375" y="134" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">changes: insert "La " en 0</text>
+  <text x="375" y="158" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">docChanged: true</text>
+  <text x="375" y="182" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">mapPos(4) → 7</text>
+  <rect x="680" y="80" width="250" height="150" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="700" y="108" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">EditorState nuevo</text>
+  <text x="700" y="134" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">doc: "La Luna"</text>
+  <text x="700" y="158" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">selection: 7</text>
+  <text x="700" y="182" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#a882ff">linkCount: 0</text>
+  <line x1="284" y1="155" x2="351" y2="155" stroke="#f78166" stroke-width="2" marker-end="url(#o)"/>
+  <line x1="609" y1="155" x2="676" y2="155" stroke="#f78166" stroke-width="2" marker-end="url(#o)"/>
+  <text x="296" y="140" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f78166">update</text>
+  <rect x="180" y="280" width="600" height="130" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="200" y="308" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">StateField linkCount</text>
+  <text x="200" y="336" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">create(state) → valor inicial</text>
+  <text x="200" y="362" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">update(valorAnterior, tr) → valor nuevo</text>
+  <text x="200" y="388" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">si !tr.docChanged, devuelve el anterior: no recalcula</text>
+  <line x1="155" y1="234" x2="230" y2="276" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="730" y1="276" x2="805" y2="234" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <text x="480" y="440" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">El estado viejo no cambia: cada transacción crea uno nuevo con todos los campos actualizados</text>
+</svg>

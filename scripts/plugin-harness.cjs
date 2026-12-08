@@ -7,10 +7,15 @@
 //   node scripts/plugin-harness.cjs PLUGIN VAULT run ID [--file RUTA] [--repeat N]
 //   node scripts/plugin-harness.cjs PLUGIN VAULT set "Nombre del ajuste" VALOR
 //   node scripts/plugin-harness.cjs PLUGIN VAULT view TIPO [--file RUTA] [--switch RUTA] [--frontmatter JSON]
+//   node scripts/plugin-harness.cjs PLUGIN VAULT editor --file RUTA [--insert TEXTO] [--at N]
+//   node scripts/plugin-harness.cjs PLUGIN VAULT render [--file RUTA] [--lang LENGUAJE --source TEXTO]
 // Opciones: --file RUTA (nota activa), --data JSON (lo que devuelve loadData; por defecto PLUGIN/data.json)
 //           --repeat N  (run: ejecuta el comando N veces)
 //           --switch RUTA       (view: después de abrirla, activa otra nota y lanza file-open y active-leaf-change)
 //           --frontmatter JSON  (view: después, mezcla JSON en el frontmatter de la nota activa y lanza changed)
+//           --cursor L:C / --select L:C-L:C  (run: cursor o selección en la nota activa; líneas y columnas desde 0)
+//           --insert TEXTO [--at N]  (editor: después, inserta TEXTO en la posición N, por defecto al final)
+//           --lang L --source S      (render: un bloque de código suelto en vez de los de la nota)
 //           --src DIR   (carpeta con node_modules/obsidian, para moment;
 //                        por defecto PLUGIN, donde se desarrolla el plugin)
 //
@@ -40,6 +45,12 @@ const srcArg = opt('--src');
 const repeatArg = Number(opt('--repeat') ?? 1);
 const switchArg = opt('--switch');
 const fmArg = opt('--frontmatter');
+const selectArg = opt('--select');
+const cursorArg = opt('--cursor');
+const insertArg = opt('--insert');
+const atArg = opt('--at');
+const langArg = opt('--lang');
+const sourceArg = opt('--source');
 const [pluginDir, vaultDir, action = 'info', ...rest] = args;
 
 
@@ -371,12 +382,99 @@ const fileManager = {
 
 // ---- editor y workspace ----
 let active = activeArg ? new TFile(activeArg) : null;
+// Editor sobre el texto de la nota activa (líneas y columnas desde 0, como en Obsidian).
+// --cursor L:C coloca el cursor; --select L:C-L:C selecciona (ancla-cabeza).
+const parsePos = (s) => {
+  const [line, ch] = String(s).split(':').map(Number);
+  return { line, ch };
+};
+const noteText = (p) => (mem.has(p) ? mem.get(p) : fs.existsSync(path.join(vaultRoot, p)) ? fs.readFileSync(path.join(vaultRoot, p), 'utf8') : '');
 const editor = {
-  getValue: () => '',
-  getSelection: () => '',
-  getCursor: () => ({ line: 0, ch: 0 }),
-  replaceSelection: (s) => log.inserted.push(s),
-  replaceRange: (s) => log.inserted.push(s),
+  text: active ? noteText(active.path) : '',
+  anchor: parsePos(selectArg?.split('-')[0] ?? cursorArg ?? '0:0'),
+  head: parsePos(selectArg?.split('-')[1] ?? cursorArg ?? '0:0'),
+  changed: false,
+  posToOffset(p) {
+    const ls = this.text.split('\n');
+    let o = 0;
+    for (let i = 0; i < Math.min(p.line, ls.length - 1); i++) o += ls[i].length + 1;
+    return o + Math.min(p.ch, ls[Math.min(p.line, ls.length - 1)].length);
+  },
+  offsetToPos(o) {
+    const before = this.text.slice(0, o).split('\n');
+    return { line: before.length - 1, ch: before[before.length - 1].length };
+  },
+  sorted() {
+    const [a, b] = [this.posToOffset(this.anchor), this.posToOffset(this.head)].sort((x, y) => x - y);
+    return [a, b];
+  },
+  getValue() {
+    return this.text;
+  },
+  setValue(t) {
+    rec('setValue', true);
+    this.text = String(t);
+    this.anchor = this.head = { line: 0, ch: 0 };
+    this.changed = true;
+  },
+  getLine(n) {
+    return this.text.split('\n')[n] ?? '';
+  },
+  lineCount() {
+    return this.text.split('\n').length;
+  },
+  lastLine() {
+    return this.lineCount() - 1;
+  },
+  setLine(n, t) {
+    this.replaceRange(t, { line: n, ch: 0 }, { line: n, ch: this.getLine(n).length });
+  },
+  getRange(f, t) {
+    return this.text.slice(this.posToOffset(f), this.posToOffset(t));
+  },
+  getSelection() {
+    const [a, b] = this.sorted();
+    return this.text.slice(a, b);
+  },
+  somethingSelected() {
+    return this.getSelection() !== '';
+  },
+  getCursor(side = 'head') {
+    const [a, b] = this.sorted();
+    if (side === 'from') return this.offsetToPos(a);
+    if (side === 'to') return this.offsetToPos(b);
+    return { ...(side === 'anchor' ? this.anchor : this.head) };
+  },
+  listSelections() {
+    return [{ anchor: { ...this.anchor }, head: { ...this.head } }];
+  },
+  setCursor(p, ch) {
+    this.anchor = this.head = typeof p === 'number' ? { line: p, ch: ch ?? 0 } : { ...p };
+  },
+  setSelection(a, h) {
+    this.anchor = { ...a };
+    this.head = { ...(h ?? a) };
+  },
+  // Como CodeMirror: el cursor queda al final del texto insertado.
+  splice(s, a, b) {
+    s = String(s);
+    log.inserted.push(s);
+    this.text = this.text.slice(0, a) + s + this.text.slice(b);
+    this.changed = true;
+    return a + s.length;
+  },
+  replaceSelection(s) {
+    const [a, b] = this.sorted();
+    this.setCursor(this.offsetToPos(this.splice(s, a, b)));
+  },
+  replaceRange(s, f, t) {
+    const a = this.posToOffset(f);
+    this.splice(s, a, t ? this.posToOffset(t) : a);
+  },
+  // Lo que sale en el JSON de run cuando el comando cambió el texto o el cursor.
+  report() {
+    return { lines: this.text.split('\n'), anchor: this.anchor, head: this.head };
+  },
 };
 class Component {
   load() {}
@@ -392,6 +490,14 @@ class Component {
   addChild(c) {
     return c;
   }
+}
+class MarkdownRenderChild extends Component {
+  constructor(containerEl) {
+    super();
+    this.containerEl = containerEl;
+  }
+  onload() {}
+  onunload() {}
 }
 class MarkdownView extends Component {
   constructor() {
@@ -503,6 +609,9 @@ class Notice {
   hide() {}
 }
 const commands = [];
+const editorExtensions = [];
+const codeBlocks = new Map();
+const postProcessors = [];
 const ribbon = [];
 const tabs = [];
 class Plugin extends Component {
@@ -524,6 +633,17 @@ class Plugin extends Component {
   }
   registerView(type, factory) {
     viewTypes.set(type, factory);
+  }
+  registerEditorExtension(ext) {
+    editorExtensions.push(ext);
+  }
+  registerMarkdownCodeBlockProcessor(lang, handler) {
+    codeBlocks.set(lang, handler);
+    return handler;
+  }
+  registerMarkdownPostProcessor(fn) {
+    postProcessors.push(fn);
+    return fn;
   }
   addStatusBarItem() {
     return anything;
@@ -621,7 +741,7 @@ const obsidian = new Proxy(
   {
     Plugin, PluginSettingTab, Setting, Notice, TFile, TFolder, TAbstractFile, MarkdownView, Component, normalizePath, moment,
     Platform: { isDesktop: true, isMobile: false },
-    View, ItemView, WorkspaceLeaf, getAllTags,
+    View, ItemView, WorkspaceLeaf, getAllTags, MarkdownRenderChild,
     parseFrontMatterTags: (fm) => getAllTags({ frontmatter: fm }),
     // Sin espera: el harness quiere ver el efecto en el acto.
     debounce: (fn) => Object.assign((...a) => fn(...a), { cancel() {}, run() {} }),
@@ -648,6 +768,74 @@ try {
   });
 } catch {}
 
+// CodeMirror 6 viene del node_modules del plugin, como el require() de main.js:
+// misma copia, así instanceof y los facets coinciden.
+let cmMods;
+function cm() {
+  if (!cmMods) {
+    try {
+      const req = Module.createRequire(mainFile);
+      cmMods = { state: req('@codemirror/state'), view: req('@codemirror/view') };
+    } catch {
+      fail('no se encuentran @codemirror/state y @codemirror/view en el node_modules del plugin (faltan en devDependencies)');
+    }
+  }
+  return cmMods;
+}
+function extensionKinds(ext, out = []) {
+  if (Array.isArray(ext)) {
+    for (const e of ext) extensionKinds(e, out);
+    return out;
+  }
+  const { state, view } = cm();
+  out.push(ext instanceof state.StateField ? 'StateField' : ext instanceof view.ViewPlugin ? 'ViewPlugin' : 'other');
+  return out;
+}
+// Decoraciones de un EditorState: las de los StateField (EditorView.decorations.from).
+// Las de un ViewPlugin necesitan una EditorView con DOM y solo se cuentan.
+function decorationsOf(st) {
+  const out = [];
+  let needsView = 0;
+  for (const set of st.facet(cm().view.EditorView.decorations)) {
+    if (typeof set === 'function') {
+      needsView++;
+      continue;
+    }
+    set.between(0, st.doc.length, (from, to, d) => {
+      const kind = { MarkDecoration: 'mark', LineDecoration: 'line' }[d.constructor.name] ?? (d.spec.widget ? 'widget' : 'replace');
+      const item = { kind, from, to, text: st.doc.sliceString(from, to) };
+      if (d.spec.class) item.class = d.spec.class;
+      if (d.spec.attributes) item.attributes = d.spec.attributes;
+      out.push(item);
+    });
+  }
+  return { decorations: out, ...(needsView ? { needsView } : {}) };
+}
+// Enlaces (<a>) de un elemento: texto, destino y clases.
+function anchors(el, out = []) {
+  if (el.tag === 'a') out.push({ text: el.textContent.trim(), href: el.attrs.href ?? null, dataHref: el.attrs['data-href'] ?? null, cls: [...el.classes] });
+  for (const k of el.kids) anchors(k, out);
+  return out;
+}
+// Bloques de código con lenguaje (```lang ... ```) de un texto, con sus líneas (desde 0).
+function fencedBlocks(text) {
+  const ls = text.split('\n');
+  const out = [];
+  for (let i = 0; i < ls.length; i++) {
+    const m = ls[i].match(/^(`{3,}|~{3,})\s*([\w-]+)/);
+    if (!m) continue;
+    const end = ls.findIndex((l, j) => j > i && l.startsWith(m[1]));
+    const stop = end === -1 ? ls.length : end;
+    out.push({ language: m[2], source: ls.slice(i + 1, stop).join('\n'), lineStart: i, lineEnd: stop });
+    i = stop;
+  }
+  return out;
+}
+
+// window existe en Obsidian. Sin temporizadores reales: un setInterval de un bloque (registerInterval)
+// mantendría vivo el proceso y el harness nunca terminaría.
+globalThis.window = new Proxy(globalThis, { get: (t, k) => (k === 'setInterval' ? () => 0 : Reflect.get(t, k)) });
+
 async function main() {
   const m = new Module(mainFile);
   m.filename = mainFile;
@@ -671,6 +859,9 @@ async function main() {
     await plugin.onunload?.();
     const extra = {};
     if (viewTypes.size) extra.views = [...viewTypes.keys()];
+    if (editorExtensions.length) extra.editorExtensions = extensionKinds(editorExtensions);
+    if (codeBlocks.size) extra.codeBlocks = [...codeBlocks.keys()];
+    if (postProcessors.length) extra.postProcessors = postProcessors.length;
     if (handlers.length) extra.events = handlers.map(({ source, name, registered }) => ({ source, name, registered }));
     return {
       ...extra,
@@ -703,6 +894,7 @@ async function main() {
       await sleep(50);
     }
     const extra = leaves.length ? { leaves: leaves.map((l) => ({ type: l.viewType, side: l.side, revealed: l.revealed })) } : {};
+    if (editor.changed) extra.editor = editor.report();
     return { command: c.id, kind: kindOf(c), available, ...log, ...extra };
   }
   if (action === 'set') {
@@ -737,6 +929,40 @@ async function main() {
     }
     await v.onClose();
     return { ...out, notices: log.notices, ...(log.innerHTML ? { innerHTML: log.innerHTML } : {}) };
+  }
+  if (action === 'editor') {
+    if (!active) fail('editor necesita una nota (--file)');
+    const { state } = cm();
+    let st = state.EditorState.create({ doc: noteText(active.path), extensions: editorExtensions });
+    const out = { file: active.path, editorExtensions: extensionKinds(editorExtensions), ...decorationsOf(st) };
+    if (insertArg !== undefined) {
+      const at = atArg === undefined ? st.doc.length : Number(atArg);
+      st = st.update({ changes: { from: at, insert: insertArg } }).state;
+      out.afterInsert = decorationsOf(st).decorations;
+    }
+    return out;
+  }
+  if (action === 'render') {
+    const blocks = langArg ? [{ language: langArg, source: sourceArg ?? '', lineStart: 0, lineEnd: 0 }] : active ? fencedBlocks(noteText(active.path)) : fail('render necesita --file o --lang y --source');
+    const out = [];
+    for (const b of blocks.filter((x) => codeBlocks.has(x.language))) {
+      const el = new El('div', { cls: 'block-language-' + b.language });
+      const children = [];
+      const ctx = {
+        sourcePath: active?.path ?? '',
+        frontmatter: active ? metadataCache.getFileCache(active)?.frontmatter : undefined,
+        docId: 'harness',
+        addChild: (c) => {
+          children.push(c);
+          c.onload?.();
+        },
+        getSectionInfo: () => ({ text: active ? noteText(active.path) : '', lineStart: b.lineStart, lineEnd: b.lineEnd }),
+      };
+      await codeBlocks.get(b.language)(b.source, el, ctx);
+      await sleep(50);
+      out.push({ language: b.language, lines: lines(el), links: anchors(el), ...(children.length ? { children: children.length } : {}) });
+    }
+    return { blocks: out, notices: log.notices, ...(log.innerHTML ? { innerHTML: log.innerHTML } : {}) };
   }
   fail('acción desconocida: ' + action);
 }

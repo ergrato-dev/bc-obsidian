@@ -1,0 +1,5 @@
+# esbuild trae un script de instalación que solo comprueba su binario; no hace
+# falta. Se declara ignorado a propósito para que pnpm no termine con
+# ERR_PNPM_IGNORED_BUILDS.
+allowBuilds:
+  esbuild: false

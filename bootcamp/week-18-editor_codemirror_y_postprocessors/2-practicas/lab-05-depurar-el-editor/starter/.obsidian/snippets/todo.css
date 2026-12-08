@@ -1,0 +1,13 @@
+/* hello-vault marca TODO y FIXME con estas clases en el editor. */
+.hv-todo {
+  color: var(--color-orange);
+  font-weight: var(--bold-weight);
+}
+
+.hv-todo-line {
+  background-color: rgba(var(--color-orange-rgb), 0.1);
+}
+
+.hv-error {
+  color: var(--text-error);
+}
