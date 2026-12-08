@@ -14,7 +14,7 @@ sin publicar no llevan enlace.
 
 | Semana | Tema | Estado |
 |:--:|---|:--:|
-| 01 | Vault, interfaz y configuración | ⏳ |
+| [01](week-01-vault_interfaz_y_configuracion/README.md) | [Vault, interfaz y configuración](week-01-vault_interfaz_y_configuracion/README.md) | ✅ |
 | 02 | Obsidian Flavored Markdown | ⏳ |
 | 03 | Enlaces internos y backlinks | ⏳ |
 | 04 | Properties, tags y búsqueda | ⏳ |

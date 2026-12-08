@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img">
+  <title>Anatomía de un vault: notas y carpetas visibles que se versionan, y la carpeta oculta .obsidian con archivos JSON de configuración; workspace.json no se versiona</title>
+  <rect width="800" height="400" fill="#0d1117"/>
+  <text x="400" y="34" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">Qué hay en un vault y qué se versiona</text>
+  <rect x="40" y="60" width="330" height="300" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="60" y="90" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Contenido (lo ves en Files)</text>
+  <text x="60" y="125" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">knowledge-vault/</text>
+  <text x="76" y="152" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">├── Home.md</text>
+  <text x="76" y="178" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">├── inbox/</text>
+  <text x="76" y="204" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">├── domain/</text>
+  <text x="76" y="230" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">├── attachments/</text>
+  <text x="76" y="256" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">├── .trash/   (borradas)</text>
+  <text x="76" y="282" fill="#a882ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">└── .obsidian/  ──────▶</text>
+  <text x="60" y="330" fill="#3fb950" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Todo esto se versiona</text>
+  <rect x="420" y="60" width="340" height="300" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="440" y="90" fill="#a882ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">.obsidian/ (oculta, JSON)</text>
+  <text x="440" y="128" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">app.json</text>
+  <text x="600" y="128" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Editor, Files and links</text>
+  <text x="440" y="158" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">appearance.json</text>
+  <text x="600" y="158" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Appearance</text>
+  <text x="440" y="188" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">core-plugins.json</text>
+  <text x="600" y="188" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Core plugins</text>
+  <text x="440" y="218" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">hotkeys.json …</text>
+  <text x="600" y="218" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">si los cambias</text>
+  <line x1="440" y1="238" x2="740" y2="238" stroke="#30363d"/>
+  <text x="440" y="268" fill="#f85149" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">workspace.json</text>
+  <text x="600" y="268" fill="#f85149" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">estado de la ventana</text>
+  <text x="440" y="330" fill="#e3b341" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">workspace.json va al .gitignore</text>
+  <text x="400" y="388" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Solo se guardan los ajustes que cambias: una clave ausente = valor por defecto</text>
+</svg>

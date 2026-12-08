@@ -4,8 +4,8 @@ __pycache__/
 *.pyc
 
 # Estado de la ventana de Obsidian: cambia cada vez que mueves un panel
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
 
 # Papelera local de Obsidian
 .trash/

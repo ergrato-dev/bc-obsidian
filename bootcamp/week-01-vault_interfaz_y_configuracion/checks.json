@@ -1,0 +1,90 @@
+{
+  "semana": "01",
+  "titulo": "Vault, interfaz y configuración",
+  "checks": [
+    {
+      "id": "home-sin-todo",
+      "descripcion": "Home.md ya no tiene marcadores TODO",
+      "cmd": "grep -c TODO {proyecto}/Home.md",
+      "assert": "stdout~^0$",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "home-titulo",
+      "descripcion": "Home.md empieza con un encabezado de nivel 1 con el nombre del vault",
+      "cmd": "head -1 {proyecto}/Home.md | grep -E \"^# [^ ]\" | grep -v TODO",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "carpetas",
+      "descripcion": "Existen las carpetas inbox/, domain/ y attachments/",
+      "cmd": "test -d {proyecto}/inbox && test -d {proyecto}/domain && test -d {proyecto}/attachments",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "notas-nuevas-en-inbox",
+      "descripcion": "Las notas nuevas se crean en inbox/",
+      "cmd": "jq -r '.newFileLocation + \"/\" + .newFileFolderPath' {proyecto}/.obsidian/app.json",
+      "assert": "stdout~^folder/inbox$",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "adjuntos-en-attachments",
+      "descripcion": "Los adjuntos nuevos van a attachments/",
+      "cmd": "jq -r .attachmentFolderPath {proyecto}/.obsidian/app.json",
+      "assert": "stdout~^attachments$",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "actualizar-enlaces",
+      "descripcion": "Obsidian actualiza los enlaces al renombrar o mover",
+      "cmd": "jq -e '.alwaysUpdateLinks == true' {proyecto}/.obsidian/app.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "papelera-local",
+      "descripcion": "Las notas borradas van a la papelera del vault (.trash)",
+      "cmd": "jq -r .trashOption {proyecto}/.obsidian/app.json",
+      "assert": "stdout~^local$",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "tema-oscuro",
+      "descripcion": "El vault usa el esquema de color oscuro",
+      "cmd": "jq -r .theme {proyecto}/.obsidian/appearance.json",
+      "assert": "stdout~^obsidian$",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "gitignore-workspace",
+      "descripcion": ".gitignore del vault excluye workspace.json",
+      "cmd": "grep -qxF .obsidian/workspace.json {proyecto}/.gitignore",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "notas-de-dominio",
+      "descripcion": "domain/ tiene al menos 3 notas",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 3",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "notas-con-titulo",
+      "descripcion": "Cada nota de domain/ empieza con un encabezado de nivel 1",
+      "cmd": "for f in {proyecto}/domain/*.md; do head -1 \"$f\" | grep -q \"^# \" || { echo \"$f\"; exit 1; }; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "raiz-limpia",
+      "descripcion": "La raíz del vault solo tiene Home.md como nota y existe inbox/",
+      "cmd": "test -d {proyecto}/inbox && test \"$(find {proyecto} -maxdepth 1 -name \"*.md\" | wc -l)\" -eq 1",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 8"
+    }
+  ]
+}

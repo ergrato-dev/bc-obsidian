@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img">
+  <title>Modelo local-first: Obsidian lee y escribe archivos .md en una carpeta del disco, y otros programas pueden abrir la misma carpeta</title>
+  <rect width="800" height="360" fill="#0d1117"/>
+  <text x="400" y="34" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">Obsidian es una ventana sobre una carpeta</text>
+  <rect x="40" y="70" width="200" height="90" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="140" y="108" text-anchor="middle" fill="#a882ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">Obsidian</text>
+  <text x="140" y="132" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">lee, escribe e indexa</text>
+  <rect x="40" y="220" width="200" height="90" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="140" y="258" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Otros programas</text>
+  <text x="140" y="282" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">VS Code · cat · git</text>
+  <rect x="380" y="70" width="380" height="240" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="400" y="100" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Vault = carpeta en tu disco</text>
+  <text x="400" y="135" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">knowledge-vault/</text>
+  <text x="420" y="162" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">├── Home.md</text>
+  <text x="420" y="187" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">├── domain/Telescopio.md</text>
+  <text x="420" y="212" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">├── attachments/luna.png</text>
+  <text x="420" y="237" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">└── .obsidian/  (configuración)</text>
+  <text x="400" y="285" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Texto plano: sin base de datos ni copia oculta</text>
+  <g stroke="#58a6ff" stroke-width="2" fill="#58a6ff">
+    <line x1="240" y1="105" x2="372" y2="105"/><polygon points="372,99 382,105 372,111"/>
+    <line x1="380" y1="125" x2="250" y2="125"/><polygon points="250,119 240,125 250,131"/>
+    <line x1="240" y1="265" x2="372" y2="265"/><polygon points="372,259 382,265 372,271"/>
+  </g>
+  <text x="310" y="96" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">escribe</text>
+  <text x="310" y="144" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">detecta cambios</text>
+  <text x="310" y="256" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">mismos archivos</text>
+  <text x="400" y="345" text-anchor="middle" fill="#e3b341" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Si borras la carpeta, las notas desaparecen: el respaldo es tu responsabilidad</text>
+</svg>
