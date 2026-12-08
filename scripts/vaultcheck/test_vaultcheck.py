@@ -10,7 +10,7 @@ import vaultcheck
 
 NOTES = {
     "Home.md": "---\ntags: [moc]\n---\n# Home\nVer [[Idea]], [[sub/Otra#Detalle]] y [md](sub/Otra.md).\n![[img.png]]\n",
-    "Idea.md": "---\ntype: concept\nstatus: draft\nrelated:\n  - \"[[Home]]\"\n---\nTexto #idea/semilla y #2026.\n`[[NoCuenta]]`\nLinea ^b1\n",
+    "Idea.md": "---\ntype: concept\nstatus: draft\nrelated:\n  - \"[[Home]]\"\n---\nTexto #idea/semilla y #2026.\n`[[NoCuenta]]`\nLinea ^b1\nAyer: [[<% tp.date.yesterday() %>]]\n",
     "sub/Otra.md": "## Detalle\nVuelve a [[Idea#^b1]] y a [[Falta]].\n",
     "Rota.md": "---\ntype: [\n---\nsola\n",
     "img.png": "",

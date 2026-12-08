@@ -23,6 +23,9 @@ import yaml
 FENCE = re.compile(r"^(```|~~~).*?^\1", re.M | re.S)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 COMMENT = re.compile(r"%%.*?%%", re.S)
+# Comandos de Templater (<% tp.file.title %>): en una plantilla aun no son texto.
+# Sin esto, [[<% tp.date.now() %>]] de templates/ cuenta como enlace roto.
+TEMPLATER = re.compile(r"<%.*?%>", re.S)
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\s*(\n|\Z)", re.S)
 WIKILINK = re.compile(r"(!?)\[\[([^\]|]+?)(?:\|[^\]]*)?\]\]")
 MDLINK = re.compile(r"(!?)\[[^\]]*\]\(([^)\s]+)\)")
@@ -81,9 +84,9 @@ class Vault:
         return data, None
 
     def body(self, p: Path) -> str:
-        """Texto sin frontmatter, bloques de codigo, codigo en linea ni comentarios %%."""
+        """Texto sin frontmatter, comandos de Templater, bloques de codigo, codigo en linea ni comentarios %%."""
         text = FRONTMATTER.sub("", self.raw(p), count=1)
-        for rx in (FENCE, COMMENT, INLINE_CODE):
+        for rx in (TEMPLATER, FENCE, COMMENT, INLINE_CODE):
             text = rx.sub("", text)
         return text
 

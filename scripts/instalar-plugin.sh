@@ -33,8 +33,15 @@ case "$plugin" in
 9235db47112da81b85591c79ecb9ae2574e5e72207056e976472f90616286185  manifest.json
 3306dd9032e00f989ba7233a37fd255bc4d3f4340cee661762e952f3f6aa1de9  styles.css"
     ;;
+  templater-obsidian)
+    repo=SilentVoid13/Templater
+    version=2.26.0
+    hashes="0acd45cfdb3a7337e2bef511699bc1f819dc64645ad3480df33579d42d2dcbaa  main.js
+91c9fa8510082fffa0b3d022aac4986e3b392295b1126e847ead7ed7289169b8  manifest.json
+67a6dd2d1d6dedca1287c334ca884ec4196433f71ca47388a0bd3eac14cf8b5f  styles.css"
+    ;;
   *)
-    echo "plugin desconocido: $plugin (disponibles: dataview)" >&2
+    echo "plugin desconocido: $plugin (disponibles: dataview, templater-obsidian)" >&2
     exit 2
     ;;
 esac

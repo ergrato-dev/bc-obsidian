@@ -1,0 +1,125 @@
+{
+  "semana": "10",
+  "titulo": "DataviewJS y Templater",
+  "checks": [
+    {
+      "id": "home-copiado",
+      "descripcion": "Home.md viene de la semana 09, sin marcadores TODO",
+      "cmd": "test -f {proyecto}/Home.md && ! grep -q TODO {proyecto}/Home.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "dataview-version",
+      "descripcion": "Dataview sigue instalado con la versión fijada 0.5.68",
+      "cmd": "jq -e '.id == \"dataview\" and .version == \"0.5.68\"' {proyecto}/.obsidian/plugins/dataview/manifest.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "templater-version",
+      "descripcion": "Templater instalado en .obsidian/plugins/templater-obsidian/ con la versión fijada 2.26.0",
+      "cmd": "jq -e '.id == \"templater-obsidian\" and .version == \"2.26.0\"' {proyecto}/.obsidian/plugins/templater-obsidian/manifest.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "plugins-activos",
+      "descripcion": "Dataview y Templater están activados en community-plugins.json",
+      "cmd": "jq -e 'index(\"dataview\") != null and index(\"templater-obsidian\") != null' {proyecto}/.obsidian/community-plugins.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "dataviewjs-activo",
+      "descripcion": "DataviewJS está activado en los ajustes de Dataview",
+      "cmd": "jq -e '.enableDataviewJs == true' {proyecto}/.obsidian/plugins/dataview/data.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "carpeta-plantillas",
+      "descripcion": "Templater usa templates/ como carpeta de plantillas",
+      "cmd": "jq -e '.templates_folder == \"templates\"' {proyecto}/.obsidian/plugins/templater-obsidian/data.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "plantillas-templater",
+      "descripcion": "Al menos 4 plantillas de templates/ tienen comandos de Templater (<% ... %>)",
+      "cmd": "test \"$(grep -l '<%' {proyecto}/templates/*.md 2>/dev/null | wc -l)\" -ge 4",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "plantilla-interactiva",
+      "descripcion": "Una plantilla pregunta al crear la nota (tp.system.prompt o tp.system.suggester)",
+      "cmd": "grep -qE 'tp\\.system\\.(prompt|suggester)\\(' {proyecto}/templates/*.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "comando-ejecucion",
+      "descripcion": "Una plantilla tiene un comando de ejecución (<%* ... %>)",
+      "cmd": "grep -qF '<%*' {proyecto}/templates/*.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "plantilla-de-carpeta",
+      "descripcion": "Hay una plantilla de carpeta (Folder templates) y su plantilla existe",
+      "cmd": "f={proyecto}/.obsidian/plugins/templater-obsidian/data.json && jq -e '.trigger_on_file_creation_mode == \"folder\" and (.folder_templates | length) >= 1' \"$f\" && jq -r '.folder_templates[].template' \"$f\" | while IFS= read -r t; do test -f \"{proyecto}/$t\" || exit 1; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "script-de-usuario",
+      "descripcion": "La carpeta de scripts de Templater tiene un .js y una plantilla lo llama con tp.user",
+      "cmd": "d=$(jq -r '.user_scripts_folder // empty' {proyecto}/.obsidian/plugins/templater-obsidian/data.json) && test -n \"$d\" && ls \"{proyecto}/$d\"/*.js >/dev/null 2>&1 && grep -qE 'tp\\.user\\.[A-Za-z_]' {proyecto}/templates/*.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "sin-comandos-sueltos",
+      "descripcion": "Fuera de templates/ ninguna nota tiene comandos de Templater sin ejecutar",
+      "cmd": "test -f {proyecto}/.obsidian/plugins/templater-obsidian/manifest.json && ! grep -rlF --include='*.md' --exclude-dir=templates --exclude-dir=.obsidian '<%' {proyecto}",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "panel-dataviewjs",
+      "descripcion": "Una nota de maps/ tiene al menos 2 bloques dataviewjs",
+      "cmd": "vaultcheck blocks {proyecto} --lang dataviewjs --folder maps | jq -e -s 'group_by(.file) | any(length >= 2)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 8"
+    },
+    {
+      "id": "api-dataviewjs",
+      "descripcion": "Los bloques dataviewjs consultan con dv.pages y dibujan una tabla con dv.table",
+      "cmd": "vaultcheck blocks {proyecto} --lang dataviewjs | jq -e -s 'any(.[]; .code | test(\"dv\\\\.pages\\\\(\")) and any(.[]; .code | test(\"dv\\\\.table\\\\(\"))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 8"
+    },
+    {
+      "id": "vista-reutilizada",
+      "descripcion": "Una vista de views/ se usa con dv.view en al menos 2 notas fuera de templates/",
+      "cmd": "find {proyecto}/views -name '*.js' 2>/dev/null | grep -q . && vaultcheck blocks {proyecto} --lang dataviewjs | jq -e -s '[.[] | select((.file | startswith(\"templates/\") | not) and (.code | test(\"dv\\\\.view\\\\(\"))) | .file] | unique | length >= 2'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 9"
+    },
+    {
+      "id": "diecinueve-notas",
+      "descripcion": "domain/ tiene al menos 19 notas con type, status y created",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 19 && vaultcheck require-props {proyecto} --folder domain --keys type,status,created",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 10"
+    },
+    {
+      "id": "sin-enlaces-rotos",
+      "descripcion": "Ningún enlace interno roto, tampoco a encabezados ni bloques",
+      "cmd": "test -f {proyecto}/.obsidian/plugins/templater-obsidian/manifest.json && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 11"
+    }
+  ]
+}

@@ -33,7 +33,7 @@ sin publicar no llevan enlace.
 | Semana | Tema | Estado |
 |:--:|---|:--:|
 | [09](week-09-community_plugins_y_dataview/README.md) | [Community plugins y Dataview](week-09-community_plugins_y_dataview/README.md) | ✅ |
-| 10 | DataviewJS y Templater | ⏳ |
+| [10](week-10-dataviewjs_y_templater/README.md) | [DataviewJS y Templater](week-10-dataviewjs_y_templater/README.md) | ✅ |
 | 11 | Tasks, QuickAdd y captura | ⏳ |
 | 12 | CSS snippets y temas | ⏳ |
 

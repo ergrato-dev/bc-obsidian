@@ -70,6 +70,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 08 — Bases](../week-08-bases/README.md) | **Semana 09 — Community plugins y Dataview** | Semana 10 — DataviewJS y Templater |
+| [← Semana 08 — Bases](../week-08-bases/README.md) | **Semana 09 — Community plugins y Dataview** | [Semana 10 — DataviewJS y Templater →](../week-10-dataviewjs_y_templater/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)

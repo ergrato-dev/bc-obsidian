@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img">
+<title>De plantilla a nota: la plantilla de templates/ con comandos &lt;% %&gt; entra en el motor de Templater, que evalúa cada comando con los módulos tp.file, tp.date, tp.system y tp.user; la nota recibe solo los resultados</title>
+<rect width="880" height="400" fill="#0d1117"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker></defs>
+<text x="40" y="44" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Templater ejecuta los comandos y deja solo el resultado</text>
+<rect x="40" y="80" width="250" height="280" rx="8" fill="#161b22" stroke="#a882ff"/>
+<text x="58" y="108" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#f0f6fc">templates/Object.md</text>
+<text x="58" y="140" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">---</text>
+<text x="58" y="162" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#a882ff">created: &lt;% tp.date.now() %&gt;</text>
+<text x="58" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">tags:</text>
+<text x="58" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#a882ff">  - &lt;% topic %&gt;</text>
+<text x="58" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">---</text>
+<text x="58" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#a882ff"># &lt;% tp.file.title %&gt;</text>
+<text x="58" y="330" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">Comandos entre &lt;% y %&gt;</text>
+<line x1="290" y1="220" x2="340" y2="220" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+<rect x="345" y="80" width="200" height="280" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="445" y="108" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Motor de Templater</text>
+<rect x="365" y="124" width="160" height="44" rx="8" fill="#161b22" stroke="#30363d"/><text x="381" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f78166">tp.file</text><text x="381" y="162" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">título, carpeta</text>
+<rect x="365" y="180" width="160" height="44" rx="8" fill="#161b22" stroke="#30363d"/><text x="381" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f78166">tp.date</text><text x="381" y="218" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">fechas</text>
+<rect x="365" y="236" width="160" height="44" rx="8" fill="#161b22" stroke="#30363d"/><text x="381" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f78166">tp.system</text><text x="381" y="274" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">preguntas</text>
+<rect x="365" y="292" width="160" height="44" rx="8" fill="#161b22" stroke="#30363d"/><text x="381" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f78166">tp.user</text><text x="381" y="330" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">tus scripts</text>
+<line x1="545" y1="220" x2="595" y2="220" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+<rect x="600" y="80" width="240" height="280" rx="8" fill="#161b22" stroke="#3fb950"/>
+<text x="618" y="108" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#f0f6fc">domain/Marte.md</text>
+<text x="618" y="140" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">---</text>
+<text x="618" y="162" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">created: 2026-12-08</text>
+<text x="618" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">tags:</text>
+<text x="618" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">  - topic/solar-system</text>
+<text x="618" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">---</text>
+<text x="618" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e"># Marte</text>
+<text x="618" y="330" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3fb950">Sin rastro de los comandos</text>
+</svg>

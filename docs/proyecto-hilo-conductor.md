@@ -48,6 +48,8 @@ knowledge-vault/
 ├── maps/                 # MOCs (semana 05) y canvas (semana 07)
 ├── journal/              # daily notes (semana 06)
 ├── templates/            # plantillas (semanas 06 y 10)
+├── scripts/              # funciones JavaScript de Templater (semana 10)
+├── views/                # vistas reutilizables de DataviewJS (semana 10)
 ├── attachments/          # imágenes y PDF
 └── vault-companion/      # plugin propio (semanas 16-19)
 ```

@@ -1,0 +1,5 @@
+{
+  "defaultDateFormat": "yyyy-MM-dd",
+  "enableDataviewJs": false,
+  "enableInlineDataview": true
+}
