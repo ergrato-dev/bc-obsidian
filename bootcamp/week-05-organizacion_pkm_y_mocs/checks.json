@@ -1,0 +1,76 @@
+{
+  "semana": "05",
+  "titulo": "Organización PKM y MOCs",
+  "checks": [
+    {
+      "id": "home-copiado",
+      "descripcion": "Home.md viene de la semana 04, sin marcadores TODO",
+      "cmd": "test -f {proyecto}/Home.md && ! grep -q TODO {proyecto}/Home.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "diez-notas",
+      "descripcion": "domain/ tiene al menos 10 notas con type, status y created",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 10 && vaultcheck require-props {proyecto} --keys type,status,created --folder domain",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "inbox-vacio",
+      "descripcion": "inbox/ no tiene notas sin procesar",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 10 && test -z \"$(find {proyecto}/inbox -name '*.md')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "dos-mocs",
+      "descripcion": "maps/ tiene al menos 2 MOCs con type: moc",
+      "cmd": "test \"$(find {proyecto}/maps -name '*.md' -exec grep -lx 'type: moc' {} + | wc -l)\" -ge 2",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "mocs-con-notas",
+      "descripcion": "Cada MOC enlaza al menos 4 notas distintas de domain/",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder maps)\" -ge 2 && for f in {proyecto}/maps/*.md; do test \"$(vaultcheck links {proyecto} \"$(basename \"$f\" .md)\" | grep '^domain/' | sed 's/#.*//' | sort -u | wc -l)\" -ge 4 || { echo \"$f\"; exit 1; }; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "todas-en-un-mapa",
+      "descripcion": "Cada nota de domain/ está enlazada desde algún MOC",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 10 && for f in {proyecto}/domain/*.md; do vaultcheck backlinks {proyecto} \"$(basename \"$f\" .md)\" | grep -q '^maps/' || { echo \"$f\"; exit 1; }; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "home-enlaza-mocs",
+      "descripcion": "Home enlaza todos los MOCs",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder maps)\" -ge 2 && for f in {proyecto}/maps/*.md; do vaultcheck backlinks {proyecto} \"$(basename \"$f\" .md)\" | grep -qx 'Home.md' || { echo \"$f\"; exit 1; }; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "estructura-explicada",
+      "descripcion": "Home explica la estructura en la sección \"Cómo está organizado\" (40 palabras o más)",
+      "cmd": "test \"$(awk '/^## Cómo está organizado/{f=1;next} /^## /{f=0} f' {proyecto}/Home.md | wc -w)\" -ge 40",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "adjuntos-en-su-sitio",
+      "descripcion": "Imágenes y PDF solo en attachments/, y todos usados por alguna nota",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 10 && test -z \"$(find {proyecto} -type f \\( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.gif' -o -iname '*.webp' -o -iname '*.svg' -o -iname '*.pdf' \\) -not -path '{proyecto}/attachments/*')\" && for f in {proyecto}/attachments/*; do case \"$f\" in */.gitkeep) continue;; esac; grep -rqF \"$(basename \"$f\")\" --include=*.md {proyecto} || { echo \"sin uso: $f\"; exit 1; }; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "sin-enlaces-rotos",
+      "descripcion": "Ningún enlace roto tras reorganizar",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 10 && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    }
+  ]
+}

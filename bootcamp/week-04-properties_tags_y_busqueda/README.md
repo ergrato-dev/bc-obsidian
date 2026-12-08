@@ -69,6 +69,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 03 — Enlaces internos y backlinks](../week-03-enlaces_internos_y_backlinks/README.md) | **Semana 04 — Properties, tags y búsqueda** | Semana 05 — Organización PKM y MOCs |
+| [← Semana 03 — Enlaces internos y backlinks](../week-03-enlaces_internos_y_backlinks/README.md) | **Semana 04 — Properties, tags y búsqueda** | [Semana 05 — Organización PKM y MOCs →](../week-05-organizacion_pkm_y_mocs/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)

@@ -22,6 +22,6 @@
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Recursos — web](../4-recursos/webgrafia/README.md) | — |
+| ← [Recursos — web](../4-recursos/webgrafia/README.md) | [Semana 05 — Organización PKM y MOCs](../../week-05-organizacion_pkm_y_mocs/README.md) → |
 
 [↑ Semana 04](../README.md)

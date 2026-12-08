@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img">
+  <title>Flujo del inbox: capturar en inbox, procesar cada nota con una de tres decisiones: borrar si no sirve, fundir con una nota existente si la repite, o convertir en nota del dominio con properties, enlaces y un lugar en un MOC</title>
+  <rect width="900" height="340" fill="#0d1117"/>
+  <rect x="30" y="140" width="130" height="50" rx="8" fill="#161b22" stroke="#f78166" stroke-width="2"/><text x="95" y="170" text-anchor="middle" fill="#f78166" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15">Capturar</text>
+  <text x="95" y="215" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">Ctrl+N · sin pensar</text>
+  <line x1="160" y1="165" x2="210" y2="165" stroke="#8b949e" stroke-width="2"/><polygon points="210,159 220,165 210,171" fill="#8b949e"/>
+  <rect x="220" y="140" width="130" height="50" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/><text x="285" y="170" text-anchor="middle" fill="#a882ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15">inbox/</text>
+  <text x="285" y="215" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">procesar a menudo</text>
+  <line x1="350" y1="165" x2="440" y2="65" stroke="#8b949e" stroke-width="2"/><line x1="350" y1="165" x2="440" y2="165" stroke="#8b949e" stroke-width="2"/><line x1="350" y1="165" x2="440" y2="265" stroke="#8b949e" stroke-width="2"/>
+  <rect x="440" y="40" width="150" height="50" rx="8" fill="#161b22" stroke="#f85149" stroke-width="2"/><text x="515" y="70" text-anchor="middle" fill="#f85149" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15">Borrar</text>
+  <text x="610" y="70" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">ya no sirve · va a .trash/</text>
+  <rect x="440" y="140" width="150" height="50" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="2"/><text x="515" y="170" text-anchor="middle" fill="#e3b341" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15">Fundir</text>
+  <text x="610" y="160" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">repite una nota existente</text>
+  <text x="610" y="180" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Note composer: Merge</text>
+  <rect x="440" y="240" width="150" height="50" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="2"/><text x="515" y="270" text-anchor="middle" fill="#3fb950" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15">Convertir</text>
+  <text x="610" y="252" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">a domain/ con properties,</text>
+  <text x="610" y="272" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">dos enlaces y un sitio en un MOC</text>
+  <text x="450" y="325" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">el inbox termina vacío: cada nota sale por uno de los tres caminos</text>
+</svg>

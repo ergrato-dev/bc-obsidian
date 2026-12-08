@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img">
+  <title>Anatomía de un MOC: Home enlaza dos MOCs; cada MOC agrupa sus notas en secciones con una frase por enlace; la nota Binoculares 10x50 aparece en los dos MOCs</title>
+  <rect width="900" height="400" fill="#0d1117"/>
+  <rect x="380" y="24" width="140" height="40" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/><text x="450" y="49" text-anchor="middle" fill="#a882ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15">Home</text>
+  <line x1="450" y1="64" x2="230" y2="110" stroke="#a882ff" stroke-width="2"/><line x1="450" y1="64" x2="670" y2="110" stroke="#a882ff" stroke-width="2"/>
+  <rect x="80" y="110" width="300" height="130" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="100" y="136" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Mapa del sistema solar</text>
+  <text x="100" y="160" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">## Con binoculares</text>
+  <text x="100" y="180" fill="#58a6ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">[[Luna]]: el primer objetivo</text>
+  <text x="100" y="200" fill="#58a6ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">[[Júpiter]] con [[Binoculares 10x50]]</text>
+  <text x="100" y="220" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">## Con telescopio · [[Saturno]]</text>
+  <rect x="520" y="110" width="300" height="130" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="540" y="136" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Mapa del equipo</text>
+  <text x="540" y="160" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">## Para empezar</text>
+  <text x="540" y="180" fill="#58a6ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">[[Binoculares 10x50]]: sin montura</text>
+  <text x="540" y="200" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">## Siguiente paso</text>
+  <text x="540" y="220" fill="#58a6ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">[[Telescopio refractor]]</text>
+  <line x1="150" y1="240" x2="90" y2="300" stroke="#58a6ff" stroke-width="2"/><line x1="210" y1="240" x2="210" y2="300" stroke="#58a6ff" stroke-width="2"/><line x1="300" y1="240" x2="330" y2="300" stroke="#58a6ff" stroke-width="2"/><line x1="330" y1="240" x2="475" y2="300" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="620" y1="240" x2="475" y2="300" stroke="#58a6ff" stroke-width="2"/><line x1="720" y1="240" x2="690" y2="300" stroke="#58a6ff" stroke-width="2"/>
+  <rect x="40" y="300" width="100" height="36" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/><text x="90" y="323" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Luna</text><rect x="160" y="300" width="100" height="36" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/><text x="210" y="323" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Júpiter</text><rect x="280" y="300" width="100" height="36" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/><text x="330" y="323" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Saturno</text>
+  <rect x="400" y="300" width="150" height="36" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="2"/><text x="475" y="323" text-anchor="middle" fill="#3fb950" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">Binoculares 10x50</text><rect x="620" y="300" width="160" height="36" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/><text x="700" y="323" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">Telescopio refractor</text>
+  <text x="475" y="365" text-anchor="middle" fill="#3fb950" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">una nota puede estar en varios MOCs</text>
+  <text x="450" y="390" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Home → MOC → nota: un camino corto hacia cualquier nota</text>
+</svg>

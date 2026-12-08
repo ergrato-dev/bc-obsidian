@@ -18,7 +18,7 @@ sin publicar no llevan enlace.
 | [02](week-02-obsidian_flavored_markdown/README.md) | [Obsidian Flavored Markdown](week-02-obsidian_flavored_markdown/README.md) | ✅ |
 | [03](week-03-enlaces_internos_y_backlinks/README.md) | [Enlaces internos y backlinks](week-03-enlaces_internos_y_backlinks/README.md) | ✅ |
 | [04](week-04-properties_tags_y_busqueda/README.md) | [Properties, tags y búsqueda](week-04-properties_tags_y_busqueda/README.md) | ✅ |
-| 05 | Organización PKM y MOCs | ⏳ |
+| [05](week-05-organizacion_pkm_y_mocs/README.md) | [Organización PKM y MOCs](week-05-organizacion_pkm_y_mocs/README.md) | ✅ |
 
 ### Fase — Core plugins (S06-08, 42 h)
 
