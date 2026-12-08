@@ -5,6 +5,7 @@ sin reimplementar el parser en cada check. Resuelve los enlaces como Obsidian:
 por nombre de archivo en cualquier carpeta, o por ruta si el enlace la trae.
 
 Uso: python vaultcheck.py <subcomando> VAULT [args]  (lista: --help)
+     python vaultcheck.py yaml ARCHIVO...  (un .base como JSON, para jq)
 Salida: 0 si la condicion se cumple, 1 si no, 2 por uso incorrecto.
 """
 
@@ -254,6 +255,22 @@ def cmd_tags(v: Vault, a):
     return 0
 
 
+def cmd_yaml(_, a):
+    # Los .base son YAML y jq solo lee JSON: esto los traduce para que los
+    # checks y los labs los consulten con jq igual que un .canvas.
+    code = 0
+    for f in a.files:
+        try:
+            with open(f, encoding="utf-8") as fh:
+                data = yaml.safe_load(fh)
+        except (OSError, yaml.YAMLError) as e:
+            print(f"YAML invalido: {e}", file=sys.stderr)
+            code = 1
+            continue
+        print(json.dumps(data, ensure_ascii=False, indent=2, default=str))
+    return code
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="vaultcheck", description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -280,9 +297,12 @@ def main(argv=None) -> int:
     s.add_argument("--folder")
     add("frontmatter", cmd_frontmatter, "el frontmatter de toda nota es YAML valido")
     add("tags", cmd_tags, "tags del vault o de una nota").add_argument("--note")
+    s = sub.add_parser("yaml", help="imprime cada archivo YAML (.base) como JSON")
+    s.add_argument("files", nargs="+")
+    s.set_defaults(fn=cmd_yaml, vault=None)
 
     a = p.parse_args(argv)
-    return a.fn(Vault(a.vault), a)
+    return a.fn(Vault(a.vault) if a.vault else None, a)
 
 
 if __name__ == "__main__":

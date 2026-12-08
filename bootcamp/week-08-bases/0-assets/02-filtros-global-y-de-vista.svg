@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img">
+  <title>Todos los archivos del vault pasan por el filtro global file.inFolder("domain") y quedan 7 notas; después cada vista aplica su filtro propio: Todo, en tabla y sin filtro propio, muestra las 7; Pendientes, en lista con status != "done", muestra 5; Instrumentos, en tarjetas con type == "instrument", muestra 3</title>
+  <rect width="900" height="420" fill="#0d1117"/>
+  <text x="450" y="34" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" text-anchor="middle" font-weight="600">Un archivo entra en una vista si cumple el filtro global Y el de la vista</text>
+  <rect x="30" y="90" width="200" height="130" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="130" y="120" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" text-anchor="middle">Todo el vault</text>
+  <text x="130" y="146" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">notas de domain/</text>
+  <text x="130" y="166" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">Home, MOC, imágenes</text>
+  <text x="130" y="186" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">inbox, plantillas…</text>
+  <line x1="230" y1="155" x2="279.0" y2="155.0" stroke="#58a6ff" stroke-width="2"/><polygon points="290.0,155.0 279.0,149.0 279.0,161.0" fill="#58a6ff"/>
+  <rect x="290" y="105" width="230" height="100" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="405" y="132" fill="#a882ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" text-anchor="middle">Filtro global (All views)</text>
+  <text x="405" y="160" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="middle">file.inFolder("domain")</text>
+  <text x="405" y="186" fill="#3fb950" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">quedan 7 notas</text>
+  <line x1="520" y1="155" x2="590.7" y2="110.8" stroke="#58a6ff" stroke-width="2"/><polygon points="600.0,105.0 587.5,105.7 593.9,115.9" fill="#58a6ff"/>
+  <rect x="600" y="60" width="270" height="90" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="616" y="84" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Todo</text>
+  <text x="856" y="84" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="end">table</text>
+  <text x="616" y="110" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">This view: </text>
+  <text x="696" y="110" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">sin filtro propio</text>
+  <text x="616" y="136" fill="#3fb950" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">7 notas</text>
+  <line x1="520" y1="155" x2="591.7" y2="217.8" stroke="#58a6ff" stroke-width="2"/><polygon points="600.0,225.0 595.7,213.2 587.8,222.3" fill="#58a6ff"/>
+  <rect x="600" y="180" width="270" height="90" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="616" y="204" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Pendientes</text>
+  <text x="856" y="204" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="end">list</text>
+  <text x="616" y="230" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">This view: </text>
+  <text x="696" y="230" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">status != "done"</text>
+  <text x="616" y="256" fill="#3fb950" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">5 notas</text>
+  <line x1="520" y1="155" x2="595.7" y2="334.9" stroke="#58a6ff" stroke-width="2"/><polygon points="600.0,345.0 601.3,332.5 590.2,337.2" fill="#58a6ff"/>
+  <rect x="600" y="300" width="270" height="90" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="616" y="324" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Instrumentos</text>
+  <text x="856" y="324" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="end">cards</text>
+  <text x="616" y="350" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">This view: </text>
+  <text x="696" y="350" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">type == "instrument"</text>
+  <text x="616" y="376" fill="#3fb950" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">3 notas</text>
+  <text x="30" y="300" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">El filtro global se escribe una vez;</text>
+  <text x="30" y="322" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">cada vista solo añade lo suyo.</text>
+</svg>

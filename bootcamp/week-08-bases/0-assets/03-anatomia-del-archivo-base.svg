@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 523" role="img">
+  <title>Las secciones de un archivo .base: filters guarda el filtro global; formulas, las columnas calculadas como texto; properties, el nombre visible de cada columna; views es una lista de vistas, y cada vista tiene type (el layout), name, filters propios, order (las columnas), sort, groupBy y summaries</title>
+  <rect width="900" height="523" fill="#0d1117"/>
+  <text x="450" y="34" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" text-anchor="middle" font-weight="600">Las secciones de un .base; views es una lista de vistas</text>
+  <rect x="30" y="56" width="430" height="68" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="1.5"/>
+  <text x="46" y="78" fill="#a882ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">filters:</text>
+  <text x="60.4" y="98" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">and:</text>
+  <text x="74.8" y="118" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">- file.inFolder("domain")</text>
+  <text x="490" y="95" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Filtro global: vale para todas las vistas</text>
+  <rect x="30" y="138" width="430" height="48" rx="8" fill="#161b22" stroke="#f78166" stroke-width="1.5"/>
+  <text x="46" y="160" fill="#f78166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">formulas:</text>
+  <text x="60.4" y="180" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">aumento_max: aperture_mm * 2</text>
+  <text x="490" y="167" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Columnas calculadas, siempre como texto</text>
+  <rect x="30" y="200" width="430" height="68" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="46" y="222" fill="#e3b341" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">properties:</text>
+  <text x="60.4" y="242" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">formula.aumento_max:</text>
+  <text x="74.8" y="262" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">displayName: Aumento máximo</text>
+  <text x="490" y="239" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Nombre visible de cada columna</text>
+  <rect x="30" y="282" width="840" height="221" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="46" y="304" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">views:</text>
+  <text x="60.4" y="326" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">- type: table</text>
+  <text x="560" y="326" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">layout</text>
+  <text x="74.8" y="347" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">name: Todo</text>
+  <text x="560" y="347" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">nombre, el de #Todo en un embed</text>
+  <text x="74.8" y="368" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">filters: …</text>
+  <text x="560" y="368" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">filtro solo de esta vista</text>
+  <text x="74.8" y="389" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">order: [file.name, type, formula.estado]</text>
+  <text x="560" y="389" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">columnas visibles, en orden</text>
+  <text x="74.8" y="410" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">sort: [{property: created, direction: DESC}]</text>
+  <text x="560" y="410" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">orden de las filas</text>
+  <text x="74.8" y="431" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">groupBy: {property: type, direction: ASC}</text>
+  <text x="560" y="431" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">secciones por valor</text>
+  <text x="74.8" y="452" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">summaries: {formula.aumento_max: Max}</text>
+  <text x="560" y="452" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">fila de resumen</text>
+  <text x="60.4" y="473" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">- type: list</text>
+  <text x="560" y="473" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">otra vista, con sus claves</text>
+  <text x="74.8" y="494" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">name: Pendientes</text>
+</svg>

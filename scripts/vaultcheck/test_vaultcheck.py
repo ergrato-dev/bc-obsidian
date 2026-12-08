@@ -51,6 +51,14 @@ class VaultcheckTest(unittest.TestCase):
         self.assertEqual(run("tags", self.v), (0, "idea/semilla\nmoc"))
         self.assertEqual(run("notes", self.v), (0, "4"))
 
+    def test_yaml(self):
+        base = Path(self.v, "x.base")
+        base.write_text("views:\n  - type: table\n    name: T\n", encoding="utf-8")
+        self.assertEqual(run("yaml", str(base))[0], 0)
+        self.assertIn('"type": "table"', run("yaml", str(base))[1])
+        base.write_text("views: [\n", encoding="utf-8")
+        self.assertEqual(run("yaml", str(base))[0], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

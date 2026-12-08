@@ -1,0 +1,104 @@
+{
+  "semana": "08",
+  "titulo": "Bases",
+  "checks": [
+    {
+      "id": "home-copiado",
+      "descripcion": "Home.md viene de la semana 07, sin marcadores TODO",
+      "cmd": "test -f {proyecto}/Home.md && ! grep -q TODO {proyecto}/Home.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "base-en-maps",
+      "descripcion": "maps/ tiene al menos un archivo .base",
+      "cmd": "ls {proyecto}/maps/*.base",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "base-valida",
+      "descripcion": "Cada .base de maps/ es YAML válido y tiene una lista views",
+      "cmd": "vaultcheck yaml {proyecto}/maps/*.base >/dev/null && vaultcheck yaml {proyecto}/maps/*.base 2>/dev/null | jq -e -s 'length > 0 and all(.[]; type == \"object\" and (.views | type == \"array\" and length > 0))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "filtro-domain",
+      "descripcion": "Un .base tiene un filtro global que se queda con las notas de domain/",
+      "cmd": "vaultcheck yaml {proyecto}/maps/*.base 2>/dev/null | jq -e -s 'any(.[]; .filters != null and (.filters | tostring | test(\"domain\")))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "tres-vistas",
+      "descripcion": "Un .base tiene al menos 3 vistas, cada una con nombre distinto",
+      "cmd": "vaultcheck yaml {proyecto}/maps/*.base 2>/dev/null | jq -e -s 'any(.[]; (.views | length >= 3) and ([.views[].name | strings] | unique | length) == (.views | length))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "dos-layouts",
+      "descripcion": "Las vistas usan al menos 2 layouts distintos (table, cards, list...)",
+      "cmd": "vaultcheck yaml {proyecto}/maps/*.base 2>/dev/null | jq -e -s 'any(.[]; [.views[].type] | unique | length >= 2)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "vista-filtrada",
+      "descripcion": "Al menos una vista tiene un filtro propio",
+      "cmd": "vaultcheck yaml {proyecto}/maps/*.base 2>/dev/null | jq -e -s 'any(.[].views[]; .filters != null)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "orden-o-grupo",
+      "descripcion": "Al menos una vista ordena (sort) o agrupa (groupBy)",
+      "cmd": "vaultcheck yaml {proyecto}/maps/*.base 2>/dev/null | jq -e -s 'any(.[].views[]; (.sort | length > 0) or .groupBy != null)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "dos-formulas",
+      "descripcion": "Un .base define al menos 2 fórmulas",
+      "cmd": "vaultcheck yaml {proyecto}/maps/*.base 2>/dev/null | jq -e -s 'any(.[]; (.formulas // {}) | length >= 2 and all(.[]; type == \"string\"))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "formulas-en-vista",
+      "descripcion": "Al menos 2 fórmulas definidas se muestran como columna de alguna vista",
+      "cmd": "vaultcheck yaml {proyecto}/maps/*.base 2>/dev/null | jq -e -s 'any(.[]; ((.formulas // {}) | keys | map(\"formula.\" + .)) as $f | [.views[].order[]? | select(IN($f[]))] | unique | length >= 2)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "resumen",
+      "descripcion": "Al menos una vista tiene un resumen (summaries) en una columna",
+      "cmd": "vaultcheck yaml {proyecto}/maps/*.base 2>/dev/null | jq -e -s 'any(.[].views[]; .summaries | length > 0)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "home-base",
+      "descripcion": "Home embebe o enlaza un .base de maps/",
+      "cmd": "vaultcheck links {proyecto} Home | grep -qE '^maps/.+\\.base'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 8"
+    },
+    {
+      "id": "quince-notas",
+      "descripcion": "domain/ tiene al menos 15 notas con type, status y created",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 15 && vaultcheck require-props {proyecto} --folder domain --keys type,status,created",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 9"
+    },
+    {
+      "id": "sin-enlaces-rotos",
+      "descripcion": "Ningún enlace interno roto, tampoco a encabezados ni bloques",
+      "cmd": "ls {proyecto}/maps/*.base >/dev/null && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 10"
+    }
+  ]
+}

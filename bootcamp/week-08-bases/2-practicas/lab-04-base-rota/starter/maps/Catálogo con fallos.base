@@ -1,0 +1,33 @@
+filters:
+  and:
+    - file.inFolder("domain")
+formulas:
+  aumento_max: aperture * 2
+  brillo: 'if(magnitude < 0, "muy brillante", "brillante")'
+views:
+  - type: table
+    name: Borradores
+    filters:
+      and:
+        - status == draft
+    order:
+      - file.name
+      - status
+      - formula.brilo
+  - type: table
+    name: Instrumentos
+    filters:
+      and:
+        - type == "instrument"
+    order:
+      - file.name
+      - aperture_mm
+      - formula.aumento_max
+  - type: cards
+    name: Galería
+    groupBy:
+      property: tipo
+      direction: ASC
+    order:
+      - file.name
+      - formula.brillo

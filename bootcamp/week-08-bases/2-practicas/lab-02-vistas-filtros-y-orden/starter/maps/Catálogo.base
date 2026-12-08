@@ -1,0 +1,13 @@
+filters:
+  and:
+    - file.inFolder("domain")
+views:
+  - type: table
+    name: Todo
+    order:
+      - file.name
+      - type
+      - status
+      - created
+      - magnitude
+      - aperture_mm

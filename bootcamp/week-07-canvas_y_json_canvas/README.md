@@ -69,6 +69,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 06 — Daily notes, templates y workspaces](../week-06-daily_notes_templates_y_workspaces/README.md) | **Semana 07 — Canvas y JSON Canvas** | Semana 08 — Bases |
+| [← Semana 06 — Daily notes, templates y workspaces](../week-06-daily_notes_templates_y_workspaces/README.md) | **Semana 07 — Canvas y JSON Canvas** | [Semana 08 — Bases →](../week-08-bases/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)

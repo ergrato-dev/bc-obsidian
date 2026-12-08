@@ -53,8 +53,9 @@ Función disponible en todo `cmd` y comando del laboratorio (`docker compose run
 | `require-props VAULT --keys a,b [--folder F]` | toda nota (de F) tiene esas properties no vacías | las que fallan |
 | `frontmatter VAULT` | todo frontmatter es YAML válido | los inválidos |
 | `tags VAULT [--note NOTA]` | siempre | tags, uno por línea, en minúsculas |
+| `yaml ARCHIVO...` | todos son YAML válido | cada archivo como JSON, para leerlo con `jq` (los `.base`) |
 
-Para los JSON de `.obsidian/` y los `.canvas` se usa `jq` directamente.
+Para los JSON de `.obsidian/` y los `.canvas` se usa `jq` directamente; los `.base` pasan antes por `vaultcheck yaml`.
 
 ## Reglas para escribir checks
 

@@ -1,0 +1,7 @@
+{
+  "types": {
+    "created": "date",
+    "magnitude": "number",
+    "aperture_mm": "number"
+  }
+}

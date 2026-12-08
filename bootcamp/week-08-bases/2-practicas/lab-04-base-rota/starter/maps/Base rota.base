@@ -1,0 +1,12 @@
+filters:
+  and:
+    - file.inFolder("domain")
+    - !file.hasTag("topic/deep-sky")
+formulas:
+  ficha: "Nota: " + file.name
+views:
+  - type: table
+    name: Sin cielo profundo
+    order:
+      - file.name
+      - formula.ficha
