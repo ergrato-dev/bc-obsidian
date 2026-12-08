@@ -70,6 +70,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 04 — Properties, tags y búsqueda](../week-04-properties_tags_y_busqueda/README.md) | **Semana 05 — Organización PKM y MOCs** | Semana 06 — Daily notes, templates y workspaces |
+| [← Semana 04 — Properties, tags y búsqueda](../week-04-properties_tags_y_busqueda/README.md) | **Semana 05 — Organización PKM y MOCs** | [Semana 06 — Daily notes, templates y workspaces →](../week-06-daily_notes_templates_y_workspaces/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)

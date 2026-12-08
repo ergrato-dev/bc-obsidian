@@ -24,7 +24,7 @@ sin publicar no llevan enlace.
 
 | Semana | Tema | Estado |
 |:--:|---|:--:|
-| 06 | Daily notes, templates y workspaces | ⏳ |
+| [06](week-06-daily_notes_templates_y_workspaces/README.md) | [Daily notes, templates y workspaces](week-06-daily_notes_templates_y_workspaces/README.md) | ✅ |
 | 07 | Canvas y JSON Canvas | ⏳ |
 | 08 | Bases | ⏳ |
 

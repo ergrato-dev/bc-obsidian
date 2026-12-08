@@ -1,0 +1,12 @@
+# Astronomía observacional
+
+Vault de práctica: notas de observación del cielo con instrumentos de aficionado.
+
+## Notas
+
+- Objetos: [[Luna]] y [[Júpiter]]
+- Instrumentos: [[Binoculares 10x50]] y [[Telescopio refractor]]
+
+## Mapas
+
+- [[Mapa del cielo]]: qué mirar esta temporada.

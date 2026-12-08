@@ -1,0 +1,111 @@
+{
+  "semana": "06",
+  "titulo": "Daily notes, templates y workspaces",
+  "checks": [
+    {
+      "id": "home-copiado",
+      "descripcion": "Home.md viene de la semana 05, sin marcadores TODO",
+      "cmd": "test -f {proyecto}/Home.md && ! grep -q TODO {proyecto}/Home.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "plugins-activos",
+      "descripcion": "Daily notes, Templates y Workspaces están activados",
+      "cmd": "jq -e '(if type == \"array\" then . else to_entries | map(select(.value) | .key) end) as $on | [\"daily-notes\", \"templates\", \"workspaces\"] - $on | length == 0' {proyecto}/.obsidian/core-plugins.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "carpeta-plantillas",
+      "descripcion": "Templates usa la carpeta templates",
+      "cmd": "jq -e '.folder == \"templates\"' {proyecto}/.obsidian/templates.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "tres-plantillas",
+      "descripcion": "templates/ tiene Daily.md y al menos otras 2 plantillas",
+      "cmd": "test -f {proyecto}/templates/Daily.md && test \"$(vaultcheck notes {proyecto} --folder templates)\" -ge 3",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "plantillas-con-fecha",
+      "descripcion": "Cada plantilla tiene la property type y rellena la fecha con {{date}}",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder templates)\" -ge 3 && for f in {proyecto}/templates/*.md; do grep -q '^type: ' \"$f\" && grep -qF '{{date' \"$f\" || { echo \"$f\"; exit 1; }; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "frontmatter-valido",
+      "descripcion": "Todo frontmatter es YAML válido, también el de las plantillas",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder templates)\" -ge 3 && vaultcheck frontmatter {proyecto}",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "daily-config",
+      "descripcion": "Daily notes crea YYYY-MM-DD en journal/ con la plantilla templates/Daily",
+      "cmd": "jq -e '.folder == \"journal\" and ((.format // \"\") | . == \"\" or . == \"YYYY-MM-DD\") and ((.template // \"\") | sub(\"\\\\.md$\"; \"\") == \"templates/Daily\")' {proyecto}/.obsidian/daily-notes.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "cinco-dailies",
+      "descripcion": "journal/ tiene al menos 5 daily notes con nombre YYYY-MM-DD",
+      "cmd": "test \"$(find {proyecto}/journal -regextype posix-extended -regex '.*/[0-9]{4}-[0-9]{2}-[0-9]{2}\\.md' | wc -l)\" -ge 5",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "dailies-con-props",
+      "descripcion": "Cada daily note tiene type: daily y created",
+      "cmd": "test \"$(find {proyecto}/journal -name '*.md' | wc -l)\" -ge 5 && vaultcheck require-props {proyecto} --keys type,created --folder journal && test -z \"$(grep -Lx 'type: daily' {proyecto}/journal/*.md)\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "dailies-enlazan",
+      "descripcion": "Cada daily note enlaza al menos una nota de domain/",
+      "cmd": "test \"$(find {proyecto}/journal -name '*.md' | wc -l)\" -ge 5 && for f in {proyecto}/journal/*.md; do vaultcheck links {proyecto} \"$(basename \"$f\" .md)\" | grep -q '^domain/' || { echo \"$f\"; exit 1; }; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "sin-variables-sueltas",
+      "descripcion": "Ninguna nota fuera de templates/ conserva variables {{...}} sin rellenar",
+      "cmd": "test \"$(find {proyecto}/journal -name '*.md' | wc -l)\" -ge 5 && test -z \"$(grep -rlF '{{' --include=*.md --exclude-dir=templates --exclude-dir=.obsidian {proyecto})\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "doce-notas",
+      "descripcion": "domain/ tiene al menos 12 notas con type, status y created",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 12 && vaultcheck require-props {proyecto} --keys type,status,created --folder domain",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "home-diario",
+      "descripcion": "Home tiene una búsqueda embebida de journal/",
+      "cmd": "awk '/^```query/{q=1;next} /^```/{q=0} q' {proyecto}/Home.md | grep -q 'path:journal'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "dos-workspaces",
+      "descripcion": "Hay al menos 2 workspaces guardados",
+      "cmd": "jq -e '.workspaces | length >= 2' {proyecto}/.obsidian/workspaces.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 8"
+    },
+    {
+      "id": "sin-enlaces-rotos",
+      "descripcion": "Ningún enlace roto",
+      "cmd": "test \"$(find {proyecto}/journal -name '*.md' | wc -l)\" -ge 5 && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 9"
+    }
+  ]
+}

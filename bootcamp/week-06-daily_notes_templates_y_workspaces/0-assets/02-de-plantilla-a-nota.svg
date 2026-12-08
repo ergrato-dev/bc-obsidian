@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" role="img">
+  <title>La plantilla templates/Object.md, con las variables title, date y time, pasa por Insert template y se convierte en domain/Marte.md con el título Marte, la fecha 2026-12-07 y la hora 21:40 sustituidos una sola vez</title>
+  <rect width="900" height="350" fill="#0d1117"/>
+  <rect x="30" y="40" width="320" height="250" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="50" y="68" fill="#a882ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">templates/Object.md</text>
+  <text x="50" y="100" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">---</text>
+  <text x="50" y="124" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">type: object</text>
+  <text x="50" y="148" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">status: draft</text>
+  <text x="50" y="172" fill="#f78166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">created: "{{date}}"</text>
+  <text x="50" y="196" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">---</text>
+  <text x="50" y="220" fill="#f78166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13"># {{title}}</text>
+  <text x="50" y="244" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13"></text>
+  <text x="50" y="268" fill="#f78166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">Empecé a las {{time}}</text>
+  <line x1="360" y1="165" x2="520" y2="165" stroke="#f78166" stroke-width="2"/><polygon points="530,165 520,159 520,171" fill="#f78166"/>
+  <text x="445" y="145" fill="#f78166" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" text-anchor="middle">Insert template</text>
+  <text x="445" y="195" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">se sustituye una vez,</text>
+  <text x="445" y="212" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">al insertar</text>
+  <rect x="540" y="40" width="330" height="250" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="560" y="68" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">domain/Marte.md</text>
+  <text x="560" y="100" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">---</text>
+  <text x="560" y="124" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">type: object</text>
+  <text x="560" y="148" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">status: draft</text>
+  <text x="560" y="172" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">created: 2026-12-07</text>
+  <text x="560" y="196" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">---</text>
+  <text x="560" y="220" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13"># Marte</text>
+  <text x="560" y="244" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13"></text>
+  <text x="560" y="268" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">Empecé a las 21:40</text>
+  <text x="450" y="325" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" text-anchor="middle">{{title}} = título de la nota · {{date}} = hoy (YYYY-MM-DD) · {{time}} = ahora (HH:mm)</text>
+</svg>

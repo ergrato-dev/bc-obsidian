@@ -1,0 +1,6 @@
+{
+  "types": {
+    "created": "date",
+    "observed": "date"
+  }
+}

@@ -22,6 +22,6 @@
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Recursos — web](../4-recursos/webgrafia/README.md) | — |
+| ← [Recursos — web](../4-recursos/webgrafia/README.md) | [Semana 06 — Daily notes, templates y workspaces](../../week-06-daily_notes_templates_y_workspaces/README.md) → |
 
 [↑ Semana 05](../README.md)

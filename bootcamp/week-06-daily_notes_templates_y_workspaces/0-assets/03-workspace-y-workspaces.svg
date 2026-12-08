@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img">
+  <title>Dos archivos en .obsidian: workspace.json guarda el estado actual de la ventana, cambia a cada clic y queda fuera de Git por el .gitignore; workspaces.json guarda los layouts con nombre Escritura y Revisión, cambia solo al guardar y se versiona con el vault</title>
+  <rect width="900" height="340" fill="#0d1117"/>
+  <text x="30" y="38" fill="#a882ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">.obsidian/</text>
+  <rect x="30" y="60" width="390" height="220" rx="8" fill="#161b22" stroke="#f85149" stroke-width="2"/>
+  <text x="50" y="92" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">workspace.json</text>
+  <text x="50" y="122" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">estado actual de la ventana</text>
+  <text x="50" y="144" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">pestañas abiertas · lastOpenFiles</text>
+  <text x="50" y="180" fill="#e3b341" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">cambia a cada clic</text>
+  <rect x="50" y="205" width="350" height="52" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <text x="66" y="228" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">.gitignore</text>
+  <text x="66" y="247" fill="#f85149" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">.obsidian/workspace.json</text>
+  <rect x="480" y="60" width="390" height="220" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="500" y="92" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">workspaces.json</text>
+  <text x="500" y="122" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">layouts guardados con nombre</text>
+  <rect x="500" y="140" width="160" height="44" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="580" y="167" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" text-anchor="middle">Escritura</text>
+  <rect x="690" y="140" width="160" height="44" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="770" y="167" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" text-anchor="middle">Revisión</text>
+  <text x="500" y="214" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">cambia solo al guardar, cargar o borrar</text>
+  <text x="500" y="250" fill="#3fb950" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">se versiona con el vault</text>
+  <line x1="720" y1="300" x2="720" y2="292" stroke="#3fb950" stroke-width="2"/><polygon points="720,282 714,292 726,292" fill="#3fb950"/>
+  <text x="675" y="320" fill="#f78166" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" text-anchor="middle">Manage workspace layouts → Save</text>
+  <text x="225" y="315" fill="#f85149" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" text-anchor="middle">fuera de Git</text>
+</svg>
