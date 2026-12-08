@@ -1,0 +1,15 @@
+# Laboratorio de bc-obsidian. Uso: docs/setup-entorno.md
+#   docker compose build
+#   docker compose run --rm lab          # shell dentro del laboratorio
+#   ./scripts/verificar-semana.sh NN     # usa este contenedor por defecto
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: lab/Dockerfile
+    image: bc-obsidian-lab:1
+    hostname: bc-obsidian-lab
+    tty: true
+    stdin_open: true
+    volumes:
+      - .:/bc-obsidian

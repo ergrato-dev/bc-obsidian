@@ -1,0 +1,76 @@
+# Autograding
+
+Cada semana trae un `checks.json` con comprobaciones automáticas del proyecto semanal. `scripts/verificar-semana.sh NN` las ejecuta dentro del laboratorio Docker y da 60 de los 100 puntos de **Producto** (los otros 40 los pone el instructor revisando calidad).
+
+No hace falta tener Obsidian abierto: los checks leen los archivos del vault, igual que Obsidian.
+
+## Contrato de `checks.json`
+
+```json
+{
+  "semana": "03",
+  "titulo": "Enlaces internos y backlinks",
+  "checks": [
+    {
+      "id": "sin-enlaces-rotos",
+      "descripcion": "Ningún enlace interno apunta a una nota que no existe",
+      "cmd": "vaultcheck broken-links {proyecto}",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    }
+  ]
+}
+```
+
+| Campo | Qué es |
+|---|---|
+| `id` | Identificador corto en kebab-case, único en la semana |
+| `descripcion` | Lo que se comprueba, en una frase que entienda el estudiante |
+| `cmd` | Comando bash. Admite los marcadores de abajo |
+| `assert` | `exit0`, `exit!=0`, `exit=N`, `stdout~RE` o `stdout!~RE` (RE: regex extendida de `grep -E`) |
+| `pista` | Dónde se arregla: archivo, sección y paso |
+
+### Marcadores de `cmd`
+
+| Marcador | Se sustituye por |
+|---|---|
+| `{proyecto}` | `bootcamp/week-NN-*/3-proyecto/starter` (o `solucion` con `ENTREGA=solucion`) |
+| `{semana}` | `bootcamp/week-NN-*` |
+| `{raiz}` | raíz del repositorio |
+
+### `vaultcheck`
+
+Función disponible en todo `cmd`. Lee el vault como Obsidian: ignora carpetas que empiezan por punto, resuelve `[[enlaces]]` por nombre o por ruta y salta bloques de código y comentarios `%% %%`. Código: `scripts/vaultcheck/vaultcheck.py`.
+
+| Subcomando | Sale con 0 si… | Imprime |
+|---|---|---|
+| `notes VAULT [--folder F]` | siempre | número de notas `.md` |
+| `broken-links VAULT [--strict]` | ningún enlace roto (`--strict`: también `#encabezado` y `#^bloque`) | los enlaces rotos |
+| `links VAULT NOTA` | siempre | destinos de los enlaces de NOTA |
+| `backlinks VAULT NOTA [--min N]` | al menos N notas enlazan a NOTA | esas notas |
+| `orphans VAULT` | ninguna nota sin enlaces de entrada ni de salida | las huérfanas |
+| `prop VAULT NOTA CLAVE` | la property existe | su valor en JSON |
+| `require-props VAULT --keys a,b [--folder F]` | toda nota (de F) tiene esas properties no vacías | las que fallan |
+| `frontmatter VAULT` | todo frontmatter es YAML válido | los inválidos |
+| `tags VAULT [--note NOTA]` | siempre | tags, uno por línea, en minúsculas |
+
+Para los JSON de `.obsidian/` y los `.canvas` se usa `jq` directamente.
+
+## Reglas para escribir checks
+
+1. **El `checks.json` se escribe antes que el contenido** de la semana: define qué produce el proyecto.
+2. Cada check falla con el `starter/` sin tocar y pasa con la solución de referencia.
+3. Un check comprueba una sola cosa y su pista apunta al paso exacto del proyecto que la produce.
+4. Nada depende del dominio del estudiante: se comprueban estructura, cantidades y formato, nunca textos concretos de su tema.
+
+## Soluciones de referencia
+
+Viven en el repo privado `ergrato-dev/bc-instructor`, en `bc-obsidian/week-NN-slug/3-proyecto/solucion/`. Para validarlas:
+
+```bash
+cp -a ../bc-instructor/bc-obsidian/week-NN-slug/3-proyecto/solucion bootcamp/week-NN-slug/3-proyecto/
+ENTREGA=solucion ./scripts/verificar-semana.sh NN
+rm -rf bootcamp/week-NN-slug/3-proyecto/solucion
+```
+
+El último paso es obligatorio: ninguna solución se queda en este repositorio.

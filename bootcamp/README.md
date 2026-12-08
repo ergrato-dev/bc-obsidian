@@ -1,0 +1,74 @@
+# Bootcamp Obsidian — Zero to Advanced
+
+20 semanas · 14 h/semana · 280 horas. Autoestudio asincrónico, orientado a la práctica.
+
+La columna **Estado** dice la verdad sobre el repositorio: ✅ la semana está
+escrita al estándar actual (14 h, rúbrica 30/40/30, `checks.json`). Las semanas
+sin publicar no llevan enlace.
+
+---
+
+## Índice de Semanas
+
+### Fase — Fundamentos (S01-05, 70 h)
+
+| Semana | Tema | Estado |
+|:--:|---|:--:|
+| 01 | Vault, interfaz y configuración | ⏳ |
+| 02 | Obsidian Flavored Markdown | ⏳ |
+| 03 | Enlaces internos y backlinks | ⏳ |
+| 04 | Properties, tags y búsqueda | ⏳ |
+| 05 | Organización PKM y MOCs | ⏳ |
+
+### Fase — Core plugins (S06-08, 42 h)
+
+| Semana | Tema | Estado |
+|:--:|---|:--:|
+| 06 | Daily notes, templates y workspaces | ⏳ |
+| 07 | Canvas y JSON Canvas | ⏳ |
+| 08 | Bases | ⏳ |
+
+### Fase — Comunidad (S09-12, 56 h)
+
+| Semana | Tema | Estado |
+|:--:|---|:--:|
+| 09 | Community plugins y Dataview | ⏳ |
+| 10 | DataviewJS y Templater | ⏳ |
+| 11 | Tasks, QuickAdd y captura | ⏳ |
+| 12 | CSS snippets y temas | ⏳ |
+
+### Fase — Sync y publicación (S13-14, 28 h)
+
+| Semana | Tema | Estado |
+|:--:|---|:--:|
+| 13 | Git y sync autohospedado | ⏳ |
+| 14 | Publicar el vault con Quartz | ⏳ |
+
+### Fase — Integraciones (S15, 14 h)
+
+| Semana | Tema | Estado |
+|:--:|---|:--:|
+| 15 | URI, Local REST API y FastAPI | ⏳ |
+
+### Fase — Desarrollo de plugins (S16-19, 56 h)
+
+| Semana | Tema | Estado |
+|:--:|---|:--:|
+| 16 | Primer plugin en TypeScript | ⏳ |
+| 17 | Vault API, MetadataCache y vistas | ⏳ |
+| 18 | Editor, CodeMirror 6 y post processors | ⏳ |
+| 19 | Calidad y release de plugins | ⏳ |
+
+### Fase — Cierre (S20, 14 h)
+
+| Semana | Tema | Estado |
+|:--:|---|:--:|
+| 20 | Proyecto integrador | ⏳ |
+
+---
+
+## Proyecto hilo conductor
+
+Cada semana suma una pieza a `knowledge-vault`, tu vault sobre el dominio que te asigna el instructor. Detalle: [docs/proyecto-hilo-conductor.md](../docs/proyecto-hilo-conductor.md).
+
+[← Volver al README principal](../README.md)

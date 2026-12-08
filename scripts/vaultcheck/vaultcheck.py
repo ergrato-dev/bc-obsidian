@@ -1,0 +1,268 @@
+"""vaultcheck: lee un vault de Obsidian desde la terminal.
+
+Para que: el autograding (checks.json) pregunta por enlaces, properties y tags
+sin reimplementar el parser en cada check. Resuelve los enlaces como Obsidian:
+por nombre de archivo en cualquier carpeta, o por ruta si el enlace la trae.
+
+Uso: python vaultcheck.py <subcomando> VAULT [args]  (lista: --help)
+Salida: 0 si la condicion se cumple, 1 si no, 2 por uso incorrecto.
+"""
+
+import argparse
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+from urllib.parse import unquote
+
+import yaml
+
+FENCE = re.compile(r"^(```|~~~).*?^\1", re.M | re.S)
+INLINE_CODE = re.compile(r"`[^`\n]*`")
+COMMENT = re.compile(r"%%.*?%%", re.S)
+FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\s*(\n|\Z)", re.S)
+WIKILINK = re.compile(r"(!?)\[\[([^\]|]+?)(?:\|[^\]]*)?\]\]")
+MDLINK = re.compile(r"(!?)\[[^\]]*\]\(([^)\s]+)\)")
+# Un tag necesita al menos un caracter que no sea digito: #2026 no es tag.
+TAG = re.compile(r"(?<![\w/#&])#([\w/-]*[^\W\d][\w/-]*)")
+HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.M)
+BLOCK_ID = re.compile(r"\s\^([A-Za-z0-9-]+)\s*$", re.M)
+
+
+def norm(s: str) -> str:
+    return unicodedata.normalize("NFC", s).casefold()
+
+
+class Vault:
+    def __init__(self, root: str):
+        self.root = Path(root).resolve()
+        if not self.root.is_dir():
+            sys.exit(f"no existe el vault: {root}")
+        # Obsidian ignora las carpetas que empiezan por punto (.obsidian, .git, .trash).
+        self.files = [
+            p for p in self.root.rglob("*")
+            if p.is_file() and not any(part.startswith(".") for part in p.relative_to(self.root).parts)
+        ]
+        self.notes = [p for p in self.files if p.suffix == ".md"]
+        self._raw = {}
+
+    def rel(self, p: Path) -> str:
+        return p.relative_to(self.root).as_posix()
+
+    def raw(self, p: Path) -> str:
+        if p not in self._raw:
+            self._raw[p] = p.read_text(encoding="utf-8")
+        return self._raw[p]
+
+    def frontmatter(self, p: Path):
+        """Devuelve (dict | None, error | None)."""
+        m = FRONTMATTER.match(self.raw(p))
+        if not m:
+            return None, None
+        try:
+            data = yaml.safe_load(m.group(1))
+        except yaml.YAMLError as e:
+            return None, str(e).splitlines()[0]
+        if data is None:
+            return {}, None
+        if not isinstance(data, dict):
+            return None, "el frontmatter no es un mapa clave: valor"
+        return data, None
+
+    def body(self, p: Path) -> str:
+        """Texto sin frontmatter, bloques de codigo, codigo en linea ni comentarios %%."""
+        text = FRONTMATTER.sub("", self.raw(p), count=1)
+        for rx in (FENCE, COMMENT, INLINE_CODE):
+            text = rx.sub("", text)
+        return text
+
+    def links(self, p: Path):
+        """Lista de (target, fragmento) de wikilinks y enlaces markdown internos."""
+        body = self.body(p)
+        out = [split_fragment(m.group(2)) for m in WIKILINK.finditer(body)]
+        for m in MDLINK.finditer(body):
+            target = unquote(m.group(2))
+            if re.match(r"^[a-z][a-z0-9+.-]*:", target):
+                continue  # http:, obsidian:, mailto: ... no son archivos del vault
+            out.append(split_fragment(target))
+        return out
+
+    def resolve(self, source: Path, target: str):
+        """Archivo al que apunta target, o None. Un enlace vacio ([[#h]]) es la propia nota."""
+        if target == "":
+            return source
+        t = norm(target.lstrip("/"))
+        candidates = [t] if Path(t).suffix else [t + ".md", t]
+        by_path = {norm(self.rel(f)): f for f in self.files}
+        relative = norm((source.parent / target).resolve().relative_to(self.root).as_posix()) \
+            if (source.parent / target).resolve().is_relative_to(self.root) else None
+        for c in candidates:
+            if c in by_path:
+                return by_path[c]
+            if relative and relative in (c, c.removesuffix(".md")):
+                for cand in (relative, relative + ".md"):
+                    if cand in by_path:
+                        return by_path[cand]
+        # Sin ruta: Obsidian busca por nombre en todo el vault.
+        for c in candidates:
+            for f in self.files:
+                if norm(self.rel(f)).endswith("/" + c) or norm(f.name) == c:
+                    return f
+        return None
+
+    def fragment_ok(self, f: Path, fragment: str) -> bool:
+        if not fragment or f.suffix != ".md":
+            return True
+        body = self.body(f)
+        if fragment.startswith("^"):
+            return fragment[1:] in BLOCK_ID.findall(body)
+        # [[nota#A#B]] apunta a B dentro de A: basta con que exista el ultimo.
+        last = norm(fragment.split("#")[-1].strip())
+        return any(norm(h) == last for h in HEADING.findall(body))
+
+    def find_note(self, name: str) -> Path:
+        f = self.resolve(self.root / "_", name)
+        if f is None:
+            sys.exit(f"no existe la nota: {name}")
+        return f
+
+    def tags(self, p: Path) -> set:
+        fm, _ = self.frontmatter(p)
+        found = set()
+        if fm and fm.get("tags"):
+            raw = fm["tags"]
+            items = raw if isinstance(raw, list) else re.split(r"[,\s]+", str(raw))
+            found |= {str(t).lstrip("#") for t in items if str(t).strip()}
+        found |= set(TAG.findall(HEADING.sub("", self.body(p))))
+        return {t.lower() for t in found}
+
+
+def split_fragment(target: str):
+    target = target.strip()
+    if "#" in target:
+        path, frag = target.split("#", 1)
+        return path.strip(), frag.strip()
+    return target, ""
+
+
+# ---------------------------------------------------------------- subcomandos
+
+def cmd_notes(v: Vault, a):
+    notes = [n for n in v.notes if not a.folder or v.rel(n).startswith(a.folder.rstrip("/") + "/")]
+    print(len(notes))
+    return 0
+
+
+def cmd_broken_links(v: Vault, a):
+    broken = []
+    for n in v.notes:
+        for target, frag in v.links(n):
+            f = v.resolve(n, target)
+            if f is None:
+                broken.append(f"{v.rel(n)} -> {target}")
+            elif a.strict and not v.fragment_ok(f, frag):
+                broken.append(f"{v.rel(n)} -> {target}#{frag}")
+    print("\n".join(broken) if broken else "sin enlaces rotos")
+    return 1 if broken else 0
+
+
+def cmd_links(v: Vault, a):
+    n = v.find_note(a.note)
+    for target, frag in v.links(n):
+        f = v.resolve(n, target)
+        dest = v.rel(f) if f else "(sin resolver)"
+        print(f"{dest}#{frag}" if frag else dest)
+    return 0
+
+
+def cmd_backlinks(v: Vault, a):
+    target = v.find_note(a.note)
+    sources = sorted({v.rel(n) for n in v.notes if n != target
+                      and any(v.resolve(n, t) == target for t, _ in v.links(n))})
+    print("\n".join(sources))
+    return 0 if len(sources) >= a.min else 1
+
+
+def cmd_orphans(v: Vault, a):
+    linked = {v.resolve(n, t) for n in v.notes for t, _ in v.links(n)}
+    orphans = [v.rel(n) for n in v.notes if n not in linked and not v.links(n)]
+    print("\n".join(orphans) if orphans else "sin notas huerfanas")
+    return 1 if orphans else 0
+
+
+def cmd_prop(v: Vault, a):
+    fm, err = v.frontmatter(v.find_note(a.note))
+    if err:
+        print(f"frontmatter invalido: {err}")
+        return 1
+    if not fm or a.key not in fm:
+        print(f"falta la property {a.key}")
+        return 1
+    print(json.dumps(fm[a.key], ensure_ascii=False, default=str))
+    return 0
+
+
+def cmd_require_props(v: Vault, a):
+    keys = [k for k in a.keys.split(",") if k]
+    missing = []
+    for n in v.notes:
+        if a.folder and not v.rel(n).startswith(a.folder.rstrip("/") + "/"):
+            continue
+        fm, _ = v.frontmatter(n)
+        lacks = [k for k in keys if not fm or fm.get(k) in (None, "", [])]
+        if lacks:
+            missing.append(f"{v.rel(n)}: falta {', '.join(lacks)}")
+    print("\n".join(missing) if missing else "todas las notas tienen " + ", ".join(keys))
+    return 1 if missing else 0
+
+
+def cmd_frontmatter(v: Vault, a):
+    bad = []
+    for n in v.notes:
+        _, err = v.frontmatter(n)
+        if err:
+            bad.append(f"{v.rel(n)}: {err}")
+    print("\n".join(bad) if bad else "frontmatter valido en todas las notas")
+    return 1 if bad else 0
+
+
+def cmd_tags(v: Vault, a):
+    notes = [v.find_note(a.note)] if a.note else v.notes
+    print("\n".join(sorted(set().union(*(v.tags(n) for n in notes)))))
+    return 0
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(prog="vaultcheck", description=__doc__.splitlines()[0])
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def add(name, fn, help_):
+        s = sub.add_parser(name, help=help_)
+        s.add_argument("vault")
+        s.set_defaults(fn=fn)
+        return s
+
+    add("notes", cmd_notes, "cuenta las notas .md").add_argument("--folder")
+    add("broken-links", cmd_broken_links, "enlaces internos sin destino").add_argument(
+        "--strict", action="store_true", help="exige tambien que exista el #encabezado o ^bloque")
+    add("links", cmd_links, "enlaces salientes de una nota").add_argument("note")
+    s = add("backlinks", cmd_backlinks, "notas que enlazan a NOTE")
+    s.add_argument("note")
+    s.add_argument("--min", type=int, default=1)
+    add("orphans", cmd_orphans, "notas sin enlaces de entrada ni de salida")
+    s = add("prop", cmd_prop, "valor JSON de una property")
+    s.add_argument("note")
+    s.add_argument("key")
+    s = add("require-props", cmd_require_props, "toda nota tiene las properties KEYS")
+    s.add_argument("--keys", required=True)
+    s.add_argument("--folder")
+    add("frontmatter", cmd_frontmatter, "el frontmatter de toda nota es YAML valido")
+    add("tags", cmd_tags, "tags del vault o de una nota").add_argument("--note")
+
+    a = p.parse_args(argv)
+    return a.fn(Vault(a.vault), a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

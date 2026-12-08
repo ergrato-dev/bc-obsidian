@@ -1,0 +1,30 @@
+name: Verificar contenido
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Principio de minimo privilegio: solo lectura
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Estructura, enlaces, SVG y JSON de starters
+        run: ./scripts/verificar-enlaces.sh
+
+      - name: shellcheck de scripts/
+        run: shellcheck -S warning scripts/*.sh
+
+      - name: Construir el laboratorio
+        run: docker compose build
+
+      # Las soluciones viven en el repo privado del instructor: aqui solo se
+      # prueba el checker que usan todos los checks.json.
+      - name: Prueba de vaultcheck
+        run: docker compose run --rm -T lab bash -c 'cd scripts/vaultcheck && uv run --frozen python -m unittest'
