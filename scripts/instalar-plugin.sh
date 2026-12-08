@@ -61,8 +61,15 @@ c045df3bf9601eef8a8f84335f65cd5c424cecee61ac3b3819f994a9a3aece6c  manifest.json
 00010e7ccf600208b0089b565c4808abc718a99895b3172c2058d22af447ac2e  manifest.json
 b6af9d214c08f00583eb3fe35a291bed19a88c9ce4ef9e778c2df0afb3f3ab7d  styles.css"
     ;;
+  obsidian-local-rest-api)
+    repo=coddingtonbear/obsidian-local-rest-api
+    version=5.5.2
+    hashes="90494b6444c5fede5d12f97346aab839265b5c7a09520fe87b4efc22360b6cd8  main.js
+2ce46dfa1ee9b6150dd8dd0dbcc68636ee15d5433f9a3fa24e9b6cc8446ebe25  manifest.json
+19956deaf4d14142381f81fdf92cae8241fd0aa08a1a3a5464b0d007bae1924d  styles.css"
+    ;;
   *)
-    echo "plugin desconocido: $plugin (disponibles: dataview, templater-obsidian, obsidian-tasks-plugin, quickadd, obsidian-livesync)" >&2
+    echo "plugin desconocido: $plugin (disponibles: dataview, templater-obsidian, obsidian-tasks-plugin, quickadd, obsidian-livesync, obsidian-local-rest-api)" >&2
     exit 2
     ;;
 esac

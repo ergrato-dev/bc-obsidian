@@ -14,6 +14,18 @@ services:
     volumes:
       - .:/bc-obsidian
 
+  # Semana 15, solo en Linux con Docker Engine: el laboratorio usa la red de tu equipo
+  # para llegar a Obsidian en 127.0.0.1 (en Docker Desktop basta host.docker.internal).
+  #   docker compose --profile host run --rm lab-host
+  lab-host:
+    profiles: ["host"]
+    image: bc-obsidian-lab:1
+    network_mode: host
+    tty: true
+    stdin_open: true
+    volumes:
+      - .:/bc-obsidian
+
   # Servidor de sync de la semana 13. No arranca con "docker compose run lab":
   # solo con el perfil "sync" (docker compose --profile sync up -d couchdb).
   # Solo escucha en 127.0.0.1: tu equipo lo ve, la red no.
@@ -43,5 +55,44 @@ services:
     volumes:
       - .:/bc-obsidian
 
+  # Semana 15: PostgreSQL para el índice del vault y la API que lo sirve.
+  #   docker compose --profile api up -d db                    solo la base
+  #   docker compose --profile api run --rm --service-ports api RUTA_DEL_VAULT
+  # La base no publica puertos: solo la ven los contenedores (host "db").
+  # La API solo escucha en 127.0.0.1:8000 de tu equipo.
+  db:
+    profiles: ["api"]
+    image: bc-obsidian-lab:1
+    hostname: db
+    working_dir: /bc-obsidian
+    entrypoint: ["./scripts/postgres.sh", "serve"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab-clave-local}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "/tmp", "-U", "vault", "-d", "vault"]
+      interval: 2s
+      retries: 15
+    volumes:
+      - .:/bc-obsidian
+      - pg-data:/var/lib/bc-postgres
+
+  api:
+    profiles: ["api"]
+    image: bc-obsidian-lab:1
+    working_dir: /bc-obsidian
+    entrypoint: ["./scripts/vaultapi.sh", "serve"]
+    environment:
+      DATABASE_URL: postgresql://vault:${POSTGRES_PASSWORD:-lab-clave-local}@db:5432/vault
+      API_KEY: ${API_KEY:-lab-api-key-local}
+      OBSIDIAN_VAULT: ${OBSIDIAN_VAULT:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - .:/bc-obsidian
+
 volumes:
   couchdb-data:
+  pg-data:

@@ -53,6 +53,7 @@ Función disponible en todo `cmd` y comando del laboratorio (`docker compose run
 | `require-props VAULT --keys a,b [--folder F]` | toda nota (de F) tiene esas properties no vacías | las que fallan |
 | `frontmatter VAULT` | todo frontmatter es YAML válido | los inválidos |
 | `tags VAULT [--note NOTA]` | siempre | tags, uno por línea, en minúsculas |
+| `toml ARCHIVO...` | todos son TOML válido | cada archivo como JSON, para leerlo con `jq` (`pyproject.toml`, semana 15) |
 | `yaml ARCHIVO...` | todos son YAML válido | cada archivo como JSON, para leerlo con `jq` (los `.base`) |
 | `blocks VAULT [--lang L] [--folder F]` | siempre | un JSON por línea por cada bloque de código (`file`, `lang`, `code`), para `jq -s` |
 | `fields VAULT [--folder F]` | hay al menos un campo inline | `nota<TAB>clave` por cada campo inline de Dataview (`clave:: valor`) |
@@ -63,6 +64,12 @@ Función disponible en todo `cmd` y comando del laboratorio (`docker compose run
 | `tasks VAULT [--filter F] [--folder D]` | siempre | un JSON por línea por cada casilla `- [ ]` fuera de bloques de código (`file`, `line`, `status`, `text` y los campos de Tasks que reconoce al final de la línea: `due`, `scheduled`, `start`, `created`, `done`, `cancelled`, `recurrence`, `priority`; `invalid` lista las fechas imposibles). Con `--filter`, solo las que contienen el filtro global |
 
 Desde la semana 14, `scripts/quartz.sh cached VAULT` compila el vault con Quartz una sola vez por contenido (guarda el sitio en `trabajo/sitio-check/`) e imprime la carpeta: los checks lo usan con `d=$({raiz}/scripts/quartz.sh cached {proyecto})`. Para los JSON de `.obsidian/` y los `.canvas` se usa `jq` directamente; los `.base` pasan antes por `vaultcheck yaml`.
+
+Desde la semana 15:
+
+- `scripts/postgres.sh temp` crea una base PostgreSQL vacía dentro del contenedor (un clúster en `/tmp/pg-temp`, una base nueva por llamada) e imprime su DSN, sin usuario ni contraseña: solo acepta conexiones por socket. La usan los checks del esquema y de las pruebas.
+- `scripts/vaultapi.sh cached VAULT` instala `VAULT/api` con `uv sync --frozen`, lo indexa en una base temporal y deja la API escuchando en `127.0.0.1`, una vez por contenido del vault. Imprime una carpeta con `url`, `dsn` y `key` (la `API_KEY` de esa instancia): `d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat "$d/url")`.
+- `scripts/postgres.sh serve` y `scripts/vaultapi.sh serve VAULT` son los puntos de entrada de los servicios `db` y `api` de `compose.yaml` (perfil `api`), para usar la API desde el navegador.
 
 ## Reglas para escribir checks
 

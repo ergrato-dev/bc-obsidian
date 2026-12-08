@@ -60,6 +60,13 @@ class VaultcheckTest(unittest.TestCase):
         base.write_text("views: [\n", encoding="utf-8")
         self.assertEqual(run("yaml", str(base))[0], 1)
 
+    def test_toml(self):
+        f = Path(self.v, "pyproject.toml")
+        f.write_text('[project]\ndependencies = ["fastapi==0.165.0"]\n', encoding="utf-8")
+        self.assertEqual(run("toml", str(f)), (0, '{\n  "project": {\n    "dependencies": [\n      "fastapi==0.165.0"\n    ]\n  }\n}'))
+        f.write_text("[project\n", encoding="utf-8")
+        self.assertEqual(run("toml", str(f))[0], 1)
+
 
     def test_dataview(self):
         Path(self.v, "Panel.md").write_text(

@@ -16,6 +16,7 @@ import argparse
 import json
 import re
 import sys
+import tomllib
 import unicodedata
 from datetime import date
 from html.parser import HTMLParser
@@ -294,6 +295,21 @@ def cmd_yaml(_, a):
                 data = yaml.safe_load(fh)
         except (OSError, yaml.YAMLError) as e:
             print(f"YAML invalido: {e}", file=sys.stderr)
+            code = 1
+            continue
+        print(json.dumps(data, ensure_ascii=False, indent=2, default=str))
+    return code
+
+
+def cmd_toml(_, a):
+    # pyproject.toml (semana 15) para jq: los checks leen versiones fijadas.
+    code = 0
+    for f in a.files:
+        try:
+            with open(f, "rb") as fh:
+                data = tomllib.load(fh)
+        except (OSError, tomllib.TOMLDecodeError) as e:
+            print(f"TOML invalido: {e}", file=sys.stderr)
             code = 1
             continue
         print(json.dumps(data, ensure_ascii=False, indent=2, default=str))
@@ -585,6 +601,9 @@ def main(argv=None) -> int:
     s = sub.add_parser("yaml", help="imprime cada archivo YAML (.base) como JSON")
     s.add_argument("files", nargs="+")
     s.set_defaults(fn=cmd_yaml, vault=None)
+    s = sub.add_parser("toml", help="imprime cada archivo TOML (pyproject.toml) como JSON")
+    s.add_argument("files", nargs="+")
+    s.set_defaults(fn=cmd_toml, vault=None)
 
     s = sub.add_parser("site-links", help="enlaces internos rotos en un sitio HTML generado (Quartz)")
     s.add_argument("site")

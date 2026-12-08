@@ -82,6 +82,14 @@ docker compose run --rm lab
 
 Dentro eres el usuario `alumno` y el repositorio está en `/bc-obsidian`. Sal con `exit`.
 
+La imagen cambia en algunas semanas (la 14 añade Node y pnpm; la 15, PostgreSQL 16). Cuando una semana lo pida, repite `docker compose build`: tus archivos no se tocan, están en el repositorio.
+
+En Linux con Docker Engine (sin Docker Desktop), el lab 02 de la semana 15 necesita llegar a Obsidian en tu equipo por `127.0.0.1`; para eso hay un servicio que usa la red del equipo:
+
+```bash
+docker compose --profile host run --rm lab-host
+```
+
 ## 4. Verificar una semana
 
 ```bash

@@ -53,6 +53,8 @@ knowledge-vault/
 ├── attachments/          # imágenes y PDF
 ├── publish/              # configuración y lockfile de Quartz (semana 14)
 ├── .github/workflows/    # flujo de publicación en GitHub Pages (semana 14)
+├── AGENTS.md             # reglas del vault para agentes de IA (semana 15)
+├── api/                  # indexador en PostgreSQL y API FastAPI (semana 15); excluida en Obsidian y Quartz
 └── vault-companion/      # plugin propio (semanas 16-19)
 ```
 

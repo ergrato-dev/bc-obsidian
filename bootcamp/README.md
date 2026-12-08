@@ -48,7 +48,7 @@ sin publicar no llevan enlace.
 
 | Semana | Tema | Estado |
 |:--:|---|:--:|
-| 15 | URI, Local REST API y FastAPI | ⏳ |
+| [15](week-15-uri_rest_api_y_fastapi/README.md) | [URI, CLI, Local REST API, MCP y FastAPI](week-15-uri_rest_api_y_fastapi/README.md) | ✅ |
 
 ### Fase — Desarrollo de plugins (S16-19, 56 h)
 

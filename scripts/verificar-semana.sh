@@ -79,6 +79,8 @@ doctor() {
 # Mismo checker para el estudiante, el instructor y CI. --frozen: nunca
 # cambia uv.lock; si el entorno ya esta instalado (imagen del lab), no descarga nada.
 vaultcheck() {
+  # En el laboratorio, el comando de la imagen (usa el entorno /opt/vaultcheck).
+  if [[ -n "${BC_OBSIDIAN_LAB:-}" ]]; then command vaultcheck "$@"; return; fi
   uv run --quiet --frozen --project "$RAIZ/scripts/vaultcheck" \
     python "$RAIZ/scripts/vaultcheck/vaultcheck.py" "$@"
 }

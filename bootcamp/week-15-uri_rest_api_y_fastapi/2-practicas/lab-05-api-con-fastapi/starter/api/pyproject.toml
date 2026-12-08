@@ -1,0 +1,24 @@
+[project]
+name = "vaultapi"
+version = "0.1.0"
+description = "Índice del vault en PostgreSQL y API de consulta"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn==0.55.0",
+    "psycopg[binary]==3.3.9",
+    "pyyaml==6.0.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "httpx==0.28.1",
+]
+
+[tool.uv]
+# uv ignora versiones publicadas después de esta fecha, también las de dependencias indirectas.
+exclude-newer = "2026-12-01T00:00:00Z"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img">
+  <title>Cuatro puertas al vault: archivos, URI, CLI y Local REST API con MCP</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+  </defs>
+  <rect width="960" height="470" fill="#0d1117"/>
+  <text x="480" y="40" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Cuatro puertas al vault</text>
+  <rect x="40" y="330" width="880" height="70" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="480" y="362" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#a882ff">knowledge-vault/</text>
+  <text x="480" y="384" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">domain/Luna.md · maps/ · inbox/ · .obsidian/</text>
+  <text x="480" y="440" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">De izquierda a derecha: menos depende de Obsidian ← → más sabe de Obsidian</text>
+  <rect x="40" y="80" width="205" height="140" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="142.5" y="110" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">Archivos</text>
+  <text x="142.5" y="136" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">cat, git, Quartz, vaultcheck</text>
+  <text x="142.5" y="156" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3fb950">sin Obsidian abierto</text>
+  <text x="142.5" y="176" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">sin backlinks: se calculan</text>
+  <line x1="142" y1="220" x2="142" y2="326" stroke="#3fb950" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="265" y="80" width="205" height="140" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="367.5" y="110" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">URI</text>
+  <text x="367.5" y="136" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">obsidian://open?…</text>
+  <text x="367.5" y="156" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">abre, no devuelve nada</text>
+  <text x="367.5" y="176" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">navegador, otras apps</text>
+  <line x1="367" y1="220" x2="367" y2="326" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="490" y="80" width="205" height="140" rx="10" fill="#161b22" stroke="#f78166" stroke-width="2"/>
+  <text x="592.5" y="110" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">CLI</text>
+  <text x="592.5" y="136" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">obsidian search …</text>
+  <text x="592.5" y="156" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">devuelve texto</text>
+  <text x="592.5" y="176" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">terminal del mismo equipo</text>
+  <line x1="592" y1="220" x2="592" y2="326" stroke="#f78166" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="715" y="80" width="205" height="140" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="817.5" y="110" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">REST API y MCP</text>
+  <text x="817.5" y="136" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">127.0.0.1:27124</text>
+  <text x="817.5" y="156" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">JSON con backlinks y tags</text>
+  <text x="817.5" y="176" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#e3b341">API key = todo el vault</text>
+  <line x1="817" y1="220" x2="817" y2="326" stroke="#a882ff" stroke-width="2" marker-end="url(#a)"/>
+  <text x="150" y="280" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">lee y escribe</text>
+  <text x="375" y="280" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">vía Obsidian</text>
+  <text x="600" y="280" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">vía Obsidian</text>
+  <text x="825" y="280" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">vía Obsidian</text>
+</svg>

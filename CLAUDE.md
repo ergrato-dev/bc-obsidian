@@ -137,7 +137,7 @@ Bandas: Sobresaliente 90–100, Notable 80–89, Aprobado 70–79.
 | 13 | `week-13-git_y_sync_autohospedado` | Git y sync autohospedado | Vault versionado con Git y sincronizado con CouchDB propio |
 | 14 | `week-14-publicar_el_vault_con_quartz` | Publicar el vault con Quartz | Sitio estático del vault publicado con Quartz |
 | **Integraciones** ||||
-| 15 | `week-15-uri_rest_api_y_fastapi` | URI, Local REST API y FastAPI | API FastAPI que indexa el vault en PostgreSQL |
+| 15 | `week-15-uri_rest_api_y_fastapi` | URI, CLI, Local REST API, MCP y FastAPI | API FastAPI que indexa el vault en PostgreSQL |
 | **Desarrollo de plugins** ||||
 | 16 | `week-16-primer_plugin_typescript` | Primer plugin en TypeScript | Plugin `vault-companion`: comandos y settings tab |
 | 17 | `week-17-vault_api_metadatacache_y_vistas` | Vault API, MetadataCache y vistas | `vault-companion`: vista lateral con datos del MetadataCache |

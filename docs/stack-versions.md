@@ -27,7 +27,18 @@ Versiones fijadas para todo el bootcamp. Cada una tiene **7 días o más** desde
 | actions/deploy-pages | **v5.0.0** (2026-03-25) | Ídem | La última es v5.0.1 |
 | CouchDB | **3.5.2** (imagen `couchdb:3.5.2`, 2026-10-06) | Laboratorio, servicio `couchdb` (perfil `sync`), semana 13 | La última es 3.5.3. Se construye desde `lab/couchdb/Dockerfile`, que añade `livesync.ini` |
 
-Herramientas que entran en semanas posteriores (se fijan al escribir esas semanas, con la misma regla): **PostgreSQL** (nunca MySQL) y FastAPI con uv para la integración de la semana 15, y las dependencias de TypeScript del plugin desde la semana 16 (con pnpm, nunca npm).
+| Local REST API with MCP (community plugin, id `obsidian-local-rest-api`) | **5.5.2** (2026-10-17) | Labs de la semana 15 | La última es 5.6.0. Mismo script e igual comprobación de hashes. Pide Obsidian 1.13.1 o superior y solo funciona en escritorio |
+| PostgreSQL | 16 (Ubuntu 24.04, paquete `postgresql-16`) | Laboratorio: `scripts/postgres.sh` y servicio `db` (perfil `api`), semana 15 | Como jq y git, sigue las actualizaciones de seguridad de Ubuntu 24.04 |
+| FastAPI | **0.165.0** | `api/pyproject.toml` del proyecto, semana 15 | La última es 0.165.2 |
+| uvicorn | **0.55.0** | Ídem | La última es 0.56.0 |
+| psycopg[binary] | **3.3.9** | Ídem | La última es 3.3.10 |
+| PyYAML | **6.0.3** | Ídem (y `vaultcheck`) | |
+| pytest | **9.1.1** | Ídem, grupo `dev` | La última es 9.2.0 |
+| httpx | **0.28.1** | Ídem, grupo `dev` (lo usa `TestClient`) | La última es 0.29.0 |
+
+En `api/pyproject.toml`, `[tool.uv] exclude-newer = "2026-12-01T00:00:00Z"` impide que uv elija para las dependencias indirectas versiones publicadas después de esa fecha; `uv.lock` las fija con su hash.
+
+Herramientas que entran en semanas posteriores (se fijan al escribir esas semanas, con la misma regla): las dependencias de TypeScript del plugin desde la semana 16 (con pnpm, nunca npm).
 
 ## Hashes de los community plugins
 
@@ -50,6 +61,9 @@ Herramientas que entran en semanas posteriores (se fijan al escribir esas semana
 | obsidian-livesync 1.0.50 | `main.js` | `f1e22262d10adf2bfee42edba5853afc427ae4f393115e17d58f909413b22d27` |
 | obsidian-livesync 1.0.50 | `manifest.json` | `00010e7ccf600208b0089b565c4808abc718a99895b3172c2058d22af447ac2e` |
 | obsidian-livesync 1.0.50 | `styles.css` | `b6af9d214c08f00583eb3fe35a291bed19a88c9ce4ef9e778c2df0afb3f3ab7d` |
+| obsidian-local-rest-api 5.5.2 | `main.js` | `90494b6444c5fede5d12f97346aab839265b5c7a09520fe87b4efc22360b6cd8` |
+| obsidian-local-rest-api 5.5.2 | `manifest.json` | `2ce46dfa1ee9b6150dd8dd0dbcc68636ee15d5433f9a3fa24e9b6cc8446ebe25` |
+| obsidian-local-rest-api 5.5.2 | `styles.css` | `19956deaf4d14142381f81fdf92cae8241fd0aa08a1a3a5464b0d007bae1924d` |
 
 ## Quartz: lockfile y commit
 

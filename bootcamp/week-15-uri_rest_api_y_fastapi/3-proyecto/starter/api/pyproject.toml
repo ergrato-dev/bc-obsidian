@@ -1,0 +1,17 @@
+[project]
+name = "vaultapi"
+version = "0.1.0"
+description = "Índice del vault en PostgreSQL y API de consulta"
+requires-python = ">=3.12"
+# TODO (paso 1): las cuatro dependencias de la API con la versión exacta (==) de docs/stack-versions.md:
+# fastapi, uvicorn, psycopg[binary] y pyyaml.
+dependencies = []
+
+# TODO (paso 1): grupo dev con pytest y httpx, también con ==.
+
+# TODO (paso 1): sección [tool.uv] con exclude-newer, para que uv no elija versiones más nuevas
+# en las dependencias indirectas.
+
+[tool.pytest.ini_options]
+# Deja importar el paquete vaultapi desde tests/ sin instalarlo.
+pythonpath = ["."]

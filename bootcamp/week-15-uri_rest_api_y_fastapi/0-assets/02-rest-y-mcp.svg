@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img">
+  <title>Un script o un agente de IA llegan al vault por la Local REST API con la API key</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+  </defs>
+  <rect width="960" height="450" fill="#0d1117"/>
+  <text x="480" y="40" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Local REST API with MCP: quién entra y con qué</text>
+  <rect x="40" y="80" width="240" height="110" rx="10" fill="#161b22" stroke="#f78166" stroke-width="2"/>
+  <text x="160" y="110" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">Script o curl</text>
+  <text x="160" y="136" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">GET /vault/domain/Luna.md</text>
+  <text x="160" y="156" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">PATCH …/frontmatter/status</text>
+  <rect x="40" y="230" width="240" height="110" rx="10" fill="#161b22" stroke="#f78166" stroke-width="2"/>
+  <text x="160" y="260" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">Agente de IA</text>
+  <text x="160" y="286" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">POST /mcp/  tools/list</text>
+  <text x="160" y="306" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">vault_read, vault_patch…</text>
+  <rect x="370" y="130" width="240" height="160" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="490" y="160" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">Obsidian + plugin</text>
+  <text x="490" y="186" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">https://127.0.0.1:27124</text>
+  <text x="490" y="206" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#e3b341">Authorization: Bearer …</text>
+  <text x="490" y="226" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f85149">sin clave: 401</text>
+  <text x="490" y="246" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">MetadataCache: backlinks, tags</text>
+  <rect x="700" y="130" width="220" height="160" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="810" y="160" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">Archivos .md</text>
+  <text x="810" y="186" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">lo que cambia el plugin</text>
+  <text x="810" y="206" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">acaba en disco</text>
+  <text x="810" y="226" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#3fb950">git diff · vaultcheck</text>
+  <line x1="280" y1="135" x2="366" y2="185" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <text x="323" y="150" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#58a6ff">HTTPS</text>
+  <line x1="280" y1="285" x2="366" y2="240" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <text x="323" y="280" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#58a6ff">HTTPS</text>
+  <line x1="610" y1="210" x2="696" y2="210" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <text x="653" y="200" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#58a6ff">escribe</text>
+  <rect x="40" y="370" width="880" height="56" rx="10" fill="#161b22" stroke="#e3b341" stroke-width="2"/>
+  <text x="480" y="395" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#e3b341">La API key da acceso a todo el vault. Binding host 127.0.0.1, HTTP apagado,</text>
+  <text x="480" y="415" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#e3b341">y un modelo en la nube recibe todo lo que el agente lee.</text>
+</svg>

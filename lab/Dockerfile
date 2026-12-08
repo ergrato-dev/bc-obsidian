@@ -8,11 +8,17 @@ ENV DEBIAN_FRONTEND=noninteractive \
     LC_ALL=C.UTF-8 \
     BC_OBSIDIAN_LAB=1 \
     UV_PYTHON_DOWNLOADS=never \
-    UV_PROJECT_ENVIRONMENT=/opt/vaultcheck
+    UV_LINK_MODE=copy \
+    PATH=/usr/lib/postgresql/16/bin:$PATH
 
-RUN apt-get update \
+# PostgreSQL 16 de Ubuntu 24.04 (semana 15): servidor del servicio "db" y bases
+# de usar y tirar del autograding (scripts/postgres.sh). Sin el cluster que
+# crea el paquete por defecto: los datos van donde dice el script.
+RUN mkdir -p /etc/postgresql-common \
+ && echo 'create_main_cluster = false' > /etc/postgresql-common/createcluster.conf \
+ && apt-get update \
  && apt-get install -y --no-install-recommends \
-      bash jq git tree ca-certificates curl less python3 xz-utils libatomic1 \
+      bash jq git tree ca-certificates curl less python3 xz-utils libatomic1 postgresql-16 \
  && rm -rf /var/lib/apt/lists/*
 
 # Python solo con uv. Version fijada en docs/stack-versions.md.
@@ -45,18 +51,27 @@ RUN usermod -l alumno -d /home/alumno -m ubuntu && groupmod -n alumno ubuntu
 
 # Entorno del checker instalado en la imagen: el autograding no descarga nada
 # al correr y no deja un .venv dentro del repositorio montado.
+# UV_PROJECT_ENVIRONMENT solo para vaultcheck: global, haria que el uv sync de
+# cualquier otro proyecto (la API de la semana 15) pisara este entorno.
 COPY scripts/vaultcheck/pyproject.toml scripts/vaultcheck/uv.lock /opt/src/vaultcheck/
-RUN uv sync --frozen --no-install-project --project /opt/src/vaultcheck \
+RUN UV_PROJECT_ENVIRONMENT=/opt/vaultcheck uv sync --frozen --no-install-project --project /opt/src/vaultcheck \
  && chown -R alumno:alumno /opt/vaultcheck
 
 # vaultcheck como comando del laboratorio: los labs lo usan igual que el autograding.
-RUN printf '#!/usr/bin/env bash\nexec uv run --quiet --frozen --project /bc-obsidian/scripts/vaultcheck python /bc-obsidian/scripts/vaultcheck/vaultcheck.py "$@"\n' > /usr/local/bin/vaultcheck \
+RUN printf '#!/usr/bin/env bash\nexport UV_PROJECT_ENVIRONMENT=/opt/vaultcheck\nexec uv run --quiet --frozen --project /bc-obsidian/scripts/vaultcheck python /bc-obsidian/scripts/vaultcheck/vaultcheck.py "$@"\n' > /usr/local/bin/vaultcheck \
  && chmod +x /usr/local/bin/vaultcheck
 
 # Regla de la semana 14: pnpm solo instala paquetes con 7 días o más de publicados.
 RUN mkdir -p /home/alumno/.config/pnpm \
  && printf 'minimumReleaseAge: 10080\n' > /home/alumno/.config/pnpm/config.yaml \
  && chown -R alumno:alumno /home/alumno/.config
+
+# Datos del servicio "db" (volumen con nombre): el volumen hereda este dueño al crearse.
+RUN mkdir -p /var/lib/bc-postgres && chown alumno:alumno /var/lib/bc-postgres
+
+# Cache de uv en el repositorio (trabajo/ esta ignorado): sin ella cada
+# "docker compose run" vuelve a descargar las dependencias de la API.
+ENV UV_CACHE_DIR=/bc-obsidian/trabajo/uv-cache
 
 USER alumno
 WORKDIR /bc-obsidian

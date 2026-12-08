@@ -1,0 +1,188 @@
+{
+  "semana": "15",
+  "titulo": "URI, CLI, Local REST API, MCP y FastAPI",
+  "checks": [
+    {
+      "id": "domain-notas",
+      "descripcion": "domain/ tiene al menos 21 notas con type, status y created",
+      "cmd": "test $(vaultcheck notes {proyecto} --folder domain) -ge 21 && vaultcheck require-props {proyecto} --folder domain --keys type,status,created",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "sin-enlaces-rotos-vault",
+      "descripcion": "Ningún enlace interno roto en el vault, tampoco a encabezados ni bloques",
+      "cmd": "test $(vaultcheck notes {proyecto}) -ge 21 && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "dependencias-exactas",
+      "descripcion": "Cada dependencia de api/pyproject.toml está fijada con == y hay exclude-newer",
+      "cmd": "vaultcheck toml {proyecto}/api/pyproject.toml | jq -e '([.project.dependencies[], .[\"dependency-groups\"].dev[]] | length >= 6 and all(test(\"^[a-z0-9_.-]+(\\\\[[a-z,]+\\\\])?==[0-9][0-9.]*$\"))) and (.tool.uv[\"exclude-newer\"] | type == \"string\" and test(\"^[0-9]{4}-[0-9]{2}-[0-9]{2}T\"))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "versiones-del-bootcamp",
+      "descripcion": "Las versiones son las de docs/stack-versions.md (FastAPI, uvicorn, psycopg, PyYAML, pytest, httpx)",
+      "cmd": "vaultcheck toml {proyecto}/api/pyproject.toml | jq -e '[.project.dependencies[], .[\"dependency-groups\"].dev[]] as $d | [\"fastapi==0.165.0\", \"uvicorn==0.55.0\", \"psycopg[binary]==3.3.9\", \"pyyaml==6.0.3\", \"pytest==9.1.1\", \"httpx==0.28.1\"] | all(. as $x | $d | index($x))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "lockfile-al-dia",
+      "descripcion": "api/uv.lock existe y coincide con pyproject.toml",
+      "cmd": "test -f {proyecto}/api/uv.lock && uv lock --check --quiet --directory {proyecto}/api",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "esquema",
+      "descripcion": "schema.sql se carga dos veces sin error y crea la columna search (tsvector) con índice GIN y links con ON DELETE CASCADE",
+      "cmd": "dsn=$({raiz}/scripts/postgres.sh temp) && for i in 1 2; do psql \"$dsn\" -qX -v ON_ERROR_STOP=1 -f {proyecto}/api/schema.sql >/dev/null || exit 1; done && psql \"$dsn\" -tAX -c \"SELECT (SELECT data_type FROM information_schema.columns WHERE table_name = 'notes' AND column_name = 'search') = 'tsvector' AND EXISTS (SELECT 1 FROM pg_indexes WHERE tablename = 'notes' AND indexdef LIKE '%USING gin%') AND EXISTS (SELECT 1 FROM information_schema.referential_constraints WHERE delete_rule = 'CASCADE')\" | grep -qx t",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "tests-pasan",
+      "descripcion": "Las pruebas de api/tests pasan contra PostgreSQL (14 o más)",
+      "cmd": "cd {proyecto}/api && out=$(DATABASE_URL=$({raiz}/scripts/postgres.sh temp) uv run --frozen --quiet pytest -q -p no:cacheprovider 2>&1) && n=$(grep -oE '^[0-9]+ passed' <<<\"$out\" | cut -d' ' -f1) && test \"${n:-0}\" -ge 14",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "indexa-todas",
+      "descripcion": "El índice tiene una fila por cada nota del vault",
+      "cmd": "d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat \"$d/url\") && dsn=$(cat \"$d/dsn\") && test \"$(psql \"$dsn\" -tAX -c \"SELECT count(*) FROM notes\")\" -eq \"$(vaultcheck notes {proyecto})\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "properties-en-columnas",
+      "descripcion": "Las notas de domain/ tienen type, status y created en sus columnas",
+      "cmd": "d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat \"$d/url\") && dsn=$(cat \"$d/dsn\") && test \"$(psql \"$dsn\" -tAX -c \"SELECT count(*) FILTER (WHERE type IS NULL OR status IS NULL OR created IS NULL) = 0 AND count(*) >= 21 FROM notes WHERE path LIKE 'domain/%'\")\" = t",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "enlaces-resueltos",
+      "descripcion": "links tiene 21 enlaces o más y todos apuntan a notas que existen en el índice",
+      "cmd": "d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat \"$d/url\") && dsn=$(cat \"$d/dsn\") && test \"$(psql \"$dsn\" -tAX -c \"SELECT count(*) >= 21 AND count(*) FILTER (WHERE n.path IS NULL) = 0 FROM links l LEFT JOIN notes n ON n.path = l.target\")\" = t",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "backlinks-como-obsidian",
+      "descripcion": "La nota más enlazada tiene en el índice los mismos backlinks que cuenta vaultcheck",
+      "cmd": "d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat \"$d/url\") && dsn=$(cat \"$d/dsn\") && p=$(psql \"$dsn\" -tAX -c \"SELECT target FROM links GROUP BY target ORDER BY count(*) DESC, target LIMIT 1\") && test -n \"$p\" && test \"$(psql \"$dsn\" -tAX -c \"SELECT count(*) FROM links WHERE target = '$p'\")\" -eq \"$(vaultcheck backlinks {proyecto} \"$p\" | wc -l)\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "reindexar-igual",
+      "descripcion": "Indexar dos veces deja el mismo número de notas y de enlaces",
+      "cmd": "d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat \"$d/url\") && dsn=$(cat \"$d/dsn\") && a=$(psql \"$dsn\" -tAX -c \"SELECT count(*) FROM notes\")/$(psql \"$dsn\" -tAX -c \"SELECT count(*) FROM links\") && (cd {proyecto}/api && DATABASE_URL=\"$dsn\" uv run --frozen --quiet python -m vaultapi.index .. >/dev/null) && b=$(psql \"$dsn\" -tAX -c \"SELECT count(*) FROM notes\")/$(psql \"$dsn\" -tAX -c \"SELECT count(*) FROM links\") && test \"$a\" = \"$b\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "borra-eliminadas",
+      "descripcion": "Una nota borrada del vault desaparece del índice al reindexar",
+      "cmd": "t=$(mktemp -d) && tar -C {proyecto} --exclude=./.git --exclude=./api/.venv -cf - . | tar -C \"$t\" -xf - && dsn=$({raiz}/scripts/postgres.sh temp) && cd {proyecto}/api && DATABASE_URL=\"$dsn\" uv run --frozen --quiet python -m vaultapi.index \"$t\" >/dev/null && a=$(psql \"$dsn\" -tAX -c 'SELECT count(*) FROM notes') && rm \"$t/domain/$(ls \"$t/domain\" | grep '\\.md$' | head -1)\" && DATABASE_URL=\"$dsn\" uv run --frozen --quiet python -m vaultapi.index \"$t\" >/dev/null && b=$(psql \"$dsn\" -tAX -c 'SELECT count(*) FROM notes') && rm -rf \"$t\" && test \"$b\" -eq $((a - 1))",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "api-health",
+      "descripcion": "GET /health responde status ok y el número de notas indexadas",
+      "cmd": "d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat \"$d/url\") && dsn=$(cat \"$d/dsn\") && curl -sf \"$u/health\" | jq -e --argjson n \"$(vaultcheck notes {proyecto})\" '.status == \"ok\" and .notes == $n'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "api-filtro",
+      "descripcion": "GET /notes?type= devuelve todas las notas de ese tipo y solo esas",
+      "cmd": "d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat \"$d/url\") && dsn=$(cat \"$d/dsn\") && t=$(psql \"$dsn\" -tAX -c \"SELECT type FROM notes WHERE path LIKE 'domain/%' GROUP BY type ORDER BY count(*) DESC, type LIMIT 1\") && n=$(psql \"$dsn\" -tAX -c \"SELECT count(*) FROM notes WHERE type = '$t'\") && curl -sfG \"$u/notes\" --data-urlencode \"type=$t\" | jq -e --arg t \"$t\" --argjson n \"$n\" 'length == $n and all(.[]; .type == $t)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "api-detalle",
+      "descripcion": "GET /notes/{ruta} devuelve la nota con links, backlinks y su URI obsidian://open",
+      "cmd": "d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat \"$d/url\") && dsn=$(cat \"$d/dsn\") && p=$(psql \"$dsn\" -tAX -c \"SELECT target FROM links GROUP BY target ORDER BY count(*) DESC, target LIMIT 1\") && curl -sf \"$u/notes/$(jq -rn --arg p \"$p\" '$p | @uri')\" | jq -e --arg p \"$p\" '.path == $p and (.links | type == \"array\") and (.backlinks | type == \"array\" and length > 0) and (.uri | startswith(\"obsidian://open?vault=\") and contains(\"&file=\") and (contains(\" \") | not))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "api-404",
+      "descripcion": "Una nota que no existe responde 404",
+      "cmd": "d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat \"$d/url\") && dsn=$(cat \"$d/dsn\") && test \"$(curl -s -o /dev/null -w '%{http_code}' \"$u/notes/no-existe/nada.md\")\" = 404",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "api-busqueda",
+      "descripcion": "GET /search?q= encuentra una nota de domain/ por la palabra más larga de su título",
+      "cmd": "d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat \"$d/url\") && dsn=$(cat \"$d/dsn\") && r=$(psql \"$dsn\" -tAX -c \"SELECT path || E'\\\\t' || title FROM notes WHERE path LIKE 'domain/%' ORDER BY path LIMIT 1\") && p=$(cut -f1 <<<\"$r\") && w=$(cut -f2 <<<\"$r\" | tr ' ' '\\n' | awk '{ print length, $0 }' | sort -rn | head -1 | cut -d' ' -f2-) && curl -sfG \"$u/search\" --data-urlencode \"q=$w\" | jq -e --arg p \"$p\" 'any(.[]; .path == $p)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "api-tags",
+      "descripcion": "GET /tags devuelve cada tag del vault con su número de notas",
+      "cmd": "d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat \"$d/url\") && dsn=$(cat \"$d/dsn\") && curl -sf \"$u/tags\" | jq -e --argjson n \"$(vaultcheck tags {proyecto} | wc -l)\" 'length == $n and all(.[]; (.tag | type == \"string\") and .count >= 1)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "api-index-protegido",
+      "descripcion": "POST /index exige la API key: 401 sin ella o con otra, y con ella reindexa todo",
+      "cmd": "d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat \"$d/url\") && dsn=$(cat \"$d/dsn\") && test \"$(curl -s -o /dev/null -w '%{http_code}' -X POST \"$u/index\")\" = 401 && test \"$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'X-API-Key: otra' \"$u/index\")\" = 401 && curl -sf -X POST -H \"X-API-Key: $(cat \"$d/key\")\" \"$u/index\" | jq -e --argjson n \"$(vaultcheck notes {proyecto})\" '.indexed == $n'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "api-fuera-del-vault",
+      "descripcion": "Obsidian excluye api/ (Excluded files) y Quartz no la publica (ignorePatterns)",
+      "cmd": "jq -e '.userIgnoreFilters | index(\"api/\")' {proyecto}/.obsidian/app.json >/dev/null && vaultcheck yaml {proyecto}/publish/quartz.config.yaml | jq -e '.configuration.ignorePatterns | index(\"api\")' >/dev/null",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "agents-md",
+      "descripcion": "AGENTS.md en la raíz explica a los agentes las carpetas inbox/ y domain/ y las properties type, status y created",
+      "cmd": "f={proyecto}/AGENTS.md && test -f \"$f\" && for w in inbox/ domain/ type status created; do grep -qF \"$w\" \"$f\" || exit 1; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "git-sin-basura",
+      "descripcion": "git ignora .venv, __pycache__ y .env, y ninguno está en el repositorio",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test \"$(git -C {proyecto} check-ignore api/.venv/x api/vaultapi/__pycache__/x.pyc api/.env | wc -l)\" -eq 3 && test -z \"$(git -C {proyecto} ls-files | grep -E '(^|/)(\\.venv|__pycache__|\\.pytest_cache)/|(^|/)\\.env$')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "api-en-git",
+      "descripcion": "El código, el esquema, el lockfile y las pruebas de la API están en git",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && git -C {proyecto} ls-files --error-unmatch api/pyproject.toml api/uv.lock api/schema.sql api/vaultapi/index.py api/vaultapi/main.py api/tests/test_api.py >/dev/null",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "arbol-limpio",
+      "descripcion": "No quedan cambios sin commit",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test -z \"$(git -C {proyecto} status --porcelain)\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "historial",
+      "descripcion": "Todos los commits tienen mensaje tipo feat:, fix:, docs:, chore:, refactor: o test: (un Revert de git también vale)",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test $(git -C {proyecto} rev-list --count HEAD) -ge 9 && test -z \"$(git -C {proyecto} log --no-merges --format=%s | grep -vE '^((feat|fix|docs|chore|refactor|test)(\\([a-z0-9-]+\\))?: .+|Revert \\\".+\\\")$')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    }
+  ]
+}

@@ -74,6 +74,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 13 — Git y sync autohospedado](../week-13-git_y_sync_autohospedado/README.md) | **Semana 14 — Publicar el vault con Quartz** | Semana 15 — URI, Local REST API y FastAPI |
+| [← Semana 13 — Git y sync autohospedado](../week-13-git_y_sync_autohospedado/README.md) | **Semana 14 — Publicar el vault con Quartz** | [Semana 15 — URI, CLI, Local REST API, MCP y FastAPI →](../week-15-uri_rest_api_y_fastapi/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)
