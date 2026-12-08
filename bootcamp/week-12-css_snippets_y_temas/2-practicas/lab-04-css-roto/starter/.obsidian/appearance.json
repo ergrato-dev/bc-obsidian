@@ -1,0 +1,9 @@
+{
+  "theme": "obsidian",
+  "enabledCssSnippets": [
+    "titulos",
+    "colors",
+    "fichas",
+    "fuentes"
+  ]
+}

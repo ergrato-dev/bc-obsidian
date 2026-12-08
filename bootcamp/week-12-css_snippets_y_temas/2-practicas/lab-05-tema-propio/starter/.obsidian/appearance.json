@@ -1,0 +1,8 @@
+{
+  "theme": "obsidian",
+  "enabledCssSnippets": [
+    "titulos",
+    "colores",
+    "clases"
+  ]
+}

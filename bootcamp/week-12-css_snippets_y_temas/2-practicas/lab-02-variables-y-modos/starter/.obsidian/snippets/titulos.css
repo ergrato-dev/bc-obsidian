@@ -1,0 +1,7 @@
+/* Títulos de las notas: un color por nivel y un h1 más grande. */
+body {
+  --h1-color: #a882ff;
+  --h2-color: #58a6ff;
+  --h3-color: #3fb950;
+  --h1-size: 2.2em;
+}

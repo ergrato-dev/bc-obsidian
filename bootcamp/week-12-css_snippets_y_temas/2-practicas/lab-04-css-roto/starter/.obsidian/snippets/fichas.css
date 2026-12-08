@@ -1,0 +1,6 @@
+.ficha table {
+  border-left: 4px solid var(--vault-accent);
+
+.ficha th {
+  background-color: var(--vault-surface);
+}

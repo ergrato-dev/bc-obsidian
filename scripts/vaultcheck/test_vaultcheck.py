@@ -88,6 +88,33 @@ class VaultcheckTest(unittest.TestCase):
         self.assertNotIn("due", rows[2])
         self.assertEqual(rows[3]["invalid"], ["due"])
 
+    def test_css(self):
+        ok = Path(self.v, "ok.css")
+        ok.write_text(
+            "/* } comentario */\n:root { --vault-a: #fff; }\n"
+            ".theme-dark { --background-primary: var(--vault-a); }\n"
+            ".callout[data-callout=\"x{y\"] { --callout-color: 1,2,3; --callout-icon: lucide-star }\n"
+            "a.tag[href^=\"#type/\"], .nota-roja p { background: url(data:image/png;base64,AA); }\n",
+            encoding="utf-8")
+        code, out = run("css", str(ok))
+        info = json.loads(out)
+        self.assertEqual((code, info["errors"]), (0, []))
+        self.assertEqual((info["declares"], info["uses"]), (["--background-primary", "--callout-color", "--callout-icon", "--vault-a"], ["--vault-a"]))
+        self.assertEqual(info["classes"], ["callout", "nota-roja", "tag", "theme-dark"])
+        self.assertEqual(info["rules"][2]["selector"], '.callout[data-callout="x{y"]')
+        bad = Path(self.v, "bad.css")
+        bad.write_text("h1 { color: red\n  font-size: 2em; }\np { color red; }\nh2 {\n a { b: c; }\n/* sin cerrar", encoding="utf-8")
+        code, out = run("css", str(bad))
+        errs = json.loads(out)["errors"]
+        self.assertEqual(code, 1)
+        self.assertEqual(len(errs), 4, errs)
+
+    def test_cssclasses(self):
+        Path(self.v, "A.md").write_text("---\ncssclasses:\n  - uno\n  - dos\n---\n", encoding="utf-8")
+        Path(self.v, "B.md").write_text("---\ncssclasses: tres\n---\n", encoding="utf-8")
+        code, out = run("cssclasses", self.v)
+        self.assertEqual((code, sorted(out.splitlines())), (0, ["A.md\tdos", "A.md\tuno", "B.md\ttres"]))
+
 
 if __name__ == "__main__":
     unittest.main()

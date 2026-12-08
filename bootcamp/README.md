@@ -35,7 +35,7 @@ sin publicar no llevan enlace.
 | [09](week-09-community_plugins_y_dataview/README.md) | [Community plugins y Dataview](week-09-community_plugins_y_dataview/README.md) | ✅ |
 | [10](week-10-dataviewjs_y_templater/README.md) | [DataviewJS y Templater](week-10-dataviewjs_y_templater/README.md) | ✅ |
 | [11](week-11-tasks_quickadd_y_captura/README.md) | [Tasks, QuickAdd y captura](week-11-tasks_quickadd_y_captura/README.md) | ✅ |
-| 12 | CSS snippets y temas | ⏳ |
+| [12](week-12-css_snippets_y_temas/README.md) | [CSS snippets y temas](week-12-css_snippets_y_temas/README.md) | ✅ |
 
 ### Fase — Sync y publicación (S13-14, 28 h)
 

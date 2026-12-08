@@ -1,0 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora&display=swap");
+
+.theme-dark {
+  --background-primary: #1b1b2f;
+  --font-text-theme: "Lora", serif;
+}
+
+.markdown-rendered::after {
+  content: url("http://contadores.example.com/pixel.gif");
+}

@@ -1,0 +1,125 @@
+{
+  "semana": "12",
+  "titulo": "CSS snippets y temas",
+  "checks": [
+    {
+      "id": "home-copiado",
+      "descripcion": "Home.md viene de la semana 11, sin marcadores TODO",
+      "cmd": "test -f {proyecto}/Home.md && ! grep -q TODO {proyecto}/Home.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "plugins-activos",
+      "descripcion": "Dataview, Templater, Tasks y QuickAdd siguen activados en community-plugins.json",
+      "cmd": "jq -e 'index(\"dataview\") and index(\"templater-obsidian\") and index(\"obsidian-tasks-plugin\") and index(\"quickadd\")' {proyecto}/.obsidian/community-plugins.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "tema-manifest",
+      "descripcion": "Hay un tema en .obsidian/themes/ con theme.css y un manifest.json cuyo name es el de su carpeta",
+      "cmd": "cd {proyecto}/.obsidian/themes 2>/dev/null && n=0 && for d in */; do d=${d%/}; jq -e --arg n \"$d\" '.name == $n and (.version | test(\"^[0-9]+\\\\.[0-9]+\\\\.[0-9]+$\")) and (.minAppVersion | length > 0) and (.author | length > 0)' \"$d/manifest.json\" >/dev/null && test -f \"$d/theme.css\" && n=$((n+1)); done; test $n -ge 1",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "tema-activo",
+      "descripcion": "appearance.json activa ese tema con cssTheme",
+      "cmd": "t=$(jq -r '.cssTheme // empty' {proyecto}/.obsidian/appearance.json) && test -n \"$t\" && test -f \"{proyecto}/.obsidian/themes/$t/theme.css\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "tema-css-valido",
+      "descripcion": "El theme.css no tiene llaves sin cerrar, comentarios abiertos ni declaraciones rotas",
+      "cmd": "t=$(jq -r '.cssTheme // empty' {proyecto}/.obsidian/appearance.json) && test -n \"$t\" && vaultcheck css \"{proyecto}/.obsidian/themes/$t/theme.css\" >/dev/null",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "tema-claro-oscuro",
+      "descripcion": "El tema da --background-primary a .theme-dark y a .theme-light",
+      "cmd": "t=$(jq -r '.cssTheme // empty' {proyecto}/.obsidian/appearance.json) && test -n \"$t\" && vaultcheck css \"{proyecto}/.obsidian/themes/$t/theme.css\" | jq -e '[.rules[] | select(.props | index(\"--background-primary\"))] as $r | any($r[]; .selector | test(\"\\\\.theme-dark\")) and any($r[]; .selector | test(\"\\\\.theme-light\"))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "variables-propias",
+      "descripcion": "El tema declara al menos 3 variables propias --vault-*",
+      "cmd": "t=$(jq -r '.cssTheme // empty' {proyecto}/.obsidian/appearance.json) && test -n \"$t\" && vaultcheck css \"{proyecto}/.obsidian/themes/$t/theme.css\" | jq -e '[.declares[] | select(startswith(\"--vault-\"))] | length >= 3'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "variables-definidas",
+      "descripcion": "Se usan al menos 3 variables --vault-* y todas están declaradas en el tema o en un snippet",
+      "cmd": "while IFS= read -r -d '' f; do vaultcheck css \"$f\"; done < <(find {proyecto}/.obsidian/themes {proyecto}/.obsidian/snippets -name '*.css' -print0 2>/dev/null) | jq -s -e '[.[].declares[]] as $d | [.[].uses[] | select(startswith(\"--vault-\"))] as $u | ($u | length) >= 3 and all($u[]; . as $x | $d | index($x))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "snippets-validos",
+      "descripcion": "Hay al menos 2 snippets y ninguno tiene errores de sintaxis",
+      "cmd": "test $(ls {proyecto}/.obsidian/snippets/*.css 2>/dev/null | wc -l) -ge 2 && for f in {proyecto}/.obsidian/snippets/*.css; do vaultcheck css \"$f\" >/dev/null || exit 1; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "snippets-activados",
+      "descripcion": "Cada snippet está en enabledCssSnippets y cada nombre de la lista tiene su archivo",
+      "cmd": "a={proyecto}/.obsidian; for f in $a/snippets/*.css; do s=$(basename \"$f\" .css); jq -e --arg s \"$s\" '(.enabledCssSnippets // []) | index($s)' $a/appearance.json >/dev/null || exit 1; done; jq -r '(.enabledCssSnippets // [])[]' $a/appearance.json | while IFS= read -r s; do test -f \"$a/snippets/$s.css\" || exit 1; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "clases-definidas",
+      "descripcion": "Al menos 2 notas usan cssclasses y cada clase usada tiene regla en el CSS",
+      "cmd": "used=$(vaultcheck cssclasses {proyecto} | cut -f2 | sort -u) && test -n \"$used\" && test $(vaultcheck cssclasses {proyecto} | cut -f1 | sort -u | wc -l) -ge 2 && defined=$(while IFS= read -r -d '' f; do vaultcheck css \"$f\"; done < <(find {proyecto}/.obsidian/themes {proyecto}/.obsidian/snippets -name '*.css' -print0 2>/dev/null) | jq -r '.classes[]' | sort -u) && for c in $used; do echo \"$defined\" | grep -qx -- \"$c\" || exit 1; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "callout-propio",
+      "descripcion": "Un callout propio tiene color e icono en el CSS y se usa en alguna nota",
+      "cmd": "names=$(while IFS= read -r -d '' f; do vaultcheck css \"$f\"; done < <(find {proyecto}/.obsidian/themes {proyecto}/.obsidian/snippets -name '*.css' -print0 2>/dev/null) | jq -r '.rules[] | select((.props | index(\"--callout-color\")) and (.props | index(\"--callout-icon\"))) | .selector | capture(\"data-callout=\\\"?(?<n>[A-Za-z0-9_-]+)\").n') && test -n \"$names\" && ok=0 && for n in $names; do grep -rqiE \"^[> ]*\\\\[!$n\\\\]\" {proyecto} --include='*.md' && ok=1; done; test \"$ok\" = 1",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "tag-estilo",
+      "descripcion": "Una regla estila los tags por su jerarquía (a.tag[href^=\"#...\"])",
+      "cmd": "while IFS= read -r -d '' f; do vaultcheck css \"$f\"; done < <(find {proyecto}/.obsidian/themes {proyecto}/.obsidian/snippets -name '*.css' -print0 2>/dev/null) | jq -s -e 'any(.[].rules[]; .selector | test(\"\\\\.tag\\\\[href\"))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "sin-externos",
+      "descripcion": "Ningún tema ni snippet pide recursos a internet (@import, url(http...))",
+      "cmd": "test -d {proyecto}/.obsidian/snippets && test -d {proyecto}/.obsidian/themes && ! grep -rEq '@import|url\\(\\s*[\"'\"'\"']?https?:' {proyecto}/.obsidian/themes {proyecto}/.obsidian/snippets",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 8"
+    },
+    {
+      "id": "acento-elegido",
+      "descripcion": "appearance.json guarda un color de acento elegido en Settings → Appearance",
+      "cmd": "jq -e '(.accentColor // \"\") | test(\"^#[0-9a-fA-F]{6}$\")' {proyecto}/.obsidian/appearance.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "domain-notas",
+      "descripcion": "domain/ tiene al menos 21 notas con type, status y created",
+      "cmd": "test $(vaultcheck notes {proyecto} --folder domain) -ge 21 && vaultcheck require-props {proyecto} --folder domain --keys type,status,created",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 9"
+    },
+    {
+      "id": "sin-enlaces-rotos",
+      "descripcion": "Ningún enlace interno roto, tampoco a encabezados ni bloques",
+      "cmd": "test $(vaultcheck notes {proyecto}) -ge 21 && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 9"
+    }
+  ]
+}

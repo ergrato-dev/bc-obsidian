@@ -1,0 +1,15 @@
+/* Estilos propios: una clase para las fichas, un callout nuevo y los tags por tipo. */
+.ficha table {
+  width: 100%;
+  border-left: 4px solid var(--vault-accent);
+}
+
+.callout[data-callout="observation"] {
+  --callout-color: #a882ff;
+  --callout-icon: lucide-eye;
+}
+
+a.tag[href^="#type/"] {
+  color: var(--vault-accent);
+  background-color: var(--vault-surface);
+}

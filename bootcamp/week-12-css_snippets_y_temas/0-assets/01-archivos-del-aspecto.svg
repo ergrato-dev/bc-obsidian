@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" role="img">
+<title>Los archivos del aspecto de un vault: appearance.json elige el tema por el nombre de su carpeta en themes/ y activa cada snippet de snippets/ por su nombre sin .css</title>
+<rect width="900" height="390" fill="#0d1117"/>
+<text x="40" y="44" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">El aspecto de un vault son tres sitios de .obsidian/</text>
+<rect x="40" y="70" width="330" height="250" rx="8" fill="#161b22" stroke="#a882ff"/>
+<text x="60" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#a882ff">appearance.json</text>
+<text x="60" y="140" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#f0f6fc">"theme": "obsidian",</text>
+<rect x="52" y="154" width="306" height="26" rx="4" fill="none" stroke="#58a6ff"/>
+<text x="60" y="173" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#f0f6fc">"cssTheme": "Astro Night",</text>
+<rect x="52" y="188" width="306" height="104" rx="4" fill="none" stroke="#3fb950"/>
+<text x="60" y="208" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#f0f6fc">"enabledCssSnippets": [</text>
+<text x="60" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#f0f6fc">  "titulos",</text>
+<text x="60" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#f0f6fc">  "colores"</text>
+<text x="60" y="286" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#f0f6fc">]</text>
+<polyline points="358,167 440,167 440,125 510,125" fill="none" stroke="#58a6ff" stroke-width="2"/>
+<polygon points="520,125 508,119 508,131" fill="#58a6ff"/>
+<polyline points="358,240 440,240 440,275 510,275" fill="none" stroke="#3fb950" stroke-width="2"/>
+<polygon points="520,275 508,269 508,281" fill="#3fb950"/>
+<rect x="520" y="70" width="340" height="110" rx="8" fill="#161b22" stroke="#58a6ff"/>
+<text x="540" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#58a6ff">.obsidian/themes/Astro Night/</text>
+<text x="540" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#f0f6fc">manifest.json</text>
+<text x="540" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#f0f6fc">theme.css</text>
+<rect x="520" y="220" width="340" height="110" rx="8" fill="#161b22" stroke="#3fb950"/>
+<text x="540" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#3fb950">.obsidian/snippets/</text>
+<text x="540" y="280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#f0f6fc">titulos.css</text>
+<text x="540" y="308" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#f0f6fc">colores.css</text>
+<text x="40" y="362" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#8b949e">El tema se elige por el nombre de su carpeta. Cada snippet activo es un nombre, sin .css, en la lista.</text>
+</svg>

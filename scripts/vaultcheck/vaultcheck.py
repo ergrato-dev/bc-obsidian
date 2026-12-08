@@ -8,6 +8,7 @@ Uso: python vaultcheck.py <subcomando> VAULT [args]  (lista: --help)
      python vaultcheck.py yaml ARCHIVO...  (un .base como JSON, para jq)
      python vaultcheck.py blocks VAULT --lang dataview  (consultas, para jq -s)
      python vaultcheck.py tasks VAULT --filter "#task"  (tareas, para jq -s)
+     python vaultcheck.py css ARCHIVO...  (un snippet o tema como JSON, para jq)
 Salida: 0 si la condicion se cumple, 1 si no, 2 por uso incorrecto.
 """
 
@@ -379,6 +380,110 @@ def cmd_fields(v: Vault, a):
     return 0 if found else 1
 
 
+# Un snippet o tema roto no da error en Obsidian: simplemente no se aplica. Este
+# lector recorre el CSS como el navegador (llaves, comillas, parentesis) y dice
+# que reglas ve, que variables declara y usa, y que falla.
+CSS_COMMENT = re.compile(r"/\*.*?\*/", re.S)
+CSS_VAR_USE = re.compile(r"var\(\s*(--[\w-]+)")
+CSS_SELECTOR_NOISE = re.compile(r"\[[^\]]*\]|\"[^\"]*\"|'[^']*'")
+CSS_CLASS = re.compile(r"\.(-?[A-Za-z_][\w-]*)")
+CSS_SECOND_DECL = re.compile(r"\n\s*[-\w]+\s*:")
+
+
+def parse_css(text: str) -> dict:
+    errors, rules, imports = [], [], []
+    stack, buf, quote, depth, line = [], "", None, 0, 1
+    stripped = CSS_COMMENT.sub(lambda m: "\n" * m.group().count("\n"), text)
+    cut = stripped.find("/*")
+    if cut != -1:
+        errors.append(f"linea {stripped.count(chr(10), 0, cut) + 1}: comentario /* sin cerrar")
+        stripped = stripped[:cut]
+
+    def decl(s: str):
+        s = s.strip()
+        if not s:
+            return
+        if not stack:
+            if s.startswith("@import"):
+                imports.append(s)
+            return
+        if ":" not in s:
+            errors.append(f"linea {line}: declaracion sin ':' -> {" ".join(s.split())[:30]}")
+            return
+        name, value = s.split(":", 1)
+        if CSS_SECOND_DECL.search(value):
+            errors.append(f"linea {line}: falta ';' antes de otra declaracion -> {" ".join(s.split())[:30]}")
+        stack[-1]["props"].append(name.strip())
+
+    for ch in stripped:
+        if quote:
+            buf += ch
+            quote = None if ch == quote else quote
+        elif ch in "\"'":
+            quote, buf = ch, buf + ch
+        elif ch in "(":
+            depth, buf = depth + 1, buf + ch
+        elif ch == ")":
+            depth, buf = max(depth - 1, 0), buf + ch
+        elif depth == 0 and ch == "{":
+            stack.append({"selector": " ".join(buf.split()), "props": [], "line": line})
+            buf = ""
+        elif depth == 0 and ch == ";":
+            decl(buf)
+            buf = ""
+        elif depth == 0 and ch == "}":
+            decl(buf)
+            buf = ""
+            if stack:
+                rules.append(stack.pop())
+            else:
+                errors.append(f"linea {line}: '}}' sin su '{{'")
+        else:
+            buf += ch
+        if ch == "\n":
+            line += 1
+    for r in stack:
+        errors.append(f"linea {r['line']}: falta cerrar la regla '{r['selector'][:40]}' con '}}'")
+    rules.sort(key=lambda r: r["line"])
+    props = [p for r in rules for p in r["props"]]
+    classes = [c for r in rules for c in CSS_CLASS.findall(CSS_SELECTOR_NOISE.sub("", r["selector"]))]
+    return {
+        "errors": errors,
+        "rules": [{"selector": r["selector"], "props": r["props"]} for r in rules],
+        "declares": sorted({p for p in props if p.startswith("--")}),
+        "uses": sorted(set(CSS_VAR_USE.findall(stripped))),
+        "classes": sorted(set(classes)),
+        "imports": imports,
+    }
+
+
+def cmd_css(_, a):
+    code = 0
+    for f in a.files:
+        try:
+            text = Path(f).read_text(encoding="utf-8")
+        except OSError as e:
+            print(f"no se puede leer {f}: {e}", file=sys.stderr)
+            code = 1
+            continue
+        info = {"file": f, **parse_css(text)}
+        print(json.dumps(info, ensure_ascii=False))
+        code = code or (1 if info["errors"] else 0)
+    return code
+
+
+def cmd_cssclasses(v: Vault, a):
+    found = False
+    for n in v.notes:
+        fm, _ = v.frontmatter(n)
+        val = (fm or {}).get("cssclasses")
+        names = val if isinstance(val, list) else re.split(r"[,\s]+", val) if isinstance(val, str) else []
+        for c in dict.fromkeys(str(x) for x in names if x):
+            print(f"{v.rel(n)}\t{c}")
+            found = True
+    return 0 if found else 1
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="vaultcheck", description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -412,6 +517,10 @@ def main(argv=None) -> int:
     s.add_argument("--filter", help="filtro global de Tasks, p. ej. #task")
     s.add_argument("--folder")
     add("fields", cmd_fields, "campos inline de Dataview (clave:: valor)").add_argument("--folder")
+    add("cssclasses", cmd_cssclasses, "clases de la property cssclasses: nota<TAB>clase")
+    s = sub.add_parser("css", help="lee archivos CSS como JSON: reglas, variables y errores")
+    s.add_argument("files", nargs="+")
+    s.set_defaults(fn=cmd_css, vault=None)
     s = sub.add_parser("yaml", help="imprime cada archivo YAML (.base) como JSON")
     s.add_argument("files", nargs="+")
     s.set_defaults(fn=cmd_yaml, vault=None)

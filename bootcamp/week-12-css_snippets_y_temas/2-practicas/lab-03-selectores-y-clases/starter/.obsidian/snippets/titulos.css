@@ -1,0 +1,7 @@
+/* Títulos de las notas: leen la paleta de colores.css, así un cambio allí se nota aquí. */
+body {
+  --h1-color: var(--vault-accent);
+  --h2-color: var(--vault-link);
+  --h3-color: var(--vault-ok);
+  --h1-size: 2.2em;
+}

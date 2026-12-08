@@ -1,0 +1,20 @@
+/* Paleta del vault: se define una vez y los demás archivos la usan con var(). */
+body {
+  --vault-accent: #a882ff;
+  --vault-link: #58a6ff;
+  --vault-ok: #3fb950;
+  --link-color: var(--vault-link);
+  --file-line-width: 760px;
+}
+
+.theme-dark {
+  --vault-surface: #161b22;
+  --background-primary: #0d1117;
+  --background-secondary: var(--vault-surface);
+}
+
+.theme-light {
+  --vault-surface: #eef1f5;
+  --background-primary: #ffffff;
+  --background-secondary: var(--vault-surface);
+}

@@ -70,6 +70,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 10 — DataviewJS y Templater](../week-10-dataviewjs_y_templater/README.md) | **Semana 11 — Tasks, QuickAdd y captura** | Semana 12 — CSS snippets y temas |
+| [← Semana 10 — DataviewJS y Templater](../week-10-dataviewjs_y_templater/README.md) | **Semana 11 — Tasks, QuickAdd y captura** | [Semana 12 — CSS snippets y temas →](../week-12-css_snippets_y_temas/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)
