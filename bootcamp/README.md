@@ -55,7 +55,7 @@ sin publicar no llevan enlace.
 | Semana | Tema | Estado |
 |:--:|---|:--:|
 | [16](week-16-primer_plugin_typescript/README.md) | [Primer plugin en TypeScript](week-16-primer_plugin_typescript/README.md) | ✅ |
-| 17 | Vault API, MetadataCache y vistas | ⏳ |
+| [17](week-17-vault_api_metadatacache_y_vistas/README.md) | [Vault API, MetadataCache y vistas](week-17-vault_api_metadatacache_y_vistas/README.md) | ✅ |
 | 18 | Editor, CodeMirror 6 y post processors | ⏳ |
 | 19 | Calidad y release de plugins | ⏳ |
 

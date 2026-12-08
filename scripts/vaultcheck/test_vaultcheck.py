@@ -52,6 +52,18 @@ class VaultcheckTest(unittest.TestCase):
         self.assertEqual(run("tags", self.v), (0, "idea/semilla\nmoc"))
         self.assertEqual(run("notes", self.v), (0, "4"))
 
+    def test_cache(self):
+        code, out = run("cache", self.v)
+        c = json.loads(out)
+        self.assertEqual(c["resolvedLinks"]["Home.md"], {"Idea.md": 1, "sub/Otra.md": 2, "img.png": 1})
+        self.assertEqual(c["unresolvedLinks"]["sub/Otra.md"], {"Falta": 1})
+        idea = c["files"]["Idea.md"]
+        self.assertEqual(idea["frontmatterLinks"], [{"key": "related", "link": "Home", "original": "[[Home]]"}])
+        self.assertEqual(idea["tags"], [{"tag": "#idea/semilla"}])
+        self.assertEqual(c["files"]["Home.md"]["embeds"][0]["link"], "img.png")
+        self.assertEqual(c["files"]["sub/Otra.md"]["headings"], [{"heading": "Detalle", "level": 2}])
+        self.assertNotIn("frontmatter", c["files"]["Rota.md"])
+
     def test_yaml(self):
         base = Path(self.v, "x.base")
         base.write_text("views:\n  - type: table\n    name: T\n", encoding="utf-8")

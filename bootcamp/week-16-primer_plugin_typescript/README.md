@@ -76,6 +76,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 15 — URI, CLI, Local REST API, MCP y FastAPI](../week-15-uri_rest_api_y_fastapi/README.md) | **Semana 16 — Primer plugin en TypeScript** | Semana 17 — Vault API, MetadataCache y vistas |
+| [← Semana 15 — URI, CLI, Local REST API, MCP y FastAPI](../week-15-uri_rest_api_y_fastapi/README.md) | **Semana 16 — Primer plugin en TypeScript** | [Semana 17 — Vault API, MetadataCache y vistas →](../week-17-vault_api_metadatacache_y_vistas/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)

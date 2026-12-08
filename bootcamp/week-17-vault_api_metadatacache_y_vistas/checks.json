@@ -1,0 +1,146 @@
+{
+  "semana": "17",
+  "titulo": "Vault API, MetadataCache y vistas",
+  "checks": [
+    {
+      "id": "domain-notas",
+      "descripcion": "domain/ tiene al menos 21 notas con type, status y created",
+      "cmd": "test $(vaultcheck notes {proyecto} --folder domain) -ge 21 && vaultcheck require-props {proyecto} --folder domain --keys type,status,created",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "sin-enlaces-rotos-vault",
+      "descripcion": "Ningún enlace interno roto en el vault, tampoco a encabezados ni bloques",
+      "cmd": "test $(vaultcheck notes {proyecto}) -ge 21 && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "plugin-semana-16",
+      "descripcion": "El plugin sigue activado y conserva new-inbox-note, insert-date y copy-obsidian-uri",
+      "cmd": "jq -e 'index(\"vault-companion\")' {proyecto}/.obsidian/community-plugins.json >/dev/null && p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} info | jq -e '[.commands[].id] as $ids | [\"new-inbox-note\", \"insert-date\", \"copy-obsidian-uri\"] | all(. as $x | $ids | index($x))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "compila",
+      "descripcion": "pnpm install --frozen-lockfile y pnpm build terminan sin errores en una copia limpia, con strict",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && cd \"$p\" && pnpm exec tsc --showConfig | jq -e '.compilerOptions.strict == true'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "vista-registrada",
+      "descripcion": "El plugin registra la vista vault-companion-panel, con nombre visible e icono propio",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} info | jq -e '.views | index(\"vault-companion-panel\")' >/dev/null && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} view vault-companion-panel | jq -e '.type == \"vault-companion-panel\" and (.display | length > 0) and .icon != \"document\"'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "panel-sin-nota",
+      "descripcion": "Sin nota abierta, el panel muestra solo No note open.",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} view vault-companion-panel | jq -e '.lines == [{\"tag\": \"p\", \"text\": \"No note open.\"}]'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "panel-propiedades",
+      "descripcion": "Con una nota abierta, el panel muestra su nombre en un h4 y su type y status en Properties",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && n=$(vaultcheck cache {proyecto} | jq -r '[.files | keys[] | select(startswith(\"domain/\"))][0]') && ty=$(vaultcheck prop {proyecto} \"$n\" type | jq -r .) && st=$(vaultcheck prop {proyecto} \"$n\" status | jq -r .) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} view vault-companion-panel --file \"$n\" | jq -e --arg b \"$(basename \"$n\" .md)\" --arg ty \"type: $ty\" --arg st \"status: $st\" 'def secs: reduce .[] as $l ({}; if $l.tag == \"h5\" then .c = $l.text | .s[$l.text] = [] elif .c and ($l.tag == \"li\" or $l.tag == \"a\") then .s[.c] += [$l.text] else . end) | .s; .lines[0] == {\"tag\": \"h4\", \"text\": $b} and (.lines | secs | .Properties | index($ty) and index($st))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "panel-tags",
+      "descripcion": "Tags lista los tags de la nota, los del frontmatter y los del texto, sin repetir",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && n=$(vaultcheck cache {proyecto} | jq -r '[.files | keys[] | select(startswith(\"domain/\"))][0]') && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} view vault-companion-panel --file \"$n\" | jq -e --arg want \"$(vaultcheck tags {proyecto} --note \"$n\")\" 'def secs: reduce .[] as $l ({}; if $l.tag == \"h5\" then .c = $l.text | .s[$l.text] = [] elif .c and ($l.tag == \"li\" or $l.tag == \"a\") then .s[.c] += [$l.text] else . end) | .s; (.lines | secs | .Tags) as $t | ($t | length) == ($t | unique | length) and ($t | map(ltrimstr(\"#\") | ascii_downcase) | unique) == ($want | split(\"\\n\") | map(select(length > 0)))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "panel-enlaces",
+      "descripcion": "Links lista las notas a las que enlaza la nota abierta (resolvedLinks)",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && n=$(vaultcheck cache {proyecto} | jq -r '[.files | keys[] | select(startswith(\"domain/\"))][0]') && want=$(vaultcheck cache {proyecto} | jq -c --arg n \"$n\" '.resolvedLinks[$n] | keys | map(split(\"/\")[-1] | sub(\"\\\\.md$\"; \"\")) | sort') && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} view vault-companion-panel --file \"$n\" | jq -e --argjson want \"$want\" 'def secs: reduce .[] as $l ({}; if $l.tag == \"h5\" then .c = $l.text | .s[$l.text] = [] elif .c and ($l.tag == \"li\" or $l.tag == \"a\") then .s[.c] += [$l.text] else . end) | .s; ($want | length) > 0 and (.lines | secs | .Links | sort) == $want'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "panel-backlinks",
+      "descripcion": "Backlinks lista las notas que enlazan a la nota abierta",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && c=$(vaultcheck cache {proyecto}) && n=$(jq -r '[.resolvedLinks | to_entries[] | .key as $s | .value | keys[] | select(endswith(\".md\") and . != $s)] | group_by(.) | max_by(length) | .[0]' <<<\"$c\") && want=$(jq -c --arg n \"$n\" '[.resolvedLinks | to_entries[] | select(.key != $n and .value[$n]) | .key | split(\"/\")[-1] | sub(\"\\\\.md$\"; \"\")] | sort' <<<\"$c\") && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} view vault-companion-panel --file \"$n\" | jq -e --argjson want \"$want\" 'def secs: reduce .[] as $l ({}; if $l.tag == \"h5\" then .c = $l.text | .s[$l.text] = [] elif .c and ($l.tag == \"li\" or $l.tag == \"a\") then .s[.c] += [$l.text] else . end) | .s; ($want | length) > 1 and (.lines | secs | .Backlinks | sort) == $want'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "panel-sin-resolver",
+      "descripcion": "Unresolved links lista los enlaces sin destino; una sección vacía muestra None",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && t=$(mktemp -d) && tar -C {proyecto} --exclude=./.git --exclude=./.obsidian -cf - . | tar -C \"$t\" -xf - && printf -- '---\\ntype: concept\\nstatus: draft\\ncreated: 2026-01-01\\n---\\nVer [[Nota que no existe]].\\n' > \"$t/Prueba del harness.md\" && node {raiz}/scripts/plugin-harness.cjs \"$p\" \"$t\" view vault-companion-panel --file 'Prueba del harness.md' | jq -e 'def secs: reduce .[] as $l ({}; if $l.tag == \"h5\" then .c = $l.text | .s[$l.text] = [] elif .c and ($l.tag == \"li\" or $l.tag == \"a\") then .s[.c] += [$l.text] else . end) | .s; (.lines | secs) as $s | $s[\"Unresolved links\"] == [\"Nota que no existe\"] and $s.Backlinks == [] and (.lines | index({\"tag\": \"p\", \"text\": \"None\"}))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "sin-innerhtml",
+      "descripcion": "El código no usa innerHTML, outerHTML ni insertAdjacentHTML: el DOM se construye con createEl",
+      "cmd": "test -f {proyecto}/.obsidian/plugins/vault-companion/src/panel.ts && ! grep -rnE 'innerHTML|outerHTML|insertAdjacentHTML' {proyecto}/.obsidian/plugins/vault-companion/src",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "comando-panel",
+      "descripcion": "Open note panel abre el panel en la barra lateral derecha y, ejecutado dos veces, no lo duplica",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} run open-panel --repeat 2 | jq -e '.kind == [\"callback\"] and .leaves == [{\"type\": \"vault-companion-panel\", \"side\": \"right\", \"revealed\": true}]'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "panel-sigue-a-la-nota",
+      "descripcion": "Al abrir otra nota (file-open) el panel se redibuja con ella",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && c=$(vaultcheck cache {proyecto}) && a=$(jq -r '[.files | keys[] | select(startswith(\"domain/\"))][0]' <<<\"$c\") && b=$(jq -r '[.files | keys[] | select(startswith(\"domain/\"))][1]' <<<\"$c\") && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} view vault-companion-panel --file \"$a\" --switch \"$b\" | jq -e --arg b \"$(basename \"$b\" .md)\" '.afterSwitch[0] == {\"tag\": \"h4\", \"text\": $b}'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "panel-sigue-al-cache",
+      "descripcion": "Cuando cambian los metadatos de la nota (changed) el panel se redibuja",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && n=$(vaultcheck cache {proyecto} | jq -r '[.files | keys[] | select(startswith(\"domain/\"))][0]') && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} view vault-companion-panel --file \"$n\" --frontmatter '{\"status\": \"harness\"}' | jq -e '.afterChange | index({\"tag\": \"li\", \"text\": \"status: harness\"})'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "eventos-registrados",
+      "descripcion": "El plugin escucha eventos de workspace y metadataCache, todos con registerEvent",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} info | jq -e '(.events | length > 0) and (.events | all(.registered)) and ([.events[].source] | index(\"workspace\") and index(\"metadataCache\"))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "comando-estado",
+      "descripcion": "Advance note status pasa draft a review y review a done con processFrontMatter, y no está disponible en done ni sin nota",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && t=$(mktemp -d) && tar -C {proyecto} --exclude=./.git --exclude=./.obsidian -cf - . | tar -C \"$t\" -xf - && for s in draft review done; do printf -- '---\\ntype: concept\\nstatus: %s\\ncreated: 2026-01-01\\n---\\nTexto.\\n' $s > \"$t/Prueba $s.md\"; done && node {raiz}/scripts/plugin-harness.cjs \"$p\" \"$t\" run advance-status --file 'Prueba draft.md' | jq -e '.kind == [\"checkCallback\"] and .available and .frontmatter == [{\"path\": \"Prueba draft.md\", \"frontmatter\": {\"type\": \"concept\", \"status\": \"review\", \"created\": \"2026-01-01\"}}] and .modified == []' >/dev/null && node {raiz}/scripts/plugin-harness.cjs \"$p\" \"$t\" run advance-status --file 'Prueba review.md' | jq -e '.frontmatter[0].frontmatter.status == \"done\"' >/dev/null && node {raiz}/scripts/plugin-harness.cjs \"$p\" \"$t\" run advance-status --file 'Prueba done.md' | jq -e '.available == false' >/dev/null && node {raiz}/scripts/plugin-harness.cjs \"$p\" \"$t\" run advance-status | jq -e '.available == false'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "plugin-en-git",
+      "descripcion": "src/panel.ts, src/main.ts y el lockfile están en git, sin node_modules ni main.js",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && git -C {proyecto} ls-files --error-unmatch .obsidian/plugins/vault-companion/src/panel.ts .obsidian/plugins/vault-companion/src/main.ts .obsidian/plugins/vault-companion/pnpm-lock.yaml >/dev/null && test -z \"$(git -C {proyecto} ls-files | grep -E '(^|/)node_modules/|^\\.obsidian/plugins/vault-companion/main\\.js$')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "arbol-limpio",
+      "descripcion": "No quedan cambios sin commit",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test -z \"$(git -C {proyecto} status --porcelain)\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "historial",
+      "descripcion": "13 commits o más, todos con mensaje tipo feat:, fix:, docs:, chore:, refactor: o test: (un Revert de git también vale)",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test $(git -C {proyecto} rev-list --count HEAD) -ge 13 && test -z \"$(git -C {proyecto} log --no-merges --format=%s | grep -vE '^((feat|fix|docs|chore|refactor|test)(\\([a-z0-9-]+\\))?: .+|Revert \\\".+\\\")$')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    }
+  ]
+}

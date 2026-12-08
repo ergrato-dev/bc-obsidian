@@ -37,6 +37,7 @@ MDLINK = re.compile(r"(!?)\[[^\]]*\]\(([^)\s]+)\)")
 # Un tag necesita al menos un caracter que no sea digito: #2026 no es tag.
 TAG = re.compile(r"(?<![\w/#&])#([\w/-]*[^\W\d][\w/-]*)")
 HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.M)
+HEADING_LEVEL = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$", re.M)
 BLOCK_ID = re.compile(r"\s\^([A-Za-z0-9-]+)\s*$", re.M)
 CODE_BLOCK = re.compile(r"^(```|~~~)[ \t]*([^\s`]*)[^\n]*\n(.*?)^\1", re.M | re.S)
 # Campos inline de Dataview: "clave:: valor" al principio de una linea (o de un
@@ -554,6 +555,45 @@ def cmd_site_links(_, a):
     return 1 if bad else 0
 
 
+def cmd_cache(v: Vault, a):
+    """Lo que el MetadataCache de Obsidian sabe de cada nota, como JSON.
+
+    Lo usa scripts/plugin-harness.cjs para dar a los plugins un
+    app.metadataCache con datos reales del vault (semana 17).
+    """
+    files, resolved, unresolved = {}, {}, {}
+    for n in v.notes:
+        rel, body = v.rel(n), v.body(n)
+        fm, _ = v.frontmatter(n)
+        entry = {"frontmatter": fm} if fm else {}
+        links, embeds = [], []
+        for m in WIKILINK.finditer(body):
+            (embeds if m.group(1) else links).append({"link": m.group(2).strip(), "original": m.group(0)})
+        for m in MDLINK.finditer(body):
+            if not re.match(r"^[a-z][a-z0-9+.-]*:", m.group(2)):
+                (embeds if m.group(1) else links).append({"link": unquote(m.group(2)), "original": m.group(0)})
+        fm_links = [{"key": k, "link": m.group(2).strip(), "original": m.group(0)}
+                    for k, val in (fm or {}).items() for s in walk(val) for m in WIKILINK.finditer(s)]
+        tags = [{"tag": "#" + t} for t in TAG.findall(HEADING.sub("", body))]
+        headings = [{"heading": m.group(2), "level": len(m.group(1))} for m in HEADING_LEVEL.finditer(body)]
+        # Como Obsidian: una clave solo aparece si la nota tiene algo de ese tipo.
+        for key, val in (("links", links), ("embeds", embeds), ("frontmatterLinks", fm_links),
+                         ("tags", tags), ("headings", headings)):
+            if val:
+                entry[key] = val
+        files[rel] = entry
+        resolved[rel], unresolved[rel] = {}, {}
+        for target, _ in v.links(n):
+            if target == "":
+                continue  # [[#encabezado]] apunta a la propia nota: Obsidian no lo cuenta
+            f = v.resolve(n, target)
+            bucket, key = (resolved[rel], v.rel(f)) if f else (unresolved[rel], target)
+            bucket[key] = bucket.get(key, 0) + 1
+    print(json.dumps({"files": files, "resolvedLinks": resolved, "unresolvedLinks": unresolved},
+                     ensure_ascii=False, default=str))
+    return 0
+
+
 def cmd_publish_state(v: Vault, a):
     for n in v.notes:
         fm, _ = v.frontmatter(n)
@@ -609,6 +649,7 @@ def main(argv=None) -> int:
     s.add_argument("site")
     s.add_argument("--strict", action="store_true", help="exige tambien que exista el #fragmento")
     s.set_defaults(fn=cmd_site_links, vault=None)
+    add("cache", cmd_cache, "metadatos de cada nota como los da app.metadataCache, en JSON")
     add("publish-state", cmd_publish_state, "nota<TAB>true|false: tiene publish: true en su frontmatter")
 
     a = p.parse_args(argv)

@@ -4,21 +4,27 @@
 //
 // Uso:
 //   node scripts/plugin-harness.cjs PLUGIN VAULT info
-//   node scripts/plugin-harness.cjs PLUGIN VAULT run ID [--file RUTA]
+//   node scripts/plugin-harness.cjs PLUGIN VAULT run ID [--file RUTA] [--repeat N]
 //   node scripts/plugin-harness.cjs PLUGIN VAULT set "Nombre del ajuste" VALOR
-// Opciones: --data JSON (lo que devuelve loadData; por defecto PLUGIN/data.json)
+//   node scripts/plugin-harness.cjs PLUGIN VAULT view TIPO [--file RUTA] [--switch RUTA] [--frontmatter JSON]
+// Opciones: --file RUTA (nota activa), --data JSON (lo que devuelve loadData; por defecto PLUGIN/data.json)
+//           --repeat N  (run: ejecuta el comando N veces)
+//           --switch RUTA       (view: después de abrirla, activa otra nota y lanza file-open y active-leaf-change)
+//           --frontmatter JSON  (view: después, mezcla JSON en el frontmatter de la nota activa y lanza changed)
 //           --src DIR   (carpeta con node_modules/obsidian, para moment;
 //                        por defecto PLUGIN, donde se desarrolla el plugin)
 //
 // PLUGIN es la carpeta del plugin (.obsidian/plugins/ID, con main.js ya
 // compilado y manifest.json). Nada se escribe en disco: las notas creadas y saveData se
-// quedan en memoria y salen en el JSON que imprime.
+// quedan en memoria y salen en el JSON que imprime. app.metadataCache sale de
+// `vaultcheck cache VAULT` (solo en el laboratorio) la primera vez que el plugin lo usa.
 // Solo imita la parte de la API que usan las semanas 16-18; lo demás devuelve
 // objetos vacíos que aceptan cualquier llamada.
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
 const Module = require('node:module');
+const { execFileSync } = require('node:child_process');
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -31,6 +37,9 @@ const opt = (name) => {
 const dataArg = opt('--data');
 const activeArg = opt('--file');
 const srcArg = opt('--src');
+const repeatArg = Number(opt('--repeat') ?? 1);
+const switchArg = opt('--switch');
+const fmArg = opt('--frontmatter');
 const [pluginDir, vaultDir, action = 'info', ...rest] = args;
 
 
@@ -69,6 +78,142 @@ const anything = new Proxy(function () {}, {
 
 // ---- registro de lo que hace el plugin ----
 const log = { notices: [], created: [], folders: [], modified: [], opened: [], inserted: [], clipboard: null, saved: [] };
+// Registros que solo aparecen en la salida si el plugin los usa (semana 17 en adelante).
+const rec = (key, value) => (log[key] ??= []).push(value);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---- eventos: on() devuelve una referencia; registerEvent la marca para soltarla al descargar ----
+const handlers = [];
+const events = (source) => ({
+  on(name, cb, ctx) {
+    const ref = { source, name, cb: ctx ? cb.bind(ctx) : cb, registered: false };
+    handlers.push(ref);
+    return ref;
+  },
+  offref(ref) {
+    const i = handlers.indexOf(ref);
+    if (i !== -1) handlers.splice(i, 1);
+  },
+  trigger(name, ...a) {
+    void fire(source, name, ...a);
+  },
+});
+async function fire(source, name, ...a) {
+  for (const h of handlers.filter((x) => x.source === source && x.name === name)) await h.cb(...a);
+  await sleep(50);
+}
+
+// ---- DOM mínimo con los ayudantes de Obsidian (createEl, empty, setText...) ----
+class El {
+  constructor(tag, o) {
+    this.tag = tag;
+    this.kids = [];
+    this.text = '';
+    this.classes = new Set();
+    this.attrs = {};
+    this.listeners = {};
+    this.set(o);
+    // Lo que no imita (style, dataset...) acepta cualquier uso. 'then' queda indefinido: await el no se cuelga.
+    return new Proxy(this, { get: (t, k) => (k in t ? t[k] : k === 'then' ? undefined : anything) });
+  }
+  set(o) {
+    if (typeof o === 'string') o = { cls: o };
+    if (!o || typeof o !== 'object') return;
+    if (o.text != null) this.text = String(o.text);
+    for (const c of [].concat(o.cls ?? [])) for (const x of String(c).split(/\s+/)) if (x) this.classes.add(x);
+    Object.assign(this.attrs, o.attr ?? {});
+    for (const k of ['href', 'title', 'type', 'value', 'placeholder']) if (o[k] != null) this.attrs[k] = o[k];
+  }
+  createEl(tag, o, cb) {
+    const e = new El(tag, o);
+    this.kids.push(e);
+    if (typeof cb === 'function') cb(e);
+    return e;
+  }
+  createDiv(o, cb) {
+    return this.createEl('div', o, cb);
+  }
+  createSpan(o, cb) {
+    return this.createEl('span', o, cb);
+  }
+  appendChild(e) {
+    this.kids.push(e);
+    return e;
+  }
+  append(...items) {
+    for (const i of items) typeof i === 'string' ? this.appendText(i) : this.kids.push(i);
+  }
+  appendText(t) {
+    this.kids.push(new El('#text', { text: t }));
+  }
+  empty() {
+    this.kids = [];
+    this.text = '';
+  }
+  setText(t) {
+    this.kids = [];
+    this.text = String(t ?? '');
+  }
+  get children() {
+    return this.kids;
+  }
+  get textContent() {
+    return this.text + this.kids.map((k) => k.textContent).join('');
+  }
+  set textContent(t) {
+    this.setText(t);
+  }
+  get innerText() {
+    return this.textContent;
+  }
+  set innerText(t) {
+    this.setText(t);
+  }
+  get innerHTML() {
+    return this.textContent;
+  }
+  set innerHTML(h) {
+    // Se registra: innerHTML con texto de las notas abre la puerta a inyectar HTML.
+    rec('innerHTML', String(h));
+    this.kids = [];
+    this.text = String(h).replace(/<[^>]*>/g, '');
+  }
+  addClass(...c) {
+    for (const x of c) this.classes.add(x);
+  }
+  removeClass(...c) {
+    for (const x of c) this.classes.delete(x);
+  }
+  toggleClass(c, on) {
+    on ? this.classes.add(c) : this.classes.delete(c);
+  }
+  hasClass(c) {
+    return this.classes.has(c);
+  }
+  setAttr(k, v) {
+    this.attrs[k] = v;
+  }
+  setAttribute(k, v) {
+    this.attrs[k] = v;
+  }
+  getAttr(k) {
+    return this.attrs[k] ?? null;
+  }
+  addEventListener(type, fn) {
+    (this.listeners[type] ??= []).push(fn);
+  }
+  onClickEvent(fn) {
+    this.addEventListener('click', fn);
+  }
+}
+for (const k of ['createEl', 'createDiv', 'createSpan']) globalThis[k] = (...a) => new El('div')[k](...a);
+// Texto visible de un elemento, en orden: [{tag, text}]. Un nodo de texto suelto toma la etiqueta de su padre.
+function lines(el, parentTag = 'div', out = []) {
+  const tag = el.tag === '#text' ? parentTag : el.tag;
+  if (el.text.trim()) out.push({ tag, text: el.text.trim() });
+  for (const k of el.kids) lines(k, tag, out);
+  return out;
+}
 
 // ---- vault: los archivos reales (solo lectura) más los creados en memoria ----
 const vaultRoot = path.resolve(vaultDir);
@@ -101,6 +246,13 @@ class TFile extends TAbstractFile {
   }
 }
 class TFolder extends TAbstractFile {}
+// parent: la carpeta que contiene el archivo; la raíz del vault es '/'.
+Object.defineProperty(TAbstractFile.prototype, 'parent', {
+  get() {
+    const i = this.path.lastIndexOf('/');
+    return this.path === '/' ? null : new TFolder(i === -1 ? '/' : this.path.slice(0, i));
+  },
+});
 
 const normalizePath = (p) =>
   String(p).replace(/\\/g, '/').replace(/\/+/g, '/').replace(/^\/|\/$/g, '') || '/';
@@ -143,12 +295,82 @@ const vault = {
     await vault.modify(f, data);
     return data;
   },
-  on: () => ({}),
+  async append(f, data) {
+    await vault.modify(f, (await vault.read(f)) + data);
+  },
+  // vault.rename no actualiza los enlaces que apuntan al archivo; fileManager.renameFile sí.
+  async rename(f, to) {
+    rec('renamed', { from: f.path, to, api: 'vault.rename' });
+  },
+  async delete(f) {
+    rec('trashed', { path: f.path, api: 'vault.delete' });
+  },
+  ...events('vault'),
   adapter: { exists: async (p) => exists(p) },
 };
 
+// ---- metadataCache: lo que da `vaultcheck cache`, leído al primer uso ----
+let cacheData;
+function cacheJson() {
+  if (!cacheData) {
+    try {
+      cacheData = JSON.parse(execFileSync('vaultcheck', ['cache', vaultRoot], { encoding: 'utf8', maxBuffer: 1 << 26 }));
+    } catch (e) {
+      fail('vaultcheck cache falló (el harness usa el MetadataCache solo en el laboratorio): ' + String(e.message).split('\n')[0]);
+    }
+  }
+  return cacheData;
+}
+const metadataCache = {
+  getFileCache: (f) => (f ? (cacheJson().files[f.path] ?? null) : null),
+  getCache: (p) => cacheJson().files[p] ?? null,
+  get resolvedLinks() {
+    return cacheJson().resolvedLinks;
+  },
+  get unresolvedLinks() {
+    return cacheJson().unresolvedLinks;
+  },
+  getFirstLinkpathDest(linkpath, _source) {
+    const t = String(linkpath).split('#')[0].normalize('NFC').toLowerCase();
+    const files = allFiles();
+    const byPath = files.find((p) => [p, p.replace(/\.md$/, '')].some((x) => x.normalize('NFC').toLowerCase() === t));
+    const byName = files.find((p) => [p.split('/').pop(), p.split('/').pop().replace(/\.md$/, '')].some((x) => x.normalize('NFC').toLowerCase() === t));
+    const hit = byPath ?? byName;
+    return hit ? new TFile(hit) : null;
+  },
+  fileToLinktext(f) {
+    return f.extension === 'md' ? f.basename : f.name;
+  },
+  ...events('metadataCache'),
+};
+function getAllTags(c) {
+  if (!c) return null;
+  const out = [];
+  const ft = c.frontmatter?.tags ?? c.frontmatter?.tag;
+  if (ft) for (const t of Array.isArray(ft) ? ft : String(ft).split(/[,\s]+/)) if (String(t).trim()) out.push('#' + String(t).replace(/^#/, ''));
+  for (const t of c.tags ?? []) out.push(t.tag);
+  return out;
+}
+const fileManager = {
+  // Como Obsidian: fn cambia el objeto del frontmatter y la nota se reescribe con él.
+  async processFrontMatter(f, fn) {
+    const entry = (cacheJson().files[f.path] ??= {});
+    const fm = structuredClone(entry.frontmatter ?? {});
+    await fn(fm);
+    entry.frontmatter = fm;
+    rec('frontmatter', { path: f.path, frontmatter: fm });
+  },
+  async renameFile(f, to) {
+    rec('renamed', { from: f.path, to, api: 'fileManager.renameFile' });
+  },
+  async trashFile(f) {
+    rec('trashed', { path: f.path, api: 'fileManager.trashFile' });
+  },
+  generateMarkdownLink: (f) => '[[' + (f.extension === 'md' ? f.basename : f.name) + ']]',
+};
+
 // ---- editor y workspace ----
-const active = activeArg ? new TFile(activeArg) : null;
+let active = activeArg ? new TFile(activeArg) : null;
 const editor = {
   getValue: () => '',
   getSelection: () => '',
@@ -160,7 +382,9 @@ class Component {
   load() {}
   unload() {}
   register() {}
-  registerEvent() {}
+  registerEvent(ref) {
+    if (ref && typeof ref === 'object') ref.registered = true;
+  }
   registerDomEvent() {}
   registerInterval(id) {
     return id;
@@ -176,16 +400,96 @@ class MarkdownView extends Component {
     this.editor = editor;
   }
 }
+// ---- vistas: registerView guarda la fábrica; setViewState la usa ----
+const viewTypes = new Map();
+const leaves = [];
+class View extends Component {
+  constructor(leaf) {
+    super();
+    this.leaf = leaf;
+    this.app = app;
+    this.icon = 'document';
+    this.containerEl = new El('div', 'workspace-leaf-content');
+    this.containerEl.createDiv('view-header');
+    this.contentEl = this.containerEl.createDiv('view-content');
+  }
+  getIcon() {
+    return this.icon;
+  }
+  getDisplayText() {
+    return '';
+  }
+  getViewType() {
+    return '';
+  }
+  getState() {
+    return {};
+  }
+  async setState() {}
+  async onOpen() {}
+  async onClose() {}
+}
+class ItemView extends View {
+  addAction() {
+    return anything;
+  }
+}
+class WorkspaceLeaf {
+  constructor(side) {
+    this.side = side;
+    this.view = null;
+    this.viewType = null;
+    this.revealed = false;
+  }
+  async setViewState(st) {
+    if (this.view) await this.view.onClose();
+    const factory = viewTypes.get(st.type);
+    this.viewType = st.type;
+    this.view = factory ? factory(this) : null;
+    if (!leaves.includes(this)) leaves.push(this);
+    if (this.view) await this.view.onOpen();
+  }
+  getViewState() {
+    return { type: this.viewType ?? 'empty' };
+  }
+  async openFile(f) {
+    log.opened.push(f.path);
+  }
+  detach() {
+    const i = leaves.indexOf(this);
+    if (i !== -1) leaves.splice(i, 1);
+    if (this.view) void this.view.onClose();
+  }
+}
 const workspace = {
   getActiveFile: () => active,
   getActiveViewOfType: (cls) => (active && cls === MarkdownView ? new MarkdownView() : null),
-  activeEditor: active ? { file: active, editor } : null,
-  getLeaf: () => ({ openFile: async (f) => log.opened.push(f.path) }),
+  get activeEditor() {
+    return active ? { file: active, editor } : null;
+  },
+  getLeaf: () => new WorkspaceLeaf('main'),
+  getRightLeaf: () => new WorkspaceLeaf('right'),
+  getLeftLeaf: () => new WorkspaceLeaf('left'),
+  getLeavesOfType: (type) => leaves.filter((l) => l.viewType === type),
+  async revealLeaf(leaf) {
+    leaf.revealed = true;
+  },
+  detachLeavesOfType: (type) => workspace.getLeavesOfType(type).forEach((l) => l.detach()),
+  async ensureSideLeaf(type, side, opts = {}) {
+    let leaf = workspace.getLeavesOfType(type)[0];
+    if (!leaf) {
+      leaf = new WorkspaceLeaf(side);
+      await leaf.setViewState({ type, active: opts.active, state: opts.state });
+    }
+    if (opts.reveal !== false) await workspace.revealLeaf(leaf);
+    return leaf;
+  },
+  iterateAllLeaves: (cb) => leaves.forEach(cb),
   openLinkText: async (t) => log.opened.push(t),
-  on: () => ({}),
   onLayoutReady: (fn) => fn(),
+  ...events('workspace'),
 };
-const app = { vault, workspace, metadataCache: { getFileCache: () => null, on: () => ({}) }, fileManager: {} };
+const app = { vault, workspace, metadataCache, fileManager };
 
 // ---- clases de la API ----
 class Notice {
@@ -217,6 +521,9 @@ class Plugin extends Component {
   }
   addSettingTab(t) {
     tabs.push(t);
+  }
+  registerView(type, factory) {
+    viewTypes.set(type, factory);
   }
   addStatusBarItem() {
     return anything;
@@ -311,7 +618,15 @@ for (const [m, kind] of [['addText', 'text'], ['addTextArea', 'text'], ['addSear
   };
 
 const obsidian = new Proxy(
-  { Plugin, PluginSettingTab, Setting, Notice, TFile, TFolder, TAbstractFile, MarkdownView, Component, normalizePath, moment, Platform: { isDesktop: true, isMobile: false } },
+  {
+    Plugin, PluginSettingTab, Setting, Notice, TFile, TFolder, TAbstractFile, MarkdownView, Component, normalizePath, moment,
+    Platform: { isDesktop: true, isMobile: false },
+    View, ItemView, WorkspaceLeaf, getAllTags,
+    parseFrontMatterTags: (fm) => getAllTags({ frontmatter: fm }),
+    // Sin espera: el harness quiere ver el efecto en el acto.
+    debounce: (fn) => Object.assign((...a) => fn(...a), { cancel() {}, run() {} }),
+    setIcon: () => {},
+  },
   { get: (t, k) => (k in t ? t[k] : anything) },
 );
 
@@ -354,7 +669,11 @@ async function main() {
   if (action === 'info') {
     const settings = renderSettings().map((s) => ({ name: s.name, controls: s.controls.map((c) => c.kind) }));
     await plugin.onunload?.();
+    const extra = {};
+    if (viewTypes.size) extra.views = [...viewTypes.keys()];
+    if (handlers.length) extra.events = handlers.map(({ source, name, registered }) => ({ source, name, registered }));
     return {
+      ...extra,
       id: manifest.id,
       commands: commands.map((c) => ({ id: c.id, name: c.name, kind: kindOf(c), hotkeys: c.hotkeys ?? [] })),
       ribbon: ribbon.map(({ icon, title }) => ({ icon, title })),
@@ -368,20 +687,23 @@ async function main() {
     const c = commands.find((x) => x.id === rest[0]);
     if (!c) fail('no hay un comando con id ' + rest[0]);
     let available = true;
-    if (c.checkCallback) {
-      available = c.checkCallback(true) === true;
-      if (available) c.checkCallback(false);
-    } else if (c.editorCheckCallback) {
-      available = !!active && c.editorCheckCallback(true, editor, new MarkdownView()) === true;
-      if (available) c.editorCheckCallback(false, editor, new MarkdownView());
-    } else if (c.editorCallback) {
-      available = !!active;
-      if (available) await c.editorCallback(editor, new MarkdownView());
-    } else {
-      await c.callback();
+    for (let i = 0; i < repeatArg; i++) {
+      if (c.checkCallback) {
+        available = c.checkCallback(true) === true;
+        if (available) c.checkCallback(false);
+      } else if (c.editorCheckCallback) {
+        available = !!active && c.editorCheckCallback(true, editor, new MarkdownView()) === true;
+        if (available) c.editorCheckCallback(false, editor, new MarkdownView());
+      } else if (c.editorCallback) {
+        available = !!active;
+        if (available) await c.editorCallback(editor, new MarkdownView());
+      } else {
+        await c.callback();
+      }
+      await sleep(50);
     }
-    await new Promise((r) => setTimeout(r, 50));
-    return { command: c.id, kind: kindOf(c), available, ...log };
+    const extra = leaves.length ? { leaves: leaves.map((l) => ({ type: l.viewType, side: l.side, revealed: l.revealed })) } : {};
+    return { command: c.id, kind: kindOf(c), available, ...log, ...extra };
   }
   if (action === 'set') {
     const [name, value] = rest;
@@ -391,6 +713,30 @@ async function main() {
     if (!c) fail('el ajuste ' + name + ' no tiene onChange');
     await c.onChangeFn(c.kind === 'toggle' ? value === 'true' : value);
     return { setting: name, saved: log.saved, settingsData: plugin.settings ?? null };
+  }
+  if (action === 'view') {
+    const type = rest[0];
+    if (!viewTypes.has(type)) fail('no hay una vista registrada con el tipo ' + type);
+    const leaf = workspace.getRightLeaf(false);
+    await leaf.setViewState({ type, active: true });
+    await sleep(50);
+    const v = leaf.view;
+    const out = { type: v.getViewType(), display: v.getDisplayText(), icon: v.getIcon(), lines: lines(v.contentEl) };
+    if (switchArg) {
+      active = new TFile(switchArg);
+      await fire('workspace', 'file-open', active);
+      await fire('workspace', 'active-leaf-change', { view: new MarkdownView(), getViewState: () => ({ type: 'markdown' }) });
+      out.afterSwitch = lines(v.contentEl);
+    }
+    if (fmArg) {
+      if (!active) fail('--frontmatter necesita una nota activa (--file)');
+      const entry = (cacheJson().files[active.path] ??= {});
+      entry.frontmatter = { ...entry.frontmatter, ...JSON.parse(fmArg) };
+      await fire('metadataCache', 'changed', active, '', entry);
+      out.afterChange = lines(v.contentEl);
+    }
+    await v.onClose();
+    return { ...out, notices: log.notices, ...(log.innerHTML ? { innerHTML: log.innerHTML } : {}) };
   }
   fail('acción desconocida: ' + action);
 }

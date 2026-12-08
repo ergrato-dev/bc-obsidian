@@ -60,6 +60,7 @@ Función disponible en todo `cmd` y comando del laboratorio (`docker compose run
 | `css ARCHIVO...` | todos son CSS sin errores de sintaxis (llaves, comillas, `;` entre declaraciones, comentarios) | cada archivo como JSON en una línea: `errors`, `rules` (selector y props), `declares` y `uses` (variables `--x`), `classes` e `imports`; para `jq` |
 | `cssclasses VAULT` | alguna nota usa la property `cssclasses` | `nota<TAB>clase` por cada clase |
 | `site-links SITIO [--strict]` | ningún enlace interno roto en un sitio HTML generado (`404.html` se omite; `--strict`: también los `#fragmentos`) | cada destino que falta y cuántas páginas lo enlazan (semana 14) |
+| `cache VAULT` | siempre | en JSON, lo que el MetadataCache de Obsidian sabe de cada nota: `files` (por ruta: `frontmatter`, `links`, `embeds`, `frontmatterLinks`, `tags` del texto con `#`, `headings` con nivel; cada clave solo si la nota la tiene, sin posiciones), `resolvedLinks` y `unresolvedLinks` (semana 17) |
 | `publish-state VAULT` | siempre | `nota<TAB>true` o `false`: si tiene `publish: true` (semana 14) |
 | `tasks VAULT [--filter F] [--folder D]` | siempre | un JSON por línea por cada casilla `- [ ]` fuera de bloques de código (`file`, `line`, `status`, `text` y los campos de Tasks que reconoce al final de la línea: `due`, `scheduled`, `start`, `created`, `done`, `cancelled`, `recurrence`, `priority`; `invalid` lista las fechas imposibles). Con `--filter`, solo las que contienen el filtro global |
 
@@ -75,6 +76,12 @@ Desde la semana 16:
 
 - `scripts/plugin.sh cached VAULT` copia `VAULT/.obsidian/plugins/vault-companion` sin `node_modules`, `main.js` ni `data.json` a `trabajo/plugin-check/`, la instala con `pnpm install --frozen-lockfile` y la compila con `pnpm build`, una vez por contenido. Imprime la carpeta compilada, o sale con 1 y las últimas líneas del error: `p=$({raiz}/scripts/plugin.sh cached {proyecto})`.
 - `node scripts/plugin-harness.cjs PLUGIN VAULT info|run ID|set NOMBRE VALOR` carga `PLUGIN/main.js` en Node con un módulo `obsidian` falso (el vault se lee de `VAULT`, nada se escribe), llama a `onload()` e imprime un JSON: con `info`, comandos (id, nombre, tipo de callback), iconos, pestañas y ajustes; con `run`, lo que hizo un comando (notas y carpetas creadas, notas abiertas, texto insertado, portapapeles, avisos); con `set`, lo que guardó `saveData` al cambiar un ajuste. `--file RUTA` simula una nota activa y `--data JSON` sustituye a `data.json`. Lo que el plugin escribe con `console` sale por stderr. Solo imita la API que usa el bootcamp.
+
+Desde la semana 17, el harness añade:
+
+- `app.metadataCache` con los datos de `vaultcheck cache VAULT`, leídos la primera vez que el plugin lo usa (por eso funciona solo en el laboratorio), `getAllTags`, y `app.fileManager` (`processFrontMatter`, `renameFile`, `trashFile`). Lo que hacen sale en `frontmatter`, `renamed` (con `api`: `fileManager.renameFile` o `vault.rename`) y `trashed`, solo si el plugin los usa.
+- Eventos: `on` de `vault`, `metadataCache` y `workspace` devuelve una referencia; `info` lista `events` (`source`, `name`, `registered`: si pasó por `registerEvent`).
+- Vistas: `info` lista los tipos de `registerView` en `views`; `run` añade `leaves` (`type`, `side`, `revealed`) si el plugin abrió hojas, y `--repeat N` ejecuta el comando N veces. `view TIPO` abre la vista en una hoja de la barra derecha y devuelve `type`, `display`, `icon` y `lines` (el texto visible en orden, `[{tag, text}]`); `--switch RUTA` activa otra nota y lanza `file-open` y `active-leaf-change` (`afterSwitch`), y `--frontmatter JSON` mezcla ese JSON en el frontmatter de la nota activa y lanza `changed` (`afterChange`). Un `innerHTML` asignado sale en `innerHTML`.
 
 ## Reglas para escribir checks
 

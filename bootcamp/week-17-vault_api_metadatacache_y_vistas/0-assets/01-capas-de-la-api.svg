@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img">
+  <title>Capas de la API de Obsidian: el disco abajo; la Vault y el FileManager leen y escriben archivos; el MetadataCache analiza cada nota y avisa con eventos; el Workspace muestra hojas y vistas. Tu plugin llega a cada capa por this.app</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f78166"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <rect width="960" height="460" fill="#0d1117"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Capas de la API que usa un plugin</text>
+  <rect x="30" y="70" width="560" height="60" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="50" y="96" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">Workspace</text>
+  <text x="50" y="118" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">hojas y vistas: lo que ves</text>
+  <rect x="680" y="77" width="250" height="46" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="805" y="105" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">this.app.workspace</text>
+  <line x1="676" y1="100" x2="596" y2="100" stroke="#f78166" stroke-width="2" marker-end="url(#o)"/>
+  <rect x="30" y="170" width="560" height="60" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="50" y="196" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">MetadataCache</text>
+  <text x="50" y="218" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">analiza cada nota: frontmatter, tags, links · resolvedLinks</text>
+  <rect x="680" y="177" width="250" height="46" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="805" y="205" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">this.app.metadataCache</text>
+  <line x1="676" y1="200" x2="596" y2="200" stroke="#f78166" stroke-width="2" marker-end="url(#o)"/>
+  <rect x="30" y="270" width="560" height="60" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="50" y="296" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">Vault · FileManager</text>
+  <text x="50" y="318" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">TFile, TFolder · cachedRead, process, processFrontMatter</text>
+  <rect x="680" y="277" width="250" height="46" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="805" y="305" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">this.app.vault · fileManager</text>
+  <line x1="676" y1="300" x2="596" y2="300" stroke="#f78166" stroke-width="2" marker-end="url(#o)"/>
+  <rect x="30" y="370" width="560" height="60" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="50" y="396" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">Disco</text>
+  <text x="50" y="418" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">archivos .md, .canvas, .base, adjuntos</text>
+  <rect x="680" y="377" width="250" height="46" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="805" y="405" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">tú: cat · jq · vaultcheck</text>
+  <line x1="676" y1="400" x2="596" y2="400" stroke="#f78166" stroke-width="2" marker-end="url(#o)"/>
+  <line x1="150" y1="368" x2="150" y2="334" stroke="#3fb950" stroke-width="2" marker-end="url(#g)"/>
+  <text x="162" y="356" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">lee y escribe archivos</text>
+  <line x1="150" y1="268" x2="150" y2="234" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <text x="162" y="256" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">avisa de cada cambio: el cache vuelve a analizar</text>
+  <line x1="150" y1="168" x2="150" y2="134" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <text x="162" y="156" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">eventos: changed, resolved</text>
+  <text x="805" y="60" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">Tu plugin</text>
+</svg>

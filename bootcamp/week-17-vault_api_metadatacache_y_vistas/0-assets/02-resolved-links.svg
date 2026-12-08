@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img">
+  <title>resolvedLinks guarda, por cada nota de origen, las notas de destino y cuántas veces las enlaza; los backlinks de Júpiter se calculan recorriendo el mapa y quedándose con los orígenes que la tienen como destino</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <rect width="960" height="470" fill="#0d1117"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">resolvedLinks y backlinks</text>
+  <rect x="30" y="85" width="230" height="50" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="145" y="115" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">Mapa del cielo</text>
+  <line x1="264" y1="110" x2="396" y2="215" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="30" y="175" width="230" height="50" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="145" y="205" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">Telescopio refractor</text>
+  <line x1="264" y1="200" x2="396" y2="215" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="30" y="265" width="230" height="50" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="145" y="295" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">Marte</text>
+  <line x1="264" y1="290" x2="396" y2="215" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="400" y="185" width="170" height="60" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="485" y="220" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">Júpiter</text>
+  <text x="145" y="360" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">origen → destino</text>
+  <rect x="610" y="70" width="320" height="200" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="630" y="98" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#58a6ff">resolvedLinks</text>
+  <text x="630" y="124" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">{</text>
+  <text x="644" y="144" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">"maps/Mapa del cielo.md": {</text>
+  <text x="659" y="164" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">"domain/Júpiter.md": 1, …},</text>
+  <text x="644" y="184" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">"domain/Telescopio refractor.md": {</text>
+  <text x="659" y="204" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">"domain/Júpiter.md": 2, …},</text>
+  <text x="644" y="224" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">…</text>
+  <text x="630" y="244" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">}</text>
+  <rect x="610" y="300" width="320" height="140" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="630" y="328" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc">Backlinks de Júpiter</text>
+  <text x="630" y="354" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">recorre todos los orígenes y se queda</text>
+  <text x="630" y="372" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">con los que tienen Júpiter como destino</text>
+  <text x="630" y="402" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#f0f6fc">Mapa del cielo, Telescopio refractor, Marte</text>
+  <text x="630" y="424" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#e3b341">no se guardan: se calculan</text>
+  <line x1="770" y1="274" x2="770" y2="296" stroke="#3fb950" stroke-width="2" marker-end="url(#g)"/>
+</svg>

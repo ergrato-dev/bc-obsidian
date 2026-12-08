@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img">
+  <title>El workspace tiene una zona principal y dos barras laterales; cada una contiene hojas (WorkspaceLeaf) y cada hoja muestra una vista con un tipo: file-explorer, markdown, backlink o la vista vault-companion-panel del plugin, abierta con getRightLeaf, setViewState y revealLeaf</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+  </defs>
+  <rect width="960" height="470" fill="#0d1117"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Workspace: hojas y vistas</text>
+  <rect x="20" y="60" width="920" height="390" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <rect x="35" y="75" width="200" height="360" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="135" y="100" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc">Barra izquierda</text>
+  <rect x="50" y="115" width="170" height="90" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="135" y="145" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">WorkspaceLeaf</text>
+  <text x="135" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">file-explorer</text>
+  <rect x="250" y="75" width="450" height="360" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="475" y="100" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc">Zona principal</text>
+  <rect x="265" y="115" width="200" height="90" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="365" y="145" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">WorkspaceLeaf</text>
+  <text x="365" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">markdown</text>
+  <text x="365" y="190" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">Júpiter.md</text>
+  <rect x="485" y="115" width="200" height="90" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="585" y="145" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">WorkspaceLeaf</text>
+  <text x="585" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">markdown</text>
+  <text x="585" y="190" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">Saturno.md</text>
+  <text x="475" y="250" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">getActiveFile() → la nota de la pestaña activa</text>
+  <rect x="715" y="75" width="210" height="360" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="820" y="100" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc">Barra derecha</text>
+  <rect x="730" y="115" width="180" height="90" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="820" y="145" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">WorkspaceLeaf</text>
+  <text x="820" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">backlink</text>
+  <rect x="730" y="220" width="180" height="110" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="820" y="250" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">WorkspaceLeaf</text>
+  <text x="820" y="275" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">vault-companion-panel</text>
+  <text x="820" y="298" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc">NotePanelView</text>
+  <text x="820" y="318" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">Note panel</text>
+  <text x="820" y="365" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f78166">getRightLeaf(false)</text>
+  <text x="820" y="387" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f78166">setViewState({ type })</text>
+  <text x="820" y="409" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f78166">revealLeaf(leaf)</text>
+  <text x="475" y="330" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">.obsidian/workspace.json guarda</text>
+  <text x="475" y="352" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">qué tipo de vista hay en cada hoja</text>
+</svg>
