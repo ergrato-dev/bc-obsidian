@@ -19,6 +19,9 @@ __pycache__/
 **/2-practicas/*/sitio/
 **/3-proyecto/sitio/
 
+# Semana 16: dependencias de los plugins en desarrollo (pnpm install las recrea)
+node_modules/
+
 # Papelera local de Obsidian
 .trash/
 

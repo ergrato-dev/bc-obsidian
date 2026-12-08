@@ -28,6 +28,9 @@ Versiones fijadas para todo el bootcamp. Cada una tiene **7 días o más** desde
 | CouchDB | **3.5.2** (imagen `couchdb:3.5.2`, 2026-10-06) | Laboratorio, servicio `couchdb` (perfil `sync`), semana 13 | La última es 3.5.3. Se construye desde `lab/couchdb/Dockerfile`, que añade `livesync.ini` |
 
 | Local REST API with MCP (community plugin, id `obsidian-local-rest-api`) | **5.5.2** (2026-10-17) | Labs de la semana 15 | La última es 5.6.0. Mismo script e igual comprobación de hashes. Pide Obsidian 1.13.1 o superior y solo funciona en escritorio |
+| obsidian (paquete de tipos de la API) | **1.14.4** (2026-10-08) | `devDependencies` del plugin, semana 16 | La última es 1.16.0 (menos de 7 días). Solo trae `obsidian.d.ts`: el código lo pone la app. Trae `moment` y pide `@codemirror/state` 6.7.6 y `@codemirror/view` 6.43.13 |
+| TypeScript | **5.9.3** (2025-09-30) | Ídem, y lab 01 de la semana 16 | La última es 7.0.2. No se usa la 6.x: con `esModuleInterop` siempre activo, `moment()` de `obsidian.d.ts` deja de ser invocable (`TS2349`) |
+| esbuild | **0.28.1** (2026-06-11) | Ídem | La última es 0.28.2. Su script de instalación se ignora con `allowBuilds: esbuild: false` en `pnpm-workspace.yaml` |
 | PostgreSQL | 16 (Ubuntu 24.04, paquete `postgresql-16`) | Laboratorio: `scripts/postgres.sh` y servicio `db` (perfil `api`), semana 15 | Como jq y git, sigue las actualizaciones de seguridad de Ubuntu 24.04 |
 | FastAPI | **0.165.0** | `api/pyproject.toml` del proyecto, semana 15 | La última es 0.165.2 |
 | uvicorn | **0.55.0** | Ídem | La última es 0.56.0 |
@@ -38,7 +41,7 @@ Versiones fijadas para todo el bootcamp. Cada una tiene **7 días o más** desde
 
 En `api/pyproject.toml`, `[tool.uv] exclude-newer = "2026-12-01T00:00:00Z"` impide que uv elija para las dependencias indirectas versiones publicadas después de esa fecha; `uv.lock` las fija con su hash.
 
-Herramientas que entran en semanas posteriores (se fijan al escribir esas semanas, con la misma regla): las dependencias de TypeScript del plugin desde la semana 16 (con pnpm, nunca npm).
+Las dependencias del plugin (`.obsidian/plugins/vault-companion/package.json`, semana 16) se instalan con pnpm y su lockfile; el laboratorio aplica `minimumReleaseAge`.
 
 ## Hashes de los community plugins
 

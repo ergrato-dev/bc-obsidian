@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img">
+  <title>Qué callback elegir según dos preguntas: si el comando necesita el editor y si depende de una condición</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+  </defs>
+  <rect width="960" height="430" fill="#0d1117"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">¿Qué callback elegir?</text>
+  <text x="380" y="86" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#8b949e">¿Depende de algo? (nota activa, selección…)</text>
+  <text x="390" y="116" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f78166">No</text>
+  <text x="720" y="116" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f78166">Sí</text>
+  <text x="120" y="190" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#8b949e">¿Necesita</text>
+  <text x="120" y="208" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#8b949e">el editor?</text>
+  <text x="215" y="200" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f78166">No</text>
+  <text x="215" y="330" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f78166">Sí</text>
+  <rect x="235" y="140" width="310" height="110" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="390" y="174" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#f0f6fc">callback</text>
+  <text x="390" y="202" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">Create inbox note</text>
+  <text x="390" y="224" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">siempre disponible</text>
+  <rect x="565" y="140" width="310" height="110" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="720" y="174" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#f0f6fc">checkCallback</text>
+  <text x="720" y="202" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">Copy Obsidian URI</text>
+  <text x="720" y="224" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">checking=true → ¿disponible? → true/false</text>
+  <rect x="235" y="270" width="310" height="110" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="390" y="304" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#f0f6fc">editorCallback</text>
+  <text x="390" y="332" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">Insert today's date</text>
+  <text x="390" y="354" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">recibe (editor, view)</text>
+  <rect x="565" y="270" width="310" height="110" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="720" y="304" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#f0f6fc">editorCheckCallback</text>
+  <text x="720" y="332" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">las dos cosas</text>
+  <text x="720" y="354" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">(checking, editor, view)</text>
+  <text x="480" y="410" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#e3b341">Sin return true en checkCallback, el comando nunca aparece en la paleta</text>
+</svg>

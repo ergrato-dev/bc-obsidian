@@ -96,7 +96,7 @@ while IFS= read -r doc; do
     echo "SIN TABLA ANTERIOR/SIGUIENTE (scripts/generar-navegacion.sh NN): $doc"
     fail=1
   fi
-done < <(find bootcamp -mindepth 3 -name "*.md" -not -path "*/starter/*" -not -path "*/solucion/*" -not -path "*/0-assets/*")
+done < <(find bootcamp -mindepth 3 -name "*.md" -not -path "*/starter/*" -not -path "*/solucion/*" -not -path "*/0-assets/*" -not -path "*/trabajo/*" -not -path "*/node_modules/*")
 
 echo "== 4. Diagramas SVG en 0-assets/ =="
 while IFS= read -r d; do
@@ -150,14 +150,14 @@ done < <(find bootcamp -path "*/1-teoria/*" -name "*.md" 2>/dev/null)
 
 echo "== 8. Los starter/ son vaults legibles =="
 # Un JSON de .obsidian roto hace que Obsidian ignore la config en silencio; un
-# .canvas roto no abre. Salvo labs rotos a proposito ("roto"/"rota"/"debug").
+# .canvas roto no abre. Salvo labs rotos a proposito ("roto"/"rota"/"debug"/"depurar").
 while IFS= read -r f; do
   esta_publicada "$f" || continue
-  case "$f" in *rot[oa]*|*debug*) continue ;; esac
+  case "$f" in *rot[oa]*|*debug*|*depurar*) continue ;; esac
   if ! jq -e . "$f" >/dev/null 2>&1; then
     echo "JSON INVALIDO EN STARTER: $f"; fail=1
   fi
-done < <(find bootcamp -path "*/starter/*" -type f \( -name "*.json" -o -name "*.canvas" \) 2>/dev/null)
+done < <(find bootcamp -path "*/starter/*" -not -path "*/node_modules/*" -type f \( -name "*.json" -o -name "*.canvas" \) -not -name tsconfig.json 2>/dev/null)
 
 if [ "$fail" -eq 0 ]; then
   echo "OK: sin problemas detectados."

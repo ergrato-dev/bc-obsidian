@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img">
+  <title>Ajustes y data.json: la pestaña de Settings llama a onChange, que actualiza this.settings y saveSettings escribe data.json; al cargar, loadData mezcla data.json con DEFAULT_SETTINGS</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+  </defs>
+  <rect width="960" height="440" fill="#0d1117"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Ajustes y data.json</text>
+  <rect x="30" y="70" width="320" height="220" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="190" y="98" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc">Settings → Vault Companion</text>
+  <rect x="46" y="118" width="288" height="44" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="58" y="145" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">Inbox folder</text>
+  <text x="322" y="145" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">[ inbox     ]</text>
+  <rect x="46" y="172" width="288" height="44" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="58" y="199" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">Date format</text>
+  <text x="322" y="199" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">[ YYYY-MM-DD ]</text>
+  <rect x="46" y="226" width="288" height="44" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="58" y="253" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">Open new note</text>
+  <text x="322" y="253" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">( ● )</text>
+  <rect x="430" y="70" width="240" height="90" rx="10" fill="#161b22" stroke="#f78166" stroke-width="1.5"/>
+  <text x="550" y="100" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600" fill="#f0f6fc">onChange(value)</text>
+  <text x="550" y="124" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">this.settings.x = value</text>
+  <text x="550" y="144" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">await saveSettings()</text>
+  <line x1="350" y1="115" x2="426" y2="115" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="740" y="70" width="190" height="90" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="835" y="100" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#f0f6fc">data.json</text>
+  <text x="835" y="124" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">el objeto entero,</text>
+  <text x="835" y="142" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">no solo lo cambiado</text>
+  <line x1="670" y1="115" x2="736" y2="115" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="430" y="230" width="500" height="120" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="680" y="258" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600" fill="#f0f6fc">onload() → loadSettings()</text>
+  <text x="680" y="286" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">Object.assign({}, DEFAULT_SETTINGS, await loadData())</text>
+  <text x="680" y="312" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">lo que falta en data.json sale de los valores por defecto;</text>
+  <text x="680" y="330" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">{} evita modificar DEFAULT_SETTINGS</text>
+  <line x1="835" y1="160" x2="835" y2="226" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <text x="190" y="330" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#e3b341">Sin saveSettings() en onChange:</text>
+  <text x="190" y="350" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">funciona hasta cerrar Obsidian</text>
+  <text x="190" y="370" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">y el cambio se pierde</text>
+  <text x="680" y="400" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#e3b341">data.json va a git con .obsidian/: nunca claves ni contraseñas</text>
+</svg>

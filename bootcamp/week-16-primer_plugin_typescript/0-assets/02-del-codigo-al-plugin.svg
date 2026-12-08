@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img">
+  <title>Del código al plugin: en .obsidian/plugins/vault-companion/, pnpm instala las dependencias del lockfile, tsc comprueba los tipos y esbuild empaqueta src en main.js en la misma carpeta, dejando fuera obsidian; Obsidian lo carga desde ahí</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+  </defs>
+  <rect width="960" height="440" fill="#0d1117"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Del código al plugin</text>
+  <rect x="30" y="70" width="250" height="120" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="155" y="98" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#f0f6fc">.obsidian/plugins/</text>
+  <text x="50" y="122" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">package.json</text>
+  <text x="50" y="137" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">pnpm-lock.yaml</text>
+  <text x="50" y="152" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">tsconfig.json</text>
+  <text x="50" y="171" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">src/main.ts</text>
+  <text x="50" y="186" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f0f6fc">src/settings.ts</text>
+  <rect x="355" y="70" width="250" height="120" rx="10" fill="#161b22" stroke="#f78166" stroke-width="1.5"/>
+  <text x="480" y="98" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#f0f6fc">pnpm install</text>
+  <text x="480" y="122" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">--frozen-lockfile</text>
+  <text x="480" y="148" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">node_modules/: obsidian (tipos),</text>
+  <text x="480" y="166" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">typescript, esbuild</text>
+  <line x1="280" y1="130" x2="351" y2="130" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="680" y="70" width="250" height="120" rx="10" fill="#161b22" stroke="#f78166" stroke-width="1.5"/>
+  <text x="805" y="98" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#f0f6fc">pnpm build</text>
+  <text x="805" y="124" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">1. tsc: comprueba tipos</text>
+  <text x="805" y="146" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">2. esbuild: empaqueta</text>
+  <text x="805" y="168" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">(si tsc falla, no sigue)</text>
+  <line x1="605" y1="130" x2="676" y2="130" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="680" y="250" width="250" height="150" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="805" y="278" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">.obsidian/plugins/</text>
+  <text x="805" y="296" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">vault-companion/</text>
+  <text x="805" y="326" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600" fill="#f0f6fc">main.js</text>
+  <text x="805" y="346" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">junto a manifest.json</text>
+  <text x="805" y="376" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#e3b341">main.js no va a git</text>
+  <line x1="805" y1="190" x2="805" y2="246" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="355" y="250" width="250" height="150" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="480" y="278" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">Obsidian</text>
+  <text x="480" y="306" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">require("obsidian")</text>
+  <text x="480" y="326" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">lo resuelve la app:</text>
+  <text x="480" y="344" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">por eso es external</text>
+  <text x="480" y="374" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">onload() → tus comandos</text>
+  <line x1="680" y1="325" x2="609" y2="325" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="30" y="250" width="250" height="150" rx="10" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+  <text x="155" y="278" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc">Sin external: obsidian</text>
+  <text x="155" y="306" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f85149">✘ Could not resolve</text>
+  <text x="155" y="324" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f85149">"obsidian"</text>
+  <text x="155" y="352" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">el paquete solo trae tipos:</text>
+  <text x="155" y="370" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">no hay código que empaquetar</text>
+</svg>

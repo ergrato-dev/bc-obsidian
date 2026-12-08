@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img">
+  <title>Ciclo de vida de un plugin: Obsidian lee community-plugins.json y manifest.json, carga main.js, crea el objeto y llama a onload; al desactivar llama a onunload y deshace lo registrado</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+  </defs>
+  <rect width="960" height="470" fill="#0d1117"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Ciclo de vida de un plugin</text>
+  <rect x="30" y="70" width="300" height="250" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="180" y="98" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">En disco</text>
+  <text x="50" y="132" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">.obsidian/community-plugins.json</text>
+  <text x="66" y="148" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">["vault-companion", …]</text>
+  <text x="50" y="170" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">.obsidian/plugins/vault-companion/</text>
+  <text x="50" y="208" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">  manifest.json</text>
+  <text x="66" y="224" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">id, version, minAppVersion</text>
+  <text x="50" y="246" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">  main.js</text>
+  <text x="66" y="262" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">código compilado</text>
+  <text x="50" y="284" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f0f6fc">  data.json</text>
+  <text x="66" y="300" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">ajustes (saveData)</text>
+  <rect x="390" y="70" width="400" height="54" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="412" y="103" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f78166">1</text>
+  <text x="440" y="94" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">Lee community-plugins.json</text>
+  <text x="440" y="113" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">¿está activado?</text>
+  <line x1="590" y1="124" x2="590" y2="136" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="390" y="138" width="400" height="54" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="412" y="171" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f78166">2</text>
+  <text x="440" y="162" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">Lee manifest.json</text>
+  <text x="440" y="181" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">¿minAppVersion ≤ tu Obsidian?</text>
+  <line x1="590" y1="192" x2="590" y2="204" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="390" y="206" width="400" height="54" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="412" y="239" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f78166">3</text>
+  <text x="440" y="230" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">Ejecuta main.js</text>
+  <text x="440" y="249" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">crea el objeto de tu clase</text>
+  <line x1="590" y1="260" x2="590" y2="272" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="390" y="274" width="400" height="54" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="412" y="307" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f78166">4</text>
+  <text x="440" y="298" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#f0f6fc">onload()</text>
+  <text x="440" y="317" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">addCommand, addRibbonIcon, addSettingTab…</text>
+  <line x1="330" y1="190" x2="386" y2="190" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="390" y="360" width="400" height="74" rx="10" fill="#161b22" stroke="#e3b341" stroke-width="2"/>
+  <text x="412" y="392" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f78166">5</text>
+  <text x="440" y="386" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">Desactivar o cerrar el vault: onunload()</text>
+  <text x="440" y="406" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">Obsidian deshace todo lo registrado con this.*:</text>
+  <text x="440" y="423" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#8b949e">comandos, icono, pestaña de ajustes, eventos</text>
+  <line x1="590" y1="342" x2="590" y2="356" stroke="#e3b341" stroke-width="2" marker-end="url(#a)"/>
+  <text x="820" y="200" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">Plugin activo:</text>
+  <text x="820" y="218" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">tus comandos en</text>
+  <text x="820" y="236" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">la paleta</text>
+  <text x="180" y="360" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#e3b341">Registra siempre con this.*:</text>
+  <text x="180" y="380" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">lo registrado a mano sigue vivo</text>
+  <text x="180" y="398" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">tras desactivar y se duplica</text>
+  <text x="180" y="416" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">al volver a activar</text>
+</svg>

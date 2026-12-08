@@ -76,6 +76,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 14 — Publicar el vault con Quartz](../week-14-publicar_el_vault_con_quartz/README.md) | **Semana 15 — URI, CLI, Local REST API, MCP y FastAPI** | Semana 16 — Primer plugin en TypeScript |
+| [← Semana 14 — Publicar el vault con Quartz](../week-14-publicar_el_vault_con_quartz/README.md) | **Semana 15 — URI, CLI, Local REST API, MCP y FastAPI** | [Semana 16 — Primer plugin en TypeScript →](../week-16-primer_plugin_typescript/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)

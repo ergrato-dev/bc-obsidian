@@ -1,0 +1,139 @@
+{
+  "semana": "16",
+  "titulo": "Primer plugin en TypeScript",
+  "checks": [
+    {
+      "id": "domain-notas",
+      "descripcion": "domain/ tiene al menos 21 notas con type, status y created",
+      "cmd": "test $(vaultcheck notes {proyecto} --folder domain) -ge 21 && vaultcheck require-props {proyecto} --folder domain --keys type,status,created",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "sin-enlaces-rotos-vault",
+      "descripcion": "Ningún enlace interno roto en el vault, tampoco a encabezados ni bloques",
+      "cmd": "test $(vaultcheck notes {proyecto}) -ge 21 && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "manifest",
+      "descripcion": ".obsidian/plugins/vault-companion/manifest.json tiene id vault-companion, versión x.y.z, minAppVersion 1.15.0, nombre, descripción y autor",
+      "cmd": "jq -e '.id == \"vault-companion\" and (.name | type == \"string\" and length > 0) and (.version | test(\"^[0-9]+\\\\.[0-9]+\\\\.[0-9]+$\")) and .minAppVersion == \"1.15.0\" and (.description | type == \"string\" and length > 0) and (.author | type == \"string\" and length > 0 and . != \"TODO\") and (.isDesktopOnly | type == \"boolean\")' {proyecto}/.obsidian/plugins/vault-companion/manifest.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "versiones-del-bootcamp",
+      "descripcion": "package.json fija obsidian 1.14.4, typescript 5.9.3 y esbuild 0.28.1, todas sin ^ ni ~",
+      "cmd": "jq -e '.devDependencies.obsidian == \"1.14.4\" and .devDependencies.typescript == \"5.9.3\" and .devDependencies.esbuild == \"0.28.1\" and ([(.dependencies // {}), .devDependencies | to_entries[] | .value] | all(test(\"^[0-9]+\\\\.[0-9]+\\\\.[0-9]+$\")))' {proyecto}/.obsidian/plugins/vault-companion/package.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "compila",
+      "descripcion": "pnpm install --frozen-lockfile y pnpm build (tsc y esbuild) terminan sin errores en una copia limpia",
+      "cmd": "{raiz}/scripts/plugin.sh cached {proyecto}",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "tsconfig-estricto",
+      "descripcion": "tsconfig.json activa strict",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && cd \"$p\" && pnpm exec tsc --showConfig | jq -e '.compilerOptions.strict == true'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "obsidian-externo",
+      "descripcion": "main.js pide obsidian con require: no lo empaqueta",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && grep -q 'require(\"obsidian\")' \"$p/main.js\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "plugin-activado",
+      "descripcion": "vault-companion está activado en .obsidian/community-plugins.json",
+      "cmd": "jq -e 'index(\"vault-companion\")' {proyecto}/.obsidian/community-plugins.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "tres-comandos",
+      "descripcion": "El plugin registra new-inbox-note, insert-date y copy-obsidian-uri, con nombre y sin repetir el del plugin",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} info | jq -e '[.commands[] | select((.name | length > 0) and (.name | test(\"companion\"; \"i\") | not) and (.id | startswith(\"vault-companion\") | not)) | .id] as $ids | [\"new-inbox-note\", \"insert-date\", \"copy-obsidian-uri\"] | all(. as $x | $ids | index($x))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "comando-captura",
+      "descripcion": "Create inbox note crea una nota en inbox/ con type: capture y created de hoy, y la abre",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} run new-inbox-note | jq -e --arg d \"$(date +%F)\" '.kind == [\"callback\"] and (.created | length == 1) and (.created[0].path | test(\"^inbox/[^/]+\\\\.md$\")) and (.created[0].content | test(\"^---\\n(.*\\n)*type: capture\\n(.*\\n)*---\")) and (.created[0].content | contains(\"created: \" + $d)) and .opened == [.created[0].path]'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "comando-fecha",
+      "descripcion": "Insert today's date es un comando de editor y escribe la fecha con el formato de los ajustes",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} run insert-date --file domain/x.md --data '{\"dateFormat\":\"DD/MM/YYYY\"}' | jq -e --arg d \"$(date +%d/%m/%Y)\" '(.kind | index(\"editorCallback\")) and .inserted == [$d]'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "comando-uri",
+      "descripcion": "Copy Obsidian URI solo está disponible con una nota abierta y copia su URI obsidian://open bien codificada",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} run copy-obsidian-uri | jq -e '.kind == [\"checkCallback\"] and .available == false' >/dev/null && v=$(basename \"$(cd {proyecto} && pwd)\") && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} run copy-obsidian-uri --file 'domain/Árbol de prueba #1.md' | jq -e --arg u \"obsidian://open?vault=$(jq -rn --arg s \"$v\" '$s|@uri')&file=$(jq -rn '\"domain/Árbol de prueba #1\"|@uri')\" '.available and .clipboard == $u'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "ajustes",
+      "descripcion": "La pestaña de ajustes muestra Inbox folder y Date format (texto) y Open new note (interruptor)",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} info | jq -e '.settingTabs == 1 and ([.settings[] | {(.name): .controls}] | add) as $s | $s[\"Inbox folder\"] == [\"text\"] and $s[\"Date format\"] == [\"text\"] and $s[\"Open new note\"] == [\"toggle\"]'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "ajustes-se-guardan",
+      "descripcion": "Cambiar Inbox folder guarda con saveData todos los ajustes, no solo el cambiado",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} set 'Inbox folder' captura | jq -e '.saved[-1] == {\"inboxFolder\": \"captura\", \"dateFormat\": \"YYYY-MM-DD\", \"openNewNote\": true}'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "ajustes-se-usan",
+      "descripcion": "Con data.json parcial se completan los valores por defecto, y la captura respeta Inbox folder y Open new note",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} info --data '{\"dateFormat\":\"DD/MM\"}' | jq -e '.settingsData == {\"inboxFolder\": \"inbox\", \"dateFormat\": \"DD/MM\", \"openNewNote\": true}' >/dev/null && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} run new-inbox-note --data '{\"inboxFolder\":\"captura\",\"openNewNote\":false}' | jq -e '.folders == [\"captura\"] and (.created[0].path | startswith(\"captura/\")) and .opened == []'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "git-sin-basura",
+      "descripcion": "git ignora node_modules y main.js del plugin, y ninguno está en el repositorio",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test \"$(git -C {proyecto} check-ignore .obsidian/plugins/vault-companion/node_modules/x .obsidian/plugins/vault-companion/main.js | wc -l)\" -eq 2 && test -z \"$(git -C {proyecto} ls-files | grep -E '(^|/)node_modules/|^\\.obsidian/plugins/vault-companion/main\\.js$')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "plugin-en-git",
+      "descripcion": "El código, la configuración y el lockfile del plugin están en git",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && git -C {proyecto} ls-files --error-unmatch .obsidian/plugins/vault-companion/package.json .obsidian/plugins/vault-companion/pnpm-lock.yaml .obsidian/plugins/vault-companion/pnpm-workspace.yaml .obsidian/plugins/vault-companion/tsconfig.json .obsidian/plugins/vault-companion/esbuild.config.mjs .obsidian/plugins/vault-companion/manifest.json .obsidian/plugins/vault-companion/src/main.ts .obsidian/plugins/vault-companion/src/settings.ts >/dev/null",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "arbol-limpio",
+      "descripcion": "No quedan cambios sin commit",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test -z \"$(git -C {proyecto} status --porcelain)\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "historial",
+      "descripcion": "11 commits o más, todos con mensaje tipo feat:, fix:, docs:, chore:, refactor: o test: (un Revert de git también vale)",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test $(git -C {proyecto} rev-list --count HEAD) -ge 11 && test -z \"$(git -C {proyecto} log --no-merges --format=%s | grep -vE '^((feat|fix|docs|chore|refactor|test)(\\([a-z0-9-]+\\))?: .+|Revert \\\".+\\\")$')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    }
+  ]
+}

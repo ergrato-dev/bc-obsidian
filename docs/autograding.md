@@ -71,6 +71,11 @@ Desde la semana 15:
 - `scripts/vaultapi.sh cached VAULT` instala `VAULT/api` con `uv sync --frozen`, lo indexa en una base temporal y deja la API escuchando en `127.0.0.1`, una vez por contenido del vault. Imprime una carpeta con `url`, `dsn` y `key` (la `API_KEY` de esa instancia): `d=$({raiz}/scripts/vaultapi.sh cached {proyecto}) && u=$(cat "$d/url")`.
 - `scripts/postgres.sh serve` y `scripts/vaultapi.sh serve VAULT` son los puntos de entrada de los servicios `db` y `api` de `compose.yaml` (perfil `api`), para usar la API desde el navegador.
 
+Desde la semana 16:
+
+- `scripts/plugin.sh cached VAULT` copia `VAULT/.obsidian/plugins/vault-companion` sin `node_modules`, `main.js` ni `data.json` a `trabajo/plugin-check/`, la instala con `pnpm install --frozen-lockfile` y la compila con `pnpm build`, una vez por contenido. Imprime la carpeta compilada, o sale con 1 y las últimas líneas del error: `p=$({raiz}/scripts/plugin.sh cached {proyecto})`.
+- `node scripts/plugin-harness.cjs PLUGIN VAULT info|run ID|set NOMBRE VALOR` carga `PLUGIN/main.js` en Node con un módulo `obsidian` falso (el vault se lee de `VAULT`, nada se escribe), llama a `onload()` e imprime un JSON: con `info`, comandos (id, nombre, tipo de callback), iconos, pestañas y ajustes; con `run`, lo que hizo un comando (notas y carpetas creadas, notas abiertas, texto insertado, portapapeles, avisos); con `set`, lo que guardó `saveData` al cambiar un ajuste. `--file RUTA` simula una nota activa y `--data JSON` sustituye a `data.json`. Lo que el plugin escribe con `console` sale por stderr. Solo imita la API que usa el bootcamp.
+
 ## Reglas para escribir checks
 
 1. **El `checks.json` se escribe antes que el contenido** de la semana: define qué produce el proyecto.

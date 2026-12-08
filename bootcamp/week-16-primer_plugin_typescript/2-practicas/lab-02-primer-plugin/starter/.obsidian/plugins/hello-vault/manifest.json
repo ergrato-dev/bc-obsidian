@@ -1,0 +1,9 @@
+{
+  "id": "hello-vault",
+  "name": "Hello Vault",
+  "version": "0.1.0",
+  "minAppVersion": "1.15.0",
+  "description": "Lab plugin: commands and settings to learn the Obsidian API.",
+  "author": "bc-obsidian",
+  "isDesktopOnly": false
+}

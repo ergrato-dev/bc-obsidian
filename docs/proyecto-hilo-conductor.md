@@ -12,7 +12,7 @@ Cada semana el proyecto vive en `bootcamp/week-NN-*/3-proyecto/starter/`, que es
 cp -a bootcamp/week-01-*/3-proyecto/starter/domain/. bootcamp/week-02-*/3-proyecto/starter/domain/
 ```
 
-Desde la semana 16 se suma el plugin `vault-companion`, que se desarrolla en `3-proyecto/starter/vault-companion/` y se prueba dentro del vault.
+Desde la semana 16 se suma el plugin `vault-companion`, que se desarrolla dentro del vault, en `.obsidian/plugins/vault-companion/` (código, lockfile y `main.js` compilado en la misma carpeta). Va en una carpeta con punto porque Obsidian indexa todo lo demás, también `node_modules/` aunque esté en **Excluded files**.
 
 | Semana | Incremento |
 |---|---|
@@ -55,7 +55,7 @@ knowledge-vault/
 ├── .github/workflows/    # flujo de publicación en GitHub Pages (semana 14)
 ├── AGENTS.md             # reglas del vault para agentes de IA (semana 15)
 ├── api/                  # indexador en PostgreSQL y API FastAPI (semana 15); excluida en Obsidian y Quartz
-└── vault-companion/      # plugin propio (semanas 16-19)
+└── .obsidian/plugins/vault-companion/   # plugin propio (semanas 16-19): src/, package.json, lockfile
 ```
 
 Los nombres de carpetas, properties y archivos técnicos del vault están en inglés; el contenido de las notas, en español.
