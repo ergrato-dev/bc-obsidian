@@ -25,7 +25,7 @@ sin publicar no llevan enlace.
 | Semana | Tema | Estado |
 |:--:|---|:--:|
 | [06](week-06-daily_notes_templates_y_workspaces/README.md) | [Daily notes, templates y workspaces](week-06-daily_notes_templates_y_workspaces/README.md) | ✅ |
-| 07 | Canvas y JSON Canvas | ⏳ |
+| [07](week-07-canvas_y_json_canvas/README.md) | [Canvas y JSON Canvas](week-07-canvas_y_json_canvas/README.md) | ✅ |
 | 08 | Bases | ⏳ |
 
 ### Fase — Comunidad (S09-12, 56 h)

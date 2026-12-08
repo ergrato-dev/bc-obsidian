@@ -69,6 +69,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 05 — Organización PKM y MOCs](../week-05-organizacion_pkm_y_mocs/README.md) | **Semana 06 — Daily notes, templates y workspaces** | Semana 07 — Canvas y JSON Canvas |
+| [← Semana 05 — Organización PKM y MOCs](../week-05-organizacion_pkm_y_mocs/README.md) | **Semana 06 — Daily notes, templates y workspaces** | [Semana 07 — Canvas y JSON Canvas →](../week-07-canvas_y_json_canvas/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)

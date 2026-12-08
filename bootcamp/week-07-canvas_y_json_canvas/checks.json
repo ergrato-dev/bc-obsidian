@@ -1,0 +1,97 @@
+{
+  "semana": "07",
+  "titulo": "Canvas y JSON Canvas",
+  "checks": [
+    {
+      "id": "home-copiado",
+      "descripcion": "Home.md viene de la semana 06, sin marcadores TODO",
+      "cmd": "test -f {proyecto}/Home.md && ! grep -q TODO {proyecto}/Home.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "canvas-en-maps",
+      "descripcion": "maps/ tiene al menos un archivo .canvas",
+      "cmd": "ls {proyecto}/maps/*.canvas",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "canvas-valido",
+      "descripcion": "Cada .canvas de maps/ es JSON válido con nodes y edges como listas",
+      "cmd": "jq -e -s 'all(.[]; type == \"object\" and ((.nodes // []) | type == \"array\") and ((.edges // []) | type == \"array\"))' {proyecto}/maps/*.canvas",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "ocho-notas",
+      "descripcion": "El canvas muestra al menos 8 notas distintas de domain/",
+      "cmd": "jq -e -s '[.[].nodes[]? | select(.type == \"file\") | .file | select(startswith(\"domain/\") and endswith(\".md\"))] | unique | length >= 8' {proyecto}/maps/*.canvas",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "archivos-existen",
+      "descripcion": "Cada tarjeta de archivo apunta a un archivo que existe en el vault",
+      "cmd": "test \"$(jq -s '[.[].nodes[]? | select(.type == \"file\")] | length' {proyecto}/maps/*.canvas)\" -ge 8 && jq -r -s '.[].nodes[]? | select(.type == \"file\") | .file' {proyecto}/maps/*.canvas | while IFS= read -r f; do test -e \"{proyecto}/$f\" || { echo \"$f\"; exit 1; }; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "tres-textos",
+      "descripcion": "Hay al menos 3 tarjetas de texto con contenido",
+      "cmd": "jq -e -s '[.[].nodes[]? | select(.type == \"text\" and ((.text // \"\") | test(\"\\\\S\")))] | length >= 3' {proyecto}/maps/*.canvas",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "ocho-conexiones",
+      "descripcion": "Hay al menos 8 conexiones y 4 de ellas llevan etiqueta",
+      "cmd": "jq -e -s '[.[].edges[]?] | length >= 8 and ([.[] | select((.label // \"\") != \"\")] | length >= 4)' {proyecto}/maps/*.canvas",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "conexiones-validas",
+      "descripcion": "Cada conexión une dos tarjetas distintas que existen en su canvas",
+      "cmd": "jq -e -s '([.[].edges[]?] | length >= 1) and all(.[]; [.nodes[]?.id] as $ids | all(.edges[]?; .fromNode as $f | .toNode as $t | $f != $t and any($ids[]; . == $f) and any($ids[]; . == $t)))' {proyecto}/maps/*.canvas",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "dos-grupos",
+      "descripcion": "Hay al menos 2 grupos con nombre y al menos 2 tarjetas dentro de cada uno",
+      "cmd": "jq -e -s '[.[] | . as $c | .nodes[]? | select(.type == \"group\" and ((.label // \"\") != \"\")) | . as $g | [$c.nodes[] | select(.type != \"group\" and .x >= $g.x and .y >= $g.y and .x + .width <= $g.x + $g.width and .y + .height <= $g.y + $g.height)] | select(length >= 2)] | length >= 2' {proyecto}/maps/*.canvas",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "trece-notas",
+      "descripcion": "domain/ tiene al menos 13 notas con type, status y created",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 13 && vaultcheck require-props {proyecto} --keys type,status,created --folder domain",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "ids-unicos",
+      "descripcion": "Ningún id se repite dentro de un mismo canvas",
+      "cmd": "jq -e -s '([.[].nodes[]?] | length >= 1) and all(.[]; [.nodes[]?.id, .edges[]?.id] | length == (unique | length))' {proyecto}/maps/*.canvas",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "home-canvas",
+      "descripcion": "Home enlaza o incrusta un canvas de maps/",
+      "cmd": "vaultcheck links {proyecto} Home | grep -qE '^maps/.+\\.canvas$'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 8"
+    },
+    {
+      "id": "sin-enlaces-rotos",
+      "descripcion": "Ningún enlace roto",
+      "cmd": "ls {proyecto}/maps/*.canvas >/dev/null && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 9"
+    }
+  ]
+}

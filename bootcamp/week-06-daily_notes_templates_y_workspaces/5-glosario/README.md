@@ -24,6 +24,6 @@
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Recursos — web](../4-recursos/webgrafia/README.md) | — |
+| ← [Recursos — web](../4-recursos/webgrafia/README.md) | [Semana 07 — Canvas y JSON Canvas](../../week-07-canvas_y_json_canvas/README.md) → |
 
 [↑ Semana 06](../README.md)

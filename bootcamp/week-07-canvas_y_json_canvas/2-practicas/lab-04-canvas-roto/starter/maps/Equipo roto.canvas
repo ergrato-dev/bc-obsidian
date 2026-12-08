@@ -1,0 +1,84 @@
+{
+	"nodes": [
+		{
+			"id": "titulo",
+			"type": "text",
+			"text": "# Equipo y objetos",
+			"x": 0,
+			"y": -160,
+			"width": 660,
+			"height": 100
+		},
+		{
+			"id": "binoculares",
+			"type": "file",
+			"file": "domain/Binoculares 10x50.md",
+			"x": 0,
+			"y": 0,
+			"width": 260,
+			"height": 120
+		},
+		{
+			"id": "refractor",
+			"type": "file",
+			"file": "Telescopio refractor.md",
+			"x": 0,
+			"y": 200,
+			"width": 260,
+			"height": 120
+		},
+		{
+			"id": "luna",
+			"type": "file",
+			"file": "domain/Luna.md",
+			"x": 400,
+			"y": -60,
+			"width": 260,
+			"height": 120
+		},
+		{
+			"id": "jupiter",
+			"type": "file",
+			"file": "domain/Jupiter.md",
+			"x": 400,
+			"y": 100,
+			"width": 260,
+			"height": 120
+		},
+		{
+			"id": "luna",
+			"type": "file",
+			"file": "domain/Saturno.md",
+			"x": 400,
+			"y": 260,
+			"width": 260,
+			"height": 120
+		}
+	],
+	"edges": [
+		{
+			"id": "e1",
+			"fromNode": "binoculares",
+			"fromSide": "right",
+			"toNode": "luna",
+			"toSide": "left",
+			"label": "cráteres grandes"
+		},
+		{
+			"id": "e2",
+			"fromNode": "refractor",
+			"fromSide": "right",
+			"toNode": "jupiter",
+			"toSide": "left",
+			"label": "bandas de nubes"
+		},
+		{
+			"id": "e3",
+			"fromNode": "refractor",
+			"fromSide": "right",
+			"toNode": "marte",
+			"toSide": "left",
+			"label": "casquetes polares"
+		}
+	]
+}

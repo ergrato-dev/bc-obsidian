@@ -1,0 +1,68 @@
+{
+	"nodes": [
+		{
+			"id": "titulo",
+			"type": "text",
+			"text": "# Equipo y objetos\n\nQué instrumento muestra cada objeto.",
+			"x": 0,
+			"y": -200,
+			"width": 660,
+			"height": 140
+		},
+		{
+			"id": "binoculares",
+			"type": "file",
+			"file": "domain/Binoculares 10x50.md",
+			"x": 0,
+			"y": 0,
+			"width": 260,
+			"height": 120
+		},
+		{
+			"id": "refractor",
+			"type": "file",
+			"file": "domain/Telescopio refractor.md",
+			"x": 0,
+			"y": 200,
+			"width": 260,
+			"height": 120
+		},
+		{
+			"id": "luna",
+			"type": "file",
+			"file": "domain/Luna.md",
+			"x": 400,
+			"y": -60,
+			"width": 260,
+			"height": 120
+		},
+		{
+			"id": "pleyades",
+			"type": "file",
+			"file": "domain/Pléyades.md",
+			"x": 400,
+			"y": 100,
+			"width": 260,
+			"height": 120
+		},
+		{
+			"id": "jupiter",
+			"type": "file",
+			"file": "domain/Júpiter.md",
+			"x": 400,
+			"y": 260,
+			"width": 260,
+			"height": 120
+		},
+		{
+			"id": "saturno",
+			"type": "file",
+			"file": "domain/Saturno.md",
+			"x": 400,
+			"y": 420,
+			"width": 260,
+			"height": 120
+		}
+	],
+	"edges": []
+}

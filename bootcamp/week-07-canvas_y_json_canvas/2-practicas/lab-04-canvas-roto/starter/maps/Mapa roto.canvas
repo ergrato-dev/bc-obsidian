@@ -1,0 +1,10 @@
+{
+	"nodes":[
+		{"id":"titulo","type":"text","text":"# Mapa del cielo","x":0,"y":-160,"width":400,"height":100},
+		{"id":"luna","type":"file","file":"domain/Luna.md","x":0,"y":0,"width":260,"height":120}
+		{"id":"jupiter","type":"file","file":"domain/Júpiter.md","x":400,"y":0,"width":260,"height":120}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"luna","fromSide":"right","toNode":"jupiter","toSide":"left","label":"después"}
+	]
+}

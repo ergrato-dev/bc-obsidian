@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img">
+  <title>Un canvas con los cuatro tipos de tarjeta: dentro de un grupo llamado Instrumentos hay una tarjeta de nota que guarda la ruta domain/Telescopio refractor.md; una conexión con la etiqueta bandas de nubes la une a la tarjeta de nota Júpiter; además hay una tarjeta de texto que guarda su propio texto, una de media que guarda la ruta de una imagen y una web que guarda una URL</title>
+  <rect width="900" height="470" fill="#0d1117"/>
+  <rect x="30" y="40" width="304" height="190" rx="10" fill="none" stroke="#f78166" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="46" y="64" fill="#f78166" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Instrumentos</text>
+  <text x="46" y="84" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">group · label</text>
+  <rect x="60" y="100" width="254" height="100" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="76" y="128" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Telescopio refractor</text>
+  <text x="76" y="152" fill="#a882ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">file</text>
+  <text x="76" y="176" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">domain/Telescopio refractor.md</text>
+  <line x1="314" y1="150" x2="520" y2="150" stroke="#58a6ff" stroke-width="2"/><polygon points="530,150 518,144 518,156" fill="#58a6ff"/>
+  <rect x="352" y="134" width="124" height="24" rx="4" fill="#0d1117"/>
+  <text x="414" y="151" fill="#58a6ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">bandas de nubes</text>
+  <text x="414" y="182" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="middle">edge · label</text>
+  <rect x="530" y="100" width="240" height="100" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="546" y="128" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Júpiter</text>
+  <text x="546" y="152" fill="#a882ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">file</text>
+  <text x="546" y="176" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">domain/Júpiter.md</text>
+  <rect x="30" y="270" width="260" height="120" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="2"/>
+  <text x="46" y="298" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Las flechas se leen</text>
+  <text x="46" y="318" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">«permite ver».</text>
+  <text x="46" y="346" fill="#e3b341" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">text</text>
+  <text x="46" y="370" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">el texto vive en el .canvas</text>
+  <rect x="320" y="270" width="260" height="120" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <circle cx="370" cy="310" r="22" fill="#30363d"/><circle cx="362" cy="304" r="4" fill="#8b949e"/><circle cx="378" cy="318" r="3" fill="#8b949e"/>
+  <text x="410" y="306" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">luna-llena.png</text>
+  <text x="336" y="346" fill="#a882ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">file</text>
+  <text x="336" y="370" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">attachments/luna-llena.png</text>
+  <rect x="610" y="270" width="260" height="120" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <rect x="626" y="286" width="228" height="26" rx="4" fill="#0d1117" stroke="#30363d"/>
+  <text x="636" y="304" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">https://jsoncanvas.org</text>
+  <text x="626" y="346" fill="#a882ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">link</text>
+  <text x="626" y="370" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">solo guarda la URL</text>
+  <text x="450" y="435" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" text-anchor="middle">Las tarjetas de nota y de media guardan una ruta; la de texto guarda su texto; la web, una URL.</text>
+</svg>
