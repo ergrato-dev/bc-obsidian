@@ -40,10 +40,10 @@ class Vault:
         if not self.root.is_dir():
             sys.exit(f"no existe el vault: {root}")
         # Obsidian ignora las carpetas que empiezan por punto (.obsidian, .git, .trash).
-        self.files = [
+        self.files = sorted(
             p for p in self.root.rglob("*")
             if p.is_file() and not any(part.startswith(".") for part in p.relative_to(self.root).parts)
-        ]
+        )
         self.notes = [p for p in self.files if p.suffix == ".md"]
         self._raw = {}
 

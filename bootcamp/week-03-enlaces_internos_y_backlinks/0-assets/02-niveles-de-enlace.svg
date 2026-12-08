@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img">
+  <title>Tres niveles de enlace sobre la nota Luna: a la nota entera, al encabezado Qué buscar y al bloque con identificador tycho</title>
+  <rect width="800" height="360" fill="#0d1117"/>
+  <rect x="380" y="30" width="390" height="300" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <rect x="390" y="40" width="370" height="280" rx="8" fill="none" stroke="#a882ff" stroke-width="2"/>
+  <text x="404" y="68" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15"># Luna</text>
+  <text x="404" y="96" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">Único satélite natural…</text>
+  <rect x="400" y="116" width="350" height="190" rx="6" fill="none" stroke="#58a6ff" stroke-width="2"/>
+  <text x="414" y="144" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">## Qué buscar</text>
+  <text x="414" y="172" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">- Mares de lava solidificada</text>
+  <rect x="408" y="190" width="334" height="56" rx="6" fill="#2a1f17" stroke="#f78166" stroke-width="2"/>
+  <text x="418" y="213" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">El cráter Tycho tiene rayos</text>
+  <text x="418" y="234" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">brillantes…</text>
+  <text x="530" y="234" fill="#f78166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">^tycho</text>
+  <text x="414" y="276" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">- Cadenas montañosas</text>
+  <text x="30" y="80" fill="#a882ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">[[Luna]]</text>
+  <text x="30" y="102" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">la nota entera</text>
+  <text x="30" y="160" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">[[Luna#Qué buscar]]</text>
+  <text x="30" y="182" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">hasta el siguiente encabezado de igual nivel</text>
+  <text x="30" y="225" fill="#f78166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">[[Luna#^tycho]]</text>
+  <text x="30" y="247" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">un solo bloque con identificador</text>
+  <g stroke-width="2">
+    <line x1="120" y1="75" x2="386" y2="60" stroke="#a882ff"/>
+    <line x1="230" y1="155" x2="396" y2="140" stroke="#58a6ff"/>
+    <line x1="170" y1="220" x2="404" y2="218" stroke="#f78166"/>
+  </g>
+</svg>

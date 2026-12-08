@@ -1,0 +1,76 @@
+{
+  "semana": "03",
+  "titulo": "Enlaces internos y backlinks",
+  "checks": [
+    {
+      "id": "home-copiado",
+      "descripcion": "Home.md viene de la semana 02, sin marcadores TODO",
+      "cmd": "test -f {proyecto}/Home.md && ! grep -q TODO {proyecto}/Home.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "ocho-notas",
+      "descripcion": "domain/ tiene al menos 8 notas",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 8",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "home-enlaza-dominio",
+      "descripcion": "Home enlaza al menos 5 notas de domain/",
+      "cmd": "test \"$(vaultcheck links {proyecto} Home | grep \"^domain/\" | sed \"s/#.*//\" | sort -u | wc -l)\" -ge 5",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "dos-enlaces-salientes",
+      "descripcion": "Cada nota de domain/ enlaza al menos 2 notas distintas",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 8 && for f in {proyecto}/domain/*.md; do n=$(basename \"$f\" .md); test \"$(vaultcheck links {proyecto} \"$n\" | sed \"s/#.*//\" | grep -v \"^$(dirname \"${f#{proyecto}/}\")/$n.md$\" | grep \"\\.md$\" | sort -u | wc -l)\" -ge 2 || { echo \"$n\"; exit 1; }; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "con-backlinks",
+      "descripcion": "Cada nota de domain/ recibe al menos un enlace",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 8 && for f in {proyecto}/domain/*.md; do vaultcheck backlinks {proyecto} \"$(basename \"$f\" .md)\" >/dev/null || { echo \"$f\"; exit 1; }; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "enlace-a-encabezado",
+      "descripcion": "Hay al menos un enlace a un encabezado de otra nota",
+      "cmd": "cat {proyecto}/domain/*.md | grep -qE '\\[\\[[^]|#^]+#[^]^|][^]|]*(\\|[^]]*)?\\]\\]'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "enlace-a-bloque",
+      "descripcion": "Hay al menos un enlace a un bloque con identificador",
+      "cmd": "cat {proyecto}/domain/*.md | grep -qE '\\[\\[[^]|#]*#\\^[A-Za-z0-9-]+'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "aliases",
+      "descripcion": "Al menos una nota de domain/ tiene aliases",
+      "cmd": "grep -lE '^aliases:' {proyecto}/domain/*.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "texto-visible",
+      "descripcion": "Al menos un enlace muestra un texto distinto del nombre de la nota",
+      "cmd": "cat {proyecto}/domain/*.md | grep -qE '\\[\\[[^]|]+\\|[^]]+\\]\\]'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "sin-enlaces-rotos",
+      "descripcion": "Ningún enlace apunta a una nota, encabezado o bloque inexistente",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 8 && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    }
+  ]
+}

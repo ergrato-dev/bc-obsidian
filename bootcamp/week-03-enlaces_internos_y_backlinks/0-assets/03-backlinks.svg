@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img">
+  <title>Backlinks: las notas Plan de observación y Binoculares tienen enlaces escritos hacia Luna; el panel Backlinks de Luna las lista como linked mentions, y Carta celeste, que nombra la Luna sin enlace, aparece en unlinked mentions</title>
+  <rect width="800" height="340" fill="#0d1117"/>
+  <rect x="30" y="40" width="260" height="70" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="46" y="68" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Plan de observación</text>
+  <text x="46" y="94" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">…empezar por la</text>
+  <text x="176" y="94" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">[[Luna]]</text>
+  <rect x="30" y="130" width="260" height="70" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="46" y="158" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Binoculares 10x50</text>
+  <text x="46" y="184" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">…ideales para la</text>
+  <text x="184" y="184" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">[[Luna]]</text>
+  <rect x="30" y="220" width="260" height="70" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="46" y="248" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Carta celeste</text>
+  <text x="46" y="274" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">…la Luna llena tapa…</text>
+  <rect x="470" y="40" width="300" height="250" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="490" y="70" fill="#a882ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Luna · panel Backlinks</text>
+  <text x="490" y="105" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Linked mentions (2)</text>
+  <text x="506" y="130" fill="#58a6ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Plan de observación</text>
+  <text x="506" y="152" fill="#58a6ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Binoculares 10x50</text>
+  <text x="490" y="195" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Unlinked mentions (1)</text>
+  <text x="506" y="220" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Carta celeste</text>
+  <rect x="660" y="206" width="56" height="22" rx="4" fill="#0d1117" stroke="#f78166"/>
+  <text x="688" y="222" text-anchor="middle" fill="#f78166" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">Link</text>
+  <text x="490" y="268" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">Luna no tiene ningún enlace escrito</text>
+  <g stroke="#58a6ff" stroke-width="2" fill="#58a6ff">
+    <line x1="290" y1="75" x2="460" y2="125"/><polygon points="458,118 468,127 456,131"/>
+    <line x1="290" y1="165" x2="460" y2="148"/><polygon points="458,141 469,147 459,155"/>
+  </g>
+  <line x1="290" y1="255" x2="462" y2="218" stroke="#8b949e" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="400" y="322" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Escribes el enlace en un lado; Obsidian lo muestra en los dos</text>
+</svg>

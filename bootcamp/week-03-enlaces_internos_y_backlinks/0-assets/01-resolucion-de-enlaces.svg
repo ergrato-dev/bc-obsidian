@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" role="img">
+  <title>Resolución de enlaces: un enlace sin ruta se resuelve por nombre en cualquier carpeta; con dos notas del mismo nombre el destino es ambiguo y se usa la ruta</title>
+  <rect width="800" height="380" fill="#0d1117"/>
+  <text x="400" y="32" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600">Cómo encuentra Obsidian el destino de un enlace</text>
+  <rect x="30" y="60" width="350" height="140" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="50" y="90" fill="#3fb950" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Nombre único: basta el nombre</text>
+  <text x="50" y="125" fill="#f78166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">[[Luna]]</text>
+  <text x="140" y="125" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">busca en todo el vault</text>
+  <text x="50" y="160" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">→ objetos/Luna.md</text>
+  <text x="50" y="185" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Moverla de carpeta no rompe el enlace</text>
+  <rect x="420" y="60" width="350" height="140" rx="10" fill="#161b22" stroke="#e3b341" stroke-width="2"/>
+  <text x="440" y="90" fill="#e3b341" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Nombre repetido: ambiguo</text>
+  <text x="440" y="125" fill="#f78166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">[[Índice]]</text>
+  <text x="440" y="155" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">?  Índice.md</text>
+  <text x="440" y="178" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">?  archivo/viejo/Índice.md</text>
+  <rect x="225" y="240" width="350" height="110" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="245" y="270" fill="#58a6ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Con ruta: destino exacto</text>
+  <text x="245" y="305" fill="#f78166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">[[archivo/viejo/Índice]]</text>
+  <text x="245" y="333" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Obsidian la escribe sola si el nombre se repite</text>
+  <g stroke="#e3b341" stroke-width="2" fill="#e3b341"><line x1="595" y1="200" x2="520" y2="234"/><polygon points="516,228 512,240 524,236"/></g>
+</svg>

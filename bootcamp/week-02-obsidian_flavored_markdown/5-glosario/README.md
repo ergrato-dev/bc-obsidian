@@ -23,6 +23,6 @@
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Recursos — web](../4-recursos/webgrafia/README.md) | — |
+| ← [Recursos — web](../4-recursos/webgrafia/README.md) | [Semana 03 — Enlaces internos y backlinks](../../week-03-enlaces_internos_y_backlinks/README.md) → |
 
 [↑ Semana 02](../README.md)
