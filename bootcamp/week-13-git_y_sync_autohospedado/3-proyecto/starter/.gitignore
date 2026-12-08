@@ -1,0 +1,7 @@
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+# Código de los community plugins: se reinstala con scripts/instalar-plugin.sh.
+# En git solo va su configuración (manifest.json, data.json).
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/styles.css
+# TODO (paso 2): añade aquí la papelera local y la configuración de LiveSync.

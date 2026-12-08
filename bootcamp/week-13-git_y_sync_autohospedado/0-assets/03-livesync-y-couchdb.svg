@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img">
+<title>Self-hosted LiveSync: cada dispositivo cifra las notas con una frase de paso antes de enviarlas a CouchDB, que guarda los trozos y los reparte a los demás dispositivos; la frase nunca viaja al servidor</title>
+<rect width="900" height="360" fill="#0d1117"/>
+<text x="40" y="40" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Los dispositivos hablan con el servidor, no entre sí</text>
+<rect x="30" y="80" width="230" height="110" rx="8" fill="#161b22" stroke="#a882ff"/>
+<text x="145" y="112" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#a882ff" text-anchor="middle">Portátil</text>
+<text x="145" y="140" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc" text-anchor="middle">vault + plugin LiveSync</text>
+<text x="145" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">frase de paso: aquí</text>
+<rect x="30" y="220" width="230" height="110" rx="8" fill="#161b22" stroke="#a882ff"/>
+<text x="145" y="252" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#a882ff" text-anchor="middle">Móvil</text>
+<text x="145" y="280" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc" text-anchor="middle">vault + plugin LiveSync</text>
+<text x="145" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">frase de paso: aquí</text>
+<rect x="600" y="110" width="270" height="190" rx="8" fill="#161b22" stroke="#3fb950"/>
+<text x="735" y="142" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#3fb950" text-anchor="middle">CouchDB (tu servidor)</text>
+<text x="735" y="172" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc" text-anchor="middle">una base de datos por vault</text>
+<text x="735" y="198" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc" text-anchor="middle">documentos = trozos de notas</text>
+<text x="735" y="224" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc" text-anchor="middle">cada uno con su revisión</text>
+<text x="735" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f85149" text-anchor="middle">sin la frase: bytes ilegibles</text>
+<line x1="260" y1="135" x2="590" y2="185" stroke="#58a6ff" stroke-width="2"/><polygon points="598,186 586,178 584,190" fill="#58a6ff"/>
+<line x1="260" y1="275" x2="590" y2="225" stroke="#58a6ff" stroke-width="2"/><polygon points="598,224 584,220 586,232" fill="#58a6ff"/>
+<rect x="318" y="178" width="164" height="50" rx="6" fill="#0d1117" stroke="#e3b341"/>
+<text x="400" y="200" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#e3b341" text-anchor="middle">HTTP(S) + CORS</text>
+<text x="400" y="218" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#e3b341" text-anchor="middle">usuario y contraseña</text>
+<text x="40" y="350" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#8b949e">Una nota editada en el portátil llega al móvil pasando por el servidor, cifrada de extremo a extremo.</text>
+</svg>

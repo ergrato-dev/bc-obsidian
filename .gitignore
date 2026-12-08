@@ -7,6 +7,12 @@ __pycache__/
 **/.obsidian/workspace.json
 **/.obsidian/workspace-mobile.json
 
+# Semana 13: copias de trabajo con su propio .git, remotos de práctica y la
+# configuración de LiveSync (guarda la contraseña de CouchDB)
+**/2-practicas/*/trabajo/
+**/3-proyecto/remote.git/
+**/.obsidian/plugins/obsidian-livesync/data.json
+
 # Papelera local de Obsidian
 .trash/
 

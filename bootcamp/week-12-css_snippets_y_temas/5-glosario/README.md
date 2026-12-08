@@ -24,6 +24,6 @@
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Recursos — web](../4-recursos/webgrafia/README.md) | — |
+| ← [Recursos — web](../4-recursos/webgrafia/README.md) | [Semana 13 — Git y sync autohospedado](../../week-13-git_y_sync_autohospedado/README.md) → |
 
 [↑ Semana 12](../README.md)

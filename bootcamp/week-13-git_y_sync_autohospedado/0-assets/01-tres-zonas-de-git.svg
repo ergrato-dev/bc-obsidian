@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img">
+<title>Las tres zonas de git y el remoto: git add pasa un cambio de la carpeta de trabajo a la preparación, git commit lo guarda en el repositorio, git push lo copia al remoto; git restore y git pull van en sentido contrario</title>
+<rect width="900" height="330" fill="#0d1117"/>
+<text x="40" y="40" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Un cambio recorre cuatro sitios antes de estar a salvo</text>
+<rect x="30" y="70" width="180" height="130" rx="8" fill="#161b22" stroke="#a882ff"/>
+<text x="120" y="102" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#a882ff" text-anchor="middle">Carpeta de trabajo</text>
+<text x="120" y="132" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc" text-anchor="middle">tu vault, lo que</text>
+<text x="120" y="152" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc" text-anchor="middle">ve Obsidian</text>
+<text x="120" y="182" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">Saturno.md</text>
+<rect x="260" y="70" width="180" height="130" rx="8" fill="#161b22" stroke="#e3b341"/>
+<text x="350" y="102" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#e3b341" text-anchor="middle">Preparación</text>
+<text x="350" y="132" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc" text-anchor="middle">lo que irá en el</text>
+<text x="350" y="152" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc" text-anchor="middle">próximo commit</text>
+<text x="350" y="182" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">(index)</text>
+<rect x="490" y="70" width="180" height="130" rx="8" fill="#161b22" stroke="#3fb950"/>
+<text x="580" y="102" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#3fb950" text-anchor="middle">Repositorio</text>
+<text x="580" y="132" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc" text-anchor="middle">el historial de</text>
+<text x="580" y="152" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc" text-anchor="middle">commits</text>
+<text x="580" y="182" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">.git/</text>
+<rect x="720" y="70" width="150" height="130" rx="8" fill="#161b22" stroke="#58a6ff"/>
+<text x="795" y="102" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#58a6ff" text-anchor="middle">Remoto</text>
+<text x="795" y="132" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc" text-anchor="middle">otro repositorio</text>
+<text x="795" y="152" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc" text-anchor="middle">en otro sitio</text>
+<text x="795" y="182" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">origin</text>
+<line x1="210" y1="110" x2="250" y2="110" stroke="#f78166" stroke-width="2"/><polygon points="258,110 247,104 247,116" fill="#f78166"/>
+<line x1="440" y1="110" x2="480" y2="110" stroke="#f78166" stroke-width="2"/><polygon points="488,110 477,104 477,116" fill="#f78166"/>
+<line x1="670" y1="110" x2="710" y2="110" stroke="#f78166" stroke-width="2"/><polygon points="718,110 707,104 707,116" fill="#f78166"/>
+<text x="230" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f78166" text-anchor="middle">add</text>
+<text x="460" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f78166" text-anchor="middle">commit</text>
+<text x="690" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f78166" text-anchor="middle">push</text>
+<line x1="710" y1="170" x2="680" y2="170" stroke="#58a6ff" stroke-width="2"/><polygon points="672,170 683,164 683,176" fill="#58a6ff"/>
+<text x="691" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#58a6ff" text-anchor="middle">pull</text>
+<path d="M 120 200 L 120 250 L 350 250 L 350 208" fill="none" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="235" y="270" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e" text-anchor="middle">git restore: vuelve atrás desde la preparación o el repositorio</text>
+<text x="40" y="312" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#8b949e">Solo lo que ya está en el repositorio se puede recuperar; lo que nunca llegó a un commit, no.</text>
+</svg>

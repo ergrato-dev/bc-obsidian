@@ -41,7 +41,7 @@ sin publicar no llevan enlace.
 
 | Semana | Tema | Estado |
 |:--:|---|:--:|
-| 13 | Git y sync autohospedado | ⏳ |
+| [13](week-13-git_y_sync_autohospedado/README.md) | [Git y sync autohospedado](week-13-git_y_sync_autohospedado/README.md) | ✅ |
 | 14 | Publicar el vault con Quartz | ⏳ |
 
 ### Fase — Integraciones (S15, 14 h)

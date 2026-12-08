@@ -13,3 +13,22 @@ services:
     stdin_open: true
     volumes:
       - .:/bc-obsidian
+
+  # Servidor de sync de la semana 13. No arranca con "docker compose run lab":
+  # solo con el perfil "sync" (docker compose --profile sync up -d couchdb).
+  # Solo escucha en 127.0.0.1: tu equipo lo ve, la red no.
+  couchdb:
+    profiles: ["sync"]
+    build: lab/couchdb
+    image: bc-obsidian-couchdb:1
+    hostname: couchdb
+    environment:
+      COUCHDB_USER: ${COUCHDB_USER:-admin}
+      COUCHDB_PASSWORD: ${COUCHDB_PASSWORD:-lab-clave-local}
+    ports:
+      - "127.0.0.1:5984:5984"
+    volumes:
+      - couchdb-data:/opt/couchdb/data
+
+volumes:
+  couchdb-data:

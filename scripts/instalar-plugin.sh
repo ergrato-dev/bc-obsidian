@@ -54,8 +54,15 @@ d70d8ebd41fc23bfd5d59873b1a93ed9554b154546a3e637bd4e042e62d1cf23  styles.css"
 c045df3bf9601eef8a8f84335f65cd5c424cecee61ac3b3819f994a9a3aece6c  manifest.json
 349a2972e2e274fbe6293a4479200114c5057a148c8f3edf3716d437ff89d39e  styles.css"
     ;;
+  obsidian-livesync)
+    repo=vrtmrz/obsidian-livesync
+    version=1.0.50
+    hashes="f1e22262d10adf2bfee42edba5853afc427ae4f393115e17d58f909413b22d27  main.js
+00010e7ccf600208b0089b565c4808abc718a99895b3172c2058d22af447ac2e  manifest.json
+b6af9d214c08f00583eb3fe35a291bed19a88c9ce4ef9e778c2df0afb3f3ab7d  styles.css"
+    ;;
   *)
-    echo "plugin desconocido: $plugin (disponibles: dataview, templater-obsidian, obsidian-tasks-plugin, quickadd)" >&2
+    echo "plugin desconocido: $plugin (disponibles: dataview, templater-obsidian, obsidian-tasks-plugin, quickadd, obsidian-livesync)" >&2
     exit 2
     ;;
 esac

@@ -16,8 +16,10 @@ Versiones fijadas para todo el bootcamp. Cada una tiene **7 días o más** desde
 | Templater (community plugin, id `templater-obsidian`) | **2.26.0** (2026-10-11) | Vault, desde la semana 10 | La última es 2.27.0. Mismo script e igual comprobación de hashes |
 | Tasks (community plugin, id `obsidian-tasks-plugin`) | **8.6.0** (2026-10-16) | Vault, desde la semana 11 | La última es 8.7.0. Mismo script e igual comprobación de hashes |
 | QuickAdd (community plugin, id `quickadd`) | **2.33.3** (2026-11-17) | Vault, desde la semana 11 | La última es 2.34.1. Mismo script e igual comprobación de hashes |
+| Self-hosted LiveSync (community plugin, id `obsidian-livesync`) | **1.0.50** (2026-11-12) | Vault, desde la semana 13 | La última es 1.0.54. Mismo script e igual comprobación de hashes |
+| CouchDB | **3.5.2** (imagen `couchdb:3.5.2`, 2026-10-06) | Laboratorio, servicio `couchdb` (perfil `sync`), semana 13 | La última es 3.5.3. Se construye desde `lab/couchdb/Dockerfile`, que añade `livesync.ini` |
 
-Herramientas que entran en semanas posteriores (se fijan al escribir esas semanas, con la misma regla): Node.js y **pnpm** (nunca npm) para Quartz y el desarrollo de plugins; CouchDB para Self-hosted LiveSync; **PostgreSQL** (nunca MySQL) y FastAPI con uv para la integración de la semana 15.
+Herramientas que entran en semanas posteriores (se fijan al escribir esas semanas, con la misma regla): Node.js y **pnpm** (nunca npm) para Quartz y el desarrollo de plugins; **PostgreSQL** (nunca MySQL) y FastAPI con uv para la integración de la semana 15.
 
 ## Hashes de los community plugins
 
@@ -37,6 +39,9 @@ Herramientas que entran en semanas posteriores (se fijan al escribir esas semana
 | quickadd 2.33.3 | `main.js` | `4bd82a3b4c1016383e322c2a0f7d012956125101cb74ac71db22802bb43c2567` |
 | quickadd 2.33.3 | `manifest.json` | `c045df3bf9601eef8a8f84335f65cd5c424cecee61ac3b3819f994a9a3aece6c` |
 | quickadd 2.33.3 | `styles.css` | `349a2972e2e274fbe6293a4479200114c5057a148c8f3edf3716d437ff89d39e` |
+| obsidian-livesync 1.0.50 | `main.js` | `f1e22262d10adf2bfee42edba5853afc427ae4f393115e17d58f909413b22d27` |
+| obsidian-livesync 1.0.50 | `manifest.json` | `00010e7ccf600208b0089b565c4808abc718a99895b3172c2058d22af447ac2e` |
+| obsidian-livesync 1.0.50 | `styles.css` | `b6af9d214c08f00583eb3fe35a291bed19a88c9ce4ef9e778c2df0afb3f3ab7d` |
 
 Para fijar otra versión: descarga sus tres archivos, calcula los hashes con `sha256sum` y actualiza esta tabla y el script a la vez.
 
@@ -52,6 +57,9 @@ gh api repos/SilentVoid13/Templater/releases --jq '.[] | "\(.tag_name) \(.publis
 gh api repos/blacksmithgu/obsidian-dataview/releases --jq '.[] | "\(.tag_name) \(.published_at)"' | head
 gh api repos/obsidian-tasks-group/obsidian-tasks/releases --jq '.[] | "\(.tag_name) \(.published_at)"' | head
 gh api repos/chhoumann/quickadd/releases --jq '.[] | "\(.tag_name) \(.published_at)"' | head
+gh api repos/vrtmrz/obsidian-livesync/releases --jq '.[] | "\(.tag_name) \(.published_at)"' | head
+# Imagen de CouchDB (Docker Hub)
+curl -s 'https://hub.docker.com/v2/repositories/library/couchdb/tags?page_size=20&ordering=last_updated' | jq -r '.results[] | "\(.name) \(.last_updated)"'
 # Paquetes de PyPI
 curl -s https://pypi.org/pypi/pyyaml/json | jq -r '.releases | to_entries[] | "\(.key) \(.value[0].upload_time)"' | tail
 ```

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img">
+<title>Historial con una rama: main avanza con tres commits, una rama sale del segundo con dos commits propios y vuelve a main en un commit de fusión con dos padres</title>
+<rect width="900" height="300" fill="#0d1117"/>
+<text x="40" y="40" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Una rama es un puntero; una fusión es un commit con dos padres</text>
+<line x1="90" y1="110" x2="780" y2="110" stroke="#30363d" stroke-width="3"/>
+<path d="M 220 110 L 300 190 L 500 190 L 600 110" fill="none" stroke="#30363d" stroke-width="3"/>
+<circle cx="90" cy="110" r="16" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+<circle cx="220" cy="110" r="16" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+<circle cx="400" cy="110" r="16" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+<circle cx="600" cy="110" r="20" fill="#161b22" stroke="#3fb950" stroke-width="3"/>
+<circle cx="340" cy="190" r="16" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="460" cy="190" r="16" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+<text x="90" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">1</text>
+<text x="220" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">2</text>
+<text x="400" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">3</text>
+<text x="600" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#3fb950" text-anchor="middle">4 fusión</text>
+<text x="340" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">a</text>
+<text x="460" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">b</text>
+<rect x="690" y="92" width="150" height="36" rx="6" fill="#161b22" stroke="#a882ff"/>
+<text x="765" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#a882ff" text-anchor="middle">main</text>
+<rect x="360" y="236" width="180" height="34" rx="6" fill="#161b22" stroke="#58a6ff"/>
+<text x="450" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#58a6ff" text-anchor="middle">experimento/home</text>
+<text x="40" y="150" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#8b949e">La rama sale del commit 2.</text>
+<text x="40" y="170" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#8b949e">Mientras, main sigue.</text>
+<text x="620" y="190" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">El commit 4 junta 3 y b.</text>
+<text x="620" y="212" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f78166">Si 3 y b tocan la misma línea,</text>
+<text x="620" y="232" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f78166">git se detiene: conflicto.</text>
+<text x="40" y="285" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#8b949e">Mientras estés en una rama, tu carpeta tiene los archivos de esa rama; Obsidian ve solo esos.</text>
+</svg>

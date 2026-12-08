@@ -70,6 +70,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 11 — Tasks, QuickAdd y captura](../week-11-tasks_quickadd_y_captura/README.md) | **Semana 12 — CSS snippets y temas** | Semana 13 — Git y sync autohospedado |
+| [← Semana 11 — Tasks, QuickAdd y captura](../week-11-tasks_quickadd_y_captura/README.md) | **Semana 12 — CSS snippets y temas** | [Semana 13 — Git y sync autohospedado →](../week-13-git_y_sync_autohospedado/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)

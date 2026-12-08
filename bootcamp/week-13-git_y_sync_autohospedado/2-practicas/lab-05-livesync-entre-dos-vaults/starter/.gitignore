@@ -1,0 +1,8 @@
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.trash/
+.DS_Store
+# Código de los community plugins: se reinstala con scripts/instalar-plugin.sh.
+# En git solo va su configuración (manifest.json).
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/styles.css

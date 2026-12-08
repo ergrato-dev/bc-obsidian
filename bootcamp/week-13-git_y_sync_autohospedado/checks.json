@@ -1,0 +1,118 @@
+{
+  "semana": "13",
+  "titulo": "Git y sync autohospedado",
+  "checks": [
+    {
+      "id": "home-copiado",
+      "descripcion": "Home.md viene de la semana 12, sin marcadores TODO",
+      "cmd": "test -f {proyecto}/Home.md && ! grep -q TODO {proyecto}/Home.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "plugins-activos",
+      "descripcion": "Los cuatro plugins anteriores y obsidian-livesync están activados en community-plugins.json",
+      "cmd": "jq -e 'index(\"dataview\") and index(\"templater-obsidian\") and index(\"obsidian-tasks-plugin\") and index(\"quickadd\") and index(\"obsidian-livesync\")' {proyecto}/.obsidian/community-plugins.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "repo-git",
+      "descripcion": "La carpeta del vault es la raíz de un repositorio git y su rama es main",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel)\" = \"$(cd {proyecto} && pwd -P)\" && test \"$(git -C {proyecto} symbolic-ref --short HEAD)\" = main",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "gitignore-vault",
+      "descripcion": ".gitignore deja fuera workspace.json, .trash/, el código de los plugins y data.json de LiveSync",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && for p in .obsidian/workspace.json .obsidian/workspace-mobile.json .trash/nota.md .obsidian/plugins/quickadd/main.js .obsidian/plugins/obsidian-livesync/data.json; do git -C {proyecto} check-ignore -q \"$p\" || exit 1; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "sin-secretos",
+      "descripcion": "data.json de LiveSync nunca estuvo en git, en ninguna rama",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test -z \"$(git -C {proyecto} ls-files .obsidian/plugins/obsidian-livesync/data.json)\" && test -z \"$(git -C {proyecto} log --all --oneline -G 'couchDB_PASSWORD|encryptedCouchDBConnection|passphrase' -- .obsidian/plugins/obsidian-livesync)\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "historial",
+      "descripcion": "Al menos 6 commits y todos con mensaje tipo feat:, fix:, docs:, chore: o refactor: (un Revert de git también vale)",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test $(git -C {proyecto} rev-list --count HEAD) -ge 6 && test -z \"$(git -C {proyecto} log --no-merges --format=%s | grep -vE '^((feat|fix|docs|chore|refactor)(\\([a-z0-9-]+\\))?: .+|Revert \".+\")$')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "arbol-limpio",
+      "descripcion": "No quedan cambios sin commit",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test -z \"$(git -C {proyecto} status --porcelain)\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "rama-fusionada",
+      "descripcion": "Hay un commit de fusión y ninguna rama queda sin fusionar en main",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test -n \"$(git -C {proyecto} log --merges --format=%H -n 1)\" && test -z \"$(git -C {proyecto} branch --no-merged main --format='%(refname:short)')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "etiqueta",
+      "descripcion": "Hay una etiqueta anotada vN.N (por ejemplo v13.0)",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && t=$(git -C {proyecto} tag -l 'v[0-9]*.[0-9]*' | head -n 1) && test -n \"$t\" && test \"$(git -C {proyecto} cat-file -t \"$t\")\" = tag",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "remoto-publicado",
+      "descripcion": "origin existe y tiene la misma punta de main y las etiquetas",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test \"$(git -C {proyecto} rev-parse HEAD)\" = \"$(git -C {proyecto} ls-remote origin refs/heads/main | cut -f1)\" && git -C {proyecto} ls-remote --tags origin | grep -q 'refs/tags/v'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "remoto-restaura",
+      "descripcion": "Un clon nuevo del remoto es un vault completo: 21 notas o más y sin enlaces rotos",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && d=$(mktemp -d) && git -C {proyecto} clone -q \"$(git -C {proyecto} remote get-url origin)\" \"$d/vault\" && test $(vaultcheck notes \"$d/vault\") -ge 21 && vaultcheck broken-links \"$d/vault\" --strict; r=$?; rm -rf \"$d\"; exit $r",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "sin-conflictos",
+      "descripcion": "Ninguna nota conserva marcadores de conflicto y todos los frontmatter son YAML válido",
+      "cmd": "test $(vaultcheck notes {proyecto}) -ge 21 && ! grep -rqE --include='*.md' '^(<<<<<<<|=======|>>>>>>>)( |$)' {proyecto} && vaultcheck frontmatter {proyecto}",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "livesync-instalado",
+      "descripcion": "El plugin obsidian-livesync está en la versión fijada, 1.0.50",
+      "cmd": "jq -e '.id == \"obsidian-livesync\" and .version == \"1.0.50\"' {proyecto}/.obsidian/plugins/obsidian-livesync/manifest.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "livesync-config",
+      "descripcion": "LiveSync está en modo LiveSync, con cifrado de extremo a extremo y una base de datos elegida",
+      "cmd": "jq -e '.liveSync == true and .encrypt == true and (((.couchDB_DBNAME // \"\") | length > 0) or ((.encryptedCouchDBConnection // \"\") | length > 0))' {proyecto}/.obsidian/plugins/obsidian-livesync/data.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "domain-notas",
+      "descripcion": "domain/ tiene al menos 21 notas con type, status y created",
+      "cmd": "test $(vaultcheck notes {proyecto} --folder domain) -ge 21 && vaultcheck require-props {proyecto} --folder domain --keys type,status,created",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 8"
+    },
+    {
+      "id": "sin-enlaces-rotos",
+      "descripcion": "Ningún enlace interno roto, tampoco a encabezados ni bloques",
+      "cmd": "test $(vaultcheck notes {proyecto}) -ge 21 && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 8"
+    }
+  ]
+}
