@@ -1,0 +1,5 @@
+{
+  "enableInlineDataview": false,
+  "enableDataviewJs": false,
+  "inlineQueryPrefix": "="
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" role="img">
+<title>Un community plugin en disco: la carpeta .obsidian/plugins/dataview con main.js, styles.css, manifest.json y data.json, y la lista community-plugins.json que lo activa; el código se reinstala con versión fijada y la configuración va a git</title>
+<rect width="880" height="470" fill="#0d1117"/>
+<text x="40" y="44" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Un community plugin son archivos dentro de .obsidian/</text>
+<rect x="40" y="70" width="470" height="370" rx="8" fill="#161b22" stroke="#30363d"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">
+<text x="64" y="106" fill="#8b949e">knowledge-vault/</text>
+<text x="84" y="136" fill="#a882ff">.obsidian/</text>
+<text x="108" y="168" fill="#f0f6fc">community-plugins.json</text>
+<text x="108" y="200" fill="#f0f6fc">plugins/</text>
+<text x="132" y="232" fill="#a882ff">dataview/</text>
+<text x="156" y="266" fill="#e3b341">main.js</text>
+<text x="156" y="298" fill="#e3b341">styles.css</text>
+<text x="156" y="330" fill="#3fb950">manifest.json</text>
+<text x="156" y="362" fill="#3fb950">data.json</text>
+<text x="84" y="406" fill="#8b949e">domain/  maps/  journal/ …</text>
+</g>
+<g font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">
+<text x="330" y="168" fill="#8b949e">["dataview"]</text>
+<text x="330" y="266" fill="#8b949e">el código (2,3 MB)</text>
+<text x="330" y="298" fill="#8b949e">estilos del plugin</text>
+<text x="330" y="330" fill="#8b949e">id y versión</text>
+<text x="330" y="362" fill="#8b949e">tus ajustes</text>
+</g>
+<rect x="560" y="70" width="280" height="150" rx="8" fill="#161b22" stroke="#e3b341"/>
+<text x="580" y="100" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#e3b341">Se reinstala, no va a git</text>
+<text x="580" y="130" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">main.js y styles.css se bajan de la</text>
+<text x="580" y="150" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">release 0.5.68 y se comprueban con</text>
+<text x="580" y="170" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">sha256sum antes de copiarlos.</text>
+<text x="580" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f78166">scripts/instalar-plugin.sh</text>
+<rect x="560" y="250" width="280" height="190" rx="8" fill="#161b22" stroke="#3fb950"/>
+<text x="580" y="280" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#3fb950">Va a git</text>
+<text x="580" y="310" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">community-plugins.json dice qué</text>
+<text x="580" y="330" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">plugins se cargan; manifest.json,</text>
+<text x="580" y="350" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">qué versión; data.json, cómo los</text>
+<text x="580" y="370" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">configuraste. Sin la entrada en la</text>
+<text x="580" y="390" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">lista, el plugin está instalado</text>
+<text x="580" y="410" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f0f6fc">pero apagado.</text>
+<path d="M470 262 H548" stroke="#e3b341" stroke-width="2" fill="none"/>
+<path d="M548 262 l-8 -5 v10 z" fill="#e3b341"/>
+<path d="M480 346 H548" stroke="#3fb950" stroke-width="2" fill="none"/>
+<path d="M548 346 l-8 -5 v10 z" fill="#3fb950"/>
+</svg>

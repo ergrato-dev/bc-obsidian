@@ -54,6 +54,8 @@ Función disponible en todo `cmd` y comando del laboratorio (`docker compose run
 | `frontmatter VAULT` | todo frontmatter es YAML válido | los inválidos |
 | `tags VAULT [--note NOTA]` | siempre | tags, uno por línea, en minúsculas |
 | `yaml ARCHIVO...` | todos son YAML válido | cada archivo como JSON, para leerlo con `jq` (los `.base`) |
+| `blocks VAULT [--lang L] [--folder F]` | siempre | un JSON por línea por cada bloque de código (`file`, `lang`, `code`), para `jq -s` |
+| `fields VAULT [--folder F]` | hay al menos un campo inline | `nota<TAB>clave` por cada campo inline de Dataview (`clave:: valor`) |
 
 Para los JSON de `.obsidian/` y los `.canvas` se usa `jq` directamente; los `.base` pasan antes por `vaultcheck yaml`.
 

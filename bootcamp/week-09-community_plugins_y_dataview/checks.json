@@ -1,0 +1,111 @@
+{
+  "semana": "09",
+  "titulo": "Community plugins y Dataview",
+  "checks": [
+    {
+      "id": "home-copiado",
+      "descripcion": "Home.md viene de la semana 08, sin marcadores TODO",
+      "cmd": "test -f {proyecto}/Home.md && ! grep -q TODO {proyecto}/Home.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "dataview-version",
+      "descripcion": "Dataview instalado en .obsidian/plugins/dataview/ con la versión fijada 0.5.68",
+      "cmd": "jq -e '.id == \"dataview\" and .version == \"0.5.68\"' {proyecto}/.obsidian/plugins/dataview/manifest.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "dataview-activo",
+      "descripcion": "Dataview está activado en community-plugins.json",
+      "cmd": "jq -e 'index(\"dataview\") != null' {proyecto}/.obsidian/community-plugins.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "dataviewjs-apagado",
+      "descripcion": "DataviewJS sigue desactivado (se activa en la semana 10)",
+      "cmd": "test -f {proyecto}/.obsidian/plugins/dataview/manifest.json && ! jq -e '.enableDataviewJs == true' {proyecto}/.obsidian/plugins/dataview/data.json 2>/dev/null",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "panel-en-maps",
+      "descripcion": "Una nota de maps/ tiene al menos 3 consultas dataview",
+      "cmd": "vaultcheck blocks {proyecto} --lang dataview --folder maps | jq -e -s 'group_by(.file) | any(length >= 3)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "tres-tipos",
+      "descripcion": "Hay consultas LIST, TABLE y TASK",
+      "cmd": "vaultcheck blocks {proyecto} --lang dataview | jq -e -s '[.[].code | ascii_upcase | capture(\"^\\\\s*(?<t>[A-Z]+)\").t] as $t | all(\"LIST\", \"TABLE\", \"TASK\"; IN($t[]))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "where-y-sort",
+      "descripcion": "Una consulta filtra con WHERE y otra ordena con SORT",
+      "cmd": "vaultcheck blocks {proyecto} --lang dataview | jq -e -s 'any(.[]; .code | test(\"\\\\bWHERE\\\\b\"; \"i\")) and any(.[]; .code | test(\"\\\\bSORT\\\\b\"; \"i\"))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "from-tag",
+      "descripcion": "Una consulta usa un tag como fuente (FROM #...)",
+      "cmd": "vaultcheck blocks {proyecto} --lang dataview | jq -e -s 'any(.[]; .code | test(\"\\\\bFROM\\\\b[^\\\\n]*#[A-Za-z]\"; \"i\"))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "group-by",
+      "descripcion": "Una consulta agrupa con GROUP BY",
+      "cmd": "vaultcheck blocks {proyecto} --lang dataview | jq -e -s 'any(.[]; .code | test(\"\\\\bGROUP BY\\\\b\"; \"i\"))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "tareas",
+      "descripcion": "El vault tiene al menos 3 tareas (- [ ] o - [x]) para la consulta TASK",
+      "cmd": "test \"$(grep -rhE --include='*.md' '^\\s*[-*+] \\[.\\] ' {proyecto} | wc -l)\" -ge 3",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "campos-inline",
+      "descripcion": "Al menos 3 notas de domain/ tienen campos inline (clave:: valor)",
+      "cmd": "test \"$(vaultcheck fields {proyecto} --folder domain | cut -f1 | sort -u | wc -l)\" -ge 3",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "consulta-inline",
+      "descripcion": "Alguna nota usa una consulta inline (`= ...`)",
+      "cmd": "grep -rqE --include='*.md' '`=[^`]+`' {proyecto}",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "home-consulta",
+      "descripcion": "Home tiene al menos una consulta dataview",
+      "cmd": "vaultcheck blocks {proyecto} --lang dataview | jq -e -s 'any(.[]; .file == \"Home.md\")'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 8"
+    },
+    {
+      "id": "diecisiete-notas",
+      "descripcion": "domain/ tiene al menos 17 notas con type, status y created",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 17 && vaultcheck require-props {proyecto} --folder domain --keys type,status,created",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 9"
+    },
+    {
+      "id": "sin-enlaces-rotos",
+      "descripcion": "Ningún enlace interno roto, tampoco a encabezados ni bloques",
+      "cmd": "test -f {proyecto}/.obsidian/plugins/dataview/manifest.json && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 10"
+    }
+  ]
+}

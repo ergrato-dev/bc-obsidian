@@ -24,6 +24,6 @@
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Recursos — web](../4-recursos/webgrafia/README.md) | — |
+| ← [Recursos — web](../4-recursos/webgrafia/README.md) | [Semana 09 — Community plugins y Dataview](../../week-09-community_plugins_y_dataview/README.md) → |
 
 [↑ Semana 08](../README.md)

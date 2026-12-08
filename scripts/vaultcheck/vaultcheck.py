@@ -6,6 +6,7 @@ por nombre de archivo en cualquier carpeta, o por ruta si el enlace la trae.
 
 Uso: python vaultcheck.py <subcomando> VAULT [args]  (lista: --help)
      python vaultcheck.py yaml ARCHIVO...  (un .base como JSON, para jq)
+     python vaultcheck.py blocks VAULT --lang dataview  (consultas, para jq -s)
 Salida: 0 si la condicion se cumple, 1 si no, 2 por uso incorrecto.
 """
 
@@ -29,6 +30,11 @@ MDLINK = re.compile(r"(!?)\[[^\]]*\]\(([^)\s]+)\)")
 TAG = re.compile(r"(?<![\w/#&])#([\w/-]*[^\W\d][\w/-]*)")
 HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.M)
 BLOCK_ID = re.compile(r"\s\^([A-Za-z0-9-]+)\s*$", re.M)
+CODE_BLOCK = re.compile(r"^(```|~~~)[ \t]*([^\s`]*)[^\n]*\n(.*?)^\1", re.M | re.S)
+# Campos inline de Dataview: "clave:: valor" al principio de una linea (o de un
+# elemento de lista) y "[clave:: valor]" o "(clave:: valor)" dentro del texto.
+FIELD_LINE = re.compile(r"^[ \t]*(?:[-*+][ \t]+(?:\[.\][ \t]+)?)?(?:\*\*|__)?([^\s:*_\[\]()][^:*\[\]()\n]*?)(?:\*\*|__)?::", re.M)
+FIELD_BRACKET = re.compile(r"[\[(]([^\s:\[\]()][^:\[\]()\n]*?)::")
 
 
 def norm(s: str) -> str:
@@ -271,6 +277,38 @@ def cmd_yaml(_, a):
     return code
 
 
+def in_folder(v: Vault, n: Path, folder) -> bool:
+    return not folder or v.rel(n).startswith(folder.rstrip("/") + "/")
+
+
+def cmd_blocks(v: Vault, a):
+    # Una linea JSON por bloque de codigo: los checks cuentan consultas
+    # Dataview con jq -s sin reimplementar la busqueda de bloques.
+    for n in v.notes:
+        if not in_folder(v, n, a.folder):
+            continue
+        text = FRONTMATTER.sub("", v.raw(n), count=1)
+        for m in CODE_BLOCK.finditer(text):
+            if a.lang is None or m.group(2) == a.lang:
+                print(json.dumps({"file": v.rel(n), "lang": m.group(2), "code": m.group(3)}, ensure_ascii=False))
+    return 0
+
+
+def cmd_fields(v: Vault, a):
+    # body() ya quita codigo y comentarios: un campo dentro de `...` no cuenta,
+    # igual que en Dataview.
+    found = False
+    for n in v.notes:
+        if not in_folder(v, n, a.folder):
+            continue
+        body = v.body(n)
+        keys = [m.strip() for rx in (FIELD_LINE, FIELD_BRACKET) for m in rx.findall(body)]
+        for k in dict.fromkeys(keys):
+            print(f"{v.rel(n)}\t{k}")
+            found = True
+    return 0 if found else 1
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="vaultcheck", description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -297,6 +335,10 @@ def main(argv=None) -> int:
     s.add_argument("--folder")
     add("frontmatter", cmd_frontmatter, "el frontmatter de toda nota es YAML valido")
     add("tags", cmd_tags, "tags del vault o de una nota").add_argument("--note")
+    s = add("blocks", cmd_blocks, "bloques de codigo como JSON, uno por linea")
+    s.add_argument("--lang")
+    s.add_argument("--folder")
+    add("fields", cmd_fields, "campos inline de Dataview (clave:: valor)").add_argument("--folder")
     s = sub.add_parser("yaml", help="imprime cada archivo YAML (.base) como JSON")
     s.add_argument("files", nargs="+")
     s.set_defaults(fn=cmd_yaml, vault=None)

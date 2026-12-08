@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img">
+<title>Una consulta DQL como un tubo: FROM elige 7 notas de las 12 del vault, WHERE deja 4, SORT las ordena, GROUP BY las reparte en 2 grupos y TABLE dibuja el resultado; cada comando trabaja con lo que deja el anterior</title>
+<rect width="880" height="400" fill="#0d1117"/>
+<text x="40" y="44" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Cada comando trabaja con lo que deja el anterior</text>
+<text x="40" y="74" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#8b949e">Vault de los labs: 12 notas (Home, 7 en domain/, 3 en journal/ y 1 en maps/)</text>
+<rect x="40" y="110" width="140" height="120" rx="8" fill="#161b22" stroke="#a882ff"/>
+<text x="110" y="140" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#a882ff">FROM</text>
+<text x="110" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">"domain"</text>
+<text x="110" y="210" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">7 notas</text><path d="M182 170 H204" stroke="#58a6ff" stroke-width="2"/><path d="M210 170 l-8 -5 v10 z" fill="#58a6ff"/>
+<rect x="210" y="110" width="140" height="120" rx="8" fill="#161b22" stroke="#58a6ff"/>
+<text x="280" y="140" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#58a6ff">WHERE</text>
+<text x="280" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">status != "done"</text>
+<text x="280" y="210" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">5 notas</text><path d="M352 170 H374" stroke="#58a6ff" stroke-width="2"/><path d="M380 170 l-8 -5 v10 z" fill="#58a6ff"/>
+<rect x="380" y="110" width="140" height="120" rx="8" fill="#161b22" stroke="#58a6ff"/>
+<text x="450" y="140" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#58a6ff">SORT</text>
+<text x="450" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">created DESC</text>
+<text x="450" y="210" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">5, de nueva</text><path d="M522 170 H544" stroke="#58a6ff" stroke-width="2"/><path d="M550 170 l-8 -5 v10 z" fill="#58a6ff"/>
+<rect x="550" y="110" width="140" height="120" rx="8" fill="#161b22" stroke="#58a6ff"/>
+<text x="620" y="140" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#58a6ff">GROUP BY</text>
+<text x="620" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">type</text>
+<text x="620" y="210" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">2 grupos</text><path d="M692 170 H714" stroke="#58a6ff" stroke-width="2"/><path d="M720 170 l-8 -5 v10 z" fill="#58a6ff"/>
+<rect x="720" y="110" width="140" height="120" rx="8" fill="#161b22" stroke="#3fb950"/>
+<text x="790" y="140" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#3fb950">TABLE</text>
+<text x="790" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">rows.file.link</text>
+<text x="790" y="210" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">se dibuja</text>
+<rect x="40" y="262" width="800" height="110" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="60" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#f0f6fc">TABLE rows.file.link AS "Notas" FROM "domain"</text>
+<text x="60" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#f0f6fc">WHERE status != "done" SORT created DESC GROUP BY type</text>
+<text x="60" y="348" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#e3b341">TABLE va primero al escribir, pero actúa al final: decide qué columnas se ven del resultado.</text>
+</svg>

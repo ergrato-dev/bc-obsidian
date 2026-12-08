@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img">
+<title>De dónde saca Dataview sus datos: frontmatter, campos inline y campos implícitos file.* alimentan un índice en memoria que leen los bloques dataview y las consultas inline; el resultado solo se dibuja y no cambia las notas</title>
+<rect width="880" height="420" fill="#0d1117"/>
+<text x="40" y="44" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Dataview lee tus notas, las indexa y responde consultas</text>
+<g font-family="Inter, system-ui, -apple-system, sans-serif">
+<rect x="40" y="80" width="250" height="88" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="58" y="108" font-size="15" font-weight="600" fill="#f0f6fc">Frontmatter</text>
+<text x="58" y="134" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">status: draft</text>
+<text x="58" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">created: 2026-11-02</text>
+<rect x="40" y="186" width="250" height="88" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="58" y="214" font-size="15" font-weight="600" fill="#f0f6fc">Campos inline</text>
+<text x="58" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">seeing:: 4</text>
+<text x="58" y="260" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">- [ ] tarea [due:: 2026-12-10]</text>
+<rect x="40" y="292" width="250" height="88" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="58" y="320" font-size="15" font-weight="600" fill="#f0f6fc">Campos implícitos</text>
+<text x="58" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">file.name  file.tags</text>
+<text x="58" y="366" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">file.inlinks  file.tasks</text>
+<rect x="350" y="150" width="180" height="150" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+<text x="440" y="200" text-anchor="middle" font-size="16" font-weight="600" fill="#a882ff">Índice</text>
+<text x="440" y="226" text-anchor="middle" font-size="13" fill="#f0f6fc">una página</text>
+<text x="440" y="246" text-anchor="middle" font-size="13" fill="#f0f6fc">por nota, en memoria</text>
+<text x="440" y="272" text-anchor="middle" font-size="12" fill="#8b949e">se actualiza al guardar</text>
+<rect x="590" y="110" width="250" height="100" rx="8" fill="#161b22" stroke="#58a6ff"/>
+<text x="608" y="138" font-size="15" font-weight="600" fill="#58a6ff">Bloque dataview</text>
+<text x="608" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">TABLE status</text>
+<text x="608" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">FROM "domain"</text>
+<rect x="590" y="240" width="250" height="80" rx="8" fill="#161b22" stroke="#58a6ff"/>
+<text x="608" y="268" font-size="15" font-weight="600" fill="#58a6ff">Consulta inline</text>
+<text x="608" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">`= this.file.name`</text>
+<text x="590" y="356" font-size="13" fill="#e3b341">Resultado: solo se dibuja. No escribe</text>
+<text x="590" y="376" font-size="13" fill="#e3b341">en las notas ni crea enlaces reales.</text>
+</g>
+<g stroke="#58a6ff" stroke-width="2" fill="none">
+<path d="M290 124 L350 190"/><path d="M290 230 H350"/><path d="M290 336 L350 270"/>
+<path d="M530 200 L590 160"/><path d="M530 250 L590 280"/>
+</g>
+<g fill="#58a6ff"><path d="M350 230 l-9 -5 v10 z"/><path d="M590 160 l-10 1 l5 8 z"/><path d="M590 280 l-10 -2 l4 9 z"/></g>
+</svg>

@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+#
+# instalar-plugin.sh — instala un community plugin en un vault con la version
+# fijada en docs/stack-versions.md y comprueba su SHA-256.
+#
+# Uso: ./scripts/instalar-plugin.sh PLUGIN VAULT
+#      ./scripts/instalar-plugin.sh dataview bootcamp/week-09-community_plugins_y_dataview/3-proyecto/starter
+#
+# Por que no el boton Install de Obsidian: instala siempre la ultima version,
+# sin elegirla ni comprobarla. Un plugin es codigo con acceso a todo tu disco;
+# aqui se descarga una version concreta y, si un archivo no coincide con su
+# hash, no se copia nada al vault.
+#
+# Deja los archivos en VAULT/.obsidian/plugins/PLUGIN/ y anade PLUGIN a
+# VAULT/.obsidian/community-plugins.json (la lista de plugins activados).
+
+set -euo pipefail
+
+if [[ $# -ne 2 ]]; then
+  echo "uso: $0 PLUGIN VAULT" >&2
+  exit 2
+fi
+plugin="$1"
+vault="$2"
+
+# repo, version y hash de cada archivo de la release. Para fijar otra version:
+# docs/stack-versions.md, "Comprobar la fecha de una version".
+case "$plugin" in
+  dataview)
+    repo=blacksmithgu/obsidian-dataview
+    version=0.5.68
+    hashes="794e9eaede73920bb8d54b0eda4f5de2182d698cc638774500f24f14bcd4da0b  main.js
+9235db47112da81b85591c79ecb9ae2574e5e72207056e976472f90616286185  manifest.json
+3306dd9032e00f989ba7233a37fd255bc4d3f4340cee661762e952f3f6aa1de9  styles.css"
+    ;;
+  *)
+    echo "plugin desconocido: $plugin (disponibles: dataview)" >&2
+    exit 2
+    ;;
+esac
+
+if [[ ! -d "$vault/.obsidian" ]]; then
+  echo "no es un vault (falta $vault/.obsidian)" >&2
+  exit 1
+fi
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+echo "Descargando $plugin $version de github.com/$repo"
+for f in $(cut -d' ' -f3 <<<"$hashes"); do
+  curl -fsSL -o "$tmp/$f" "https://github.com/$repo/releases/download/$version/$f"
+done
+(cd "$tmp" && sha256sum -c <<<"$hashes")
+
+dest="$vault/.obsidian/plugins/$plugin"
+mkdir -p "$dest"
+cp "$tmp"/* "$dest/"
+
+# Sin este paso el plugin queda instalado pero apagado.
+list="$vault/.obsidian/community-plugins.json"
+[[ -f "$list" ]] || echo '[]' >"$list"
+jq --arg p "$plugin" '. + [$p] | unique' "$list" >"$tmp/list.json"
+mv "$tmp/list.json" "$list"
+
+echo "Instalado en $dest"

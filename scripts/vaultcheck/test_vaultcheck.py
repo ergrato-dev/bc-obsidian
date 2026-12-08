@@ -60,5 +60,15 @@ class VaultcheckTest(unittest.TestCase):
         self.assertEqual(run("yaml", str(base))[0], 1)
 
 
+    def test_dataview(self):
+        Path(self.v, "Panel.md").write_text(
+            "Rating:: 9\n- [ ] tarea [due:: 2026-12-01]\nVer `[x:: 1]` y http://a.b\n"
+            "```dataview\nLIST FROM \"sub\"\n```\n```js\nx\n```\n", encoding="utf-8")
+        code, out = run("blocks", self.v, "--lang", "dataview")
+        self.assertEqual((code, out), (0, '{"file": "Panel.md", "lang": "dataview", "code": "LIST FROM \\"sub\\"\\n"}'))
+        self.assertEqual(run("fields", self.v), (0, "Panel.md\tRating\nPanel.md\tdue"))
+        self.assertEqual(run("fields", self.v, "--folder", "sub")[0], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -69,6 +69,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 07 — Canvas y JSON Canvas](../week-07-canvas_y_json_canvas/README.md) | **Semana 08 — Bases** | Semana 09 — Community plugins y Dataview |
+| [← Semana 07 — Canvas y JSON Canvas](../week-07-canvas_y_json_canvas/README.md) | **Semana 08 — Bases** | [Semana 09 — Community plugins y Dataview →](../week-09-community_plugins_y_dataview/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)
