@@ -30,5 +30,18 @@ services:
     volumes:
       - couchdb-data:/opt/couchdb/data
 
+  # Vista previa del sitio de la semana 14. Arranca con el perfil "site":
+  #   docker compose --profile site run --rm --service-ports site RUTA_DEL_SITIO
+  # Solo escucha en 127.0.0.1: tu equipo lo ve, la red no.
+  site:
+    profiles: ["site"]
+    image: bc-obsidian-lab:1
+    working_dir: /bc-obsidian
+    entrypoint: ["./scripts/quartz.sh", "serve"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - .:/bc-obsidian
+
 volumes:
   couchdb-data:

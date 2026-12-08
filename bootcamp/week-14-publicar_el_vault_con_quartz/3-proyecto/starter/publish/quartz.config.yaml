@@ -1,0 +1,5 @@
+# TODO (paso 2): configuración de Quartz 5.3.1 de tu sitio.
+# Cambia solo lo que difiere de la configuración por defecto de Quartz.
+extends: default
+configuration:
+  pageTitle: TODO

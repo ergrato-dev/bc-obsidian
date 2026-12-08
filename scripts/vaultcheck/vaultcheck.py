@@ -18,6 +18,7 @@ import re
 import sys
 import unicodedata
 from datetime import date
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -484,6 +485,66 @@ def cmd_cssclasses(v: Vault, a):
     return 0 if found else 1
 
 
+class Refs(HTMLParser):
+    """Enlaces e ids de una pagina HTML del sitio."""
+
+    def __init__(self):
+        super().__init__()
+        self.refs, self.ids = [], set()
+
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)
+        if d.get("id"):
+            self.ids.add(d["id"])
+        for key in ("href", "src"):
+            if tag in ("a", "img", "link", "script", "source") and d.get(key):
+                self.refs.append(d[key])
+
+
+def cmd_site_links(_, a):
+    site = Path(a.site).resolve()
+    if not site.is_dir():
+        sys.exit(f"no existe el sitio: {a.site}")
+    pages = {}
+    for f in site.rglob("*.html"):
+        # 404.html usa rutas absolutas con el baseUrl porque el servidor puede mostrarla en cualquier URL.
+        if f.relative_to(site).as_posix() == "404.html":
+            continue
+        r = Refs()
+        r.feed(f.read_text(encoding="utf-8"))
+        pages[f] = r
+    bad = {}  # destino que falta -> páginas que lo enlazan
+    for f, r in pages.items():
+        for ref in r.refs:
+            if re.match(r"^([a-z][a-z0-9+.-]*:|//)", ref, re.I):
+                continue  # https:, mailto:, data:... lo externo no se comprueba
+            path, _, frag = unquote(ref).partition("#")
+            path = path.partition("?")[0]
+            base = f.parent if not path.startswith("/") else site
+            target = (base / path.lstrip("/")).resolve() if path else f
+            candidates = [target] if path == "" else [target, target.with_name(target.name + ".html"), target / "index.html"]
+            hit = next((c for c in candidates if c.is_file()), None)
+            page = f.relative_to(site).as_posix()
+            if hit is None:
+                # Destino normalizado: 30 páginas con el mismo enlace roto son un solo problema.
+                dest = target.relative_to(site).as_posix() if target.is_relative_to(site) else path
+                bad.setdefault(dest if dest != "." else "index.html (la raíz no tiene página)", []).append(page)
+            elif a.strict and frag and hit.suffix == ".html":
+                ids = pages[hit].ids if hit in pages else set()
+                if frag not in ids:
+                    bad.setdefault(f"{hit.relative_to(site).as_posix()}#{frag}", []).append(page)
+    for dest, who in sorted(bad.items()):
+        print(f"{dest}  <- {len(set(who))} página(s), p. ej. {sorted(who)[0]}")
+    return 1 if bad else 0
+
+
+def cmd_publish_state(v: Vault, a):
+    for n in v.notes:
+        fm, _ = v.frontmatter(n)
+        print(f"{v.rel(n)}\t{'true' if (fm or {}).get('publish') is True else 'false'}")
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="vaultcheck", description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -524,6 +585,12 @@ def main(argv=None) -> int:
     s = sub.add_parser("yaml", help="imprime cada archivo YAML (.base) como JSON")
     s.add_argument("files", nargs="+")
     s.set_defaults(fn=cmd_yaml, vault=None)
+
+    s = sub.add_parser("site-links", help="enlaces internos rotos en un sitio HTML generado (Quartz)")
+    s.add_argument("site")
+    s.add_argument("--strict", action="store_true", help="exige tambien que exista el #fragmento")
+    s.set_defaults(fn=cmd_site_links, vault=None)
+    add("publish-state", cmd_publish_state, "nota<TAB>true|false: tiene publish: true en su frontmatter")
 
     a = p.parse_args(argv)
     return a.fn(Vault(a.vault) if a.vault else None, a)

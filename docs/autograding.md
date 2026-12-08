@@ -58,9 +58,11 @@ Función disponible en todo `cmd` y comando del laboratorio (`docker compose run
 | `fields VAULT [--folder F]` | hay al menos un campo inline | `nota<TAB>clave` por cada campo inline de Dataview (`clave:: valor`) |
 | `css ARCHIVO...` | todos son CSS sin errores de sintaxis (llaves, comillas, `;` entre declaraciones, comentarios) | cada archivo como JSON en una línea: `errors`, `rules` (selector y props), `declares` y `uses` (variables `--x`), `classes` e `imports`; para `jq` |
 | `cssclasses VAULT` | alguna nota usa la property `cssclasses` | `nota<TAB>clase` por cada clase |
+| `site-links SITIO [--strict]` | ningún enlace interno roto en un sitio HTML generado (`404.html` se omite; `--strict`: también los `#fragmentos`) | cada destino que falta y cuántas páginas lo enlazan (semana 14) |
+| `publish-state VAULT` | siempre | `nota<TAB>true` o `false`: si tiene `publish: true` (semana 14) |
 | `tasks VAULT [--filter F] [--folder D]` | siempre | un JSON por línea por cada casilla `- [ ]` fuera de bloques de código (`file`, `line`, `status`, `text` y los campos de Tasks que reconoce al final de la línea: `due`, `scheduled`, `start`, `created`, `done`, `cancelled`, `recurrence`, `priority`; `invalid` lista las fechas imposibles). Con `--filter`, solo las que contienen el filtro global |
 
-Para los JSON de `.obsidian/` y los `.canvas` se usa `jq` directamente; los `.base` pasan antes por `vaultcheck yaml`.
+Desde la semana 14, `scripts/quartz.sh cached VAULT` compila el vault con Quartz una sola vez por contenido (guarda el sitio en `trabajo/sitio-check/`) e imprime la carpeta: los checks lo usan con `d=$({raiz}/scripts/quartz.sh cached {proyecto})`. Para los JSON de `.obsidian/` y los `.canvas` se usa `jq` directamente; los `.base` pasan antes por `vaultcheck yaml`.
 
 ## Reglas para escribir checks
 

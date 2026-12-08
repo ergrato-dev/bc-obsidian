@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img">
+<title>Flujo de publicación: git push a main dispara GitHub Actions, que compila el vault con Quartz y pnpm y despliega la carpeta del sitio en GitHub Pages</title>
+<rect width="900" height="300" fill="#0d1117"/>
+<text x="40" y="40" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc" text-anchor="start">Cada push a main publica el sitio</text>
+<rect x="30" y="90" width="150" height="120" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+<text x="105" y="125" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#a882ff" text-anchor="middle">Tu vault</text>
+<text x="105" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#f78166" text-anchor="middle">git push</text>
+<text x="105" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">rama main</text>
+<line x1="180" y1="150" x2="227" y2="150" stroke="#58a6ff" stroke-width="2.5"/><path d="M 225 144 L 235 150 L 225 156 Z" fill="#58a6ff"/>
+<rect x="235" y="90" width="210" height="120" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+<text x="340" y="120" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#58a6ff" text-anchor="middle">Job build</text>
+<text x="340" y="146" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e" text-anchor="middle">Quartz 5.3.1 por commit</text>
+<text x="340" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">pnpm install</text>
+<text x="340" y="186" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e" text-anchor="middle">--frozen-lockfile</text>
+<line x1="445" y1="150" x2="492" y2="150" stroke="#58a6ff" stroke-width="2.5"/><path d="M 490 144 L 500 150 L 490 156 Z" fill="#58a6ff"/>
+<rect x="500" y="90" width="150" height="120" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="2"/>
+<text x="575" y="125" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#e3b341" text-anchor="middle">Artefacto</text>
+<text x="575" y="152" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e" text-anchor="middle">carpeta del sitio</text>
+<text x="575" y="172" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e" text-anchor="middle">HTML + assets</text>
+<line x1="650" y1="150" x2="697" y2="150" stroke="#58a6ff" stroke-width="2.5"/><path d="M 695 144 L 705 150 L 695 156 Z" fill="#58a6ff"/>
+<rect x="705" y="90" width="165" height="120" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+<text x="787" y="125" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#3fb950" text-anchor="middle">Job deploy</text>
+<text x="787" y="152" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e" text-anchor="middle">GitHub Pages</text>
+<text x="787" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e" text-anchor="middle">github.io/repo</text>
+<text x="40" y="260" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#8b949e" text-anchor="start">baseUrl de la configuración debe coincidir con esa dirección: de él salen el sitemap y el RSS.</text>
+</svg>

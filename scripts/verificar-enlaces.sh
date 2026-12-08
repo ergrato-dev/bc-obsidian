@@ -75,7 +75,7 @@ while IFS= read -r f; do
   done < <(printf '%s\n' "$content" | grep -oE '\]\([^)]+\)' | sed -E 's/^\]\(//;s/\)$//')
 # .claude/ y .github/ contienen plantillas con rutas de ejemplo que no resuelven
 # por diseno; PLANTILLA-SEMANA.md tambien.
-done < <(find . -iname "*.md" -not -path "./.git/*" -not -path "*/node_modules/*" \
+done < <(find . -iname "*.md" -not -path "./.git/*" -not -path "./trabajo/*" -not -path "*/node_modules/*" \
            -not -path "./.claude/*" -not -path "./.github/*" \
            -not -name "PLANTILLA-SEMANA.md")
 

@@ -1,0 +1,7 @@
+# Quartz 5.3.1 con pnpm. Dos dependencias traen scripts de instalación
+# (esbuild: comprueba su binario; @parcel/watcher: compila solo si falta el
+# binario precompilado). Ninguno hace falta: se declaran ignorados a propósito
+# para que pnpm no termine con ERR_PNPM_IGNORED_BUILDS.
+allowBuilds:
+  esbuild: false
+  "@parcel/watcher": false

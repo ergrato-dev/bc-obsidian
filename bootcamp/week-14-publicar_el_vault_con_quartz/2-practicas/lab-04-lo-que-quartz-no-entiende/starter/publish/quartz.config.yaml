@@ -1,0 +1,25 @@
+extends: default
+configuration:
+  pageTitle: Astronomía observacional
+  pageTitleSuffix: " · observar el cielo"
+  locale: es-ES
+  baseUrl: usuario.github.io/astronomia
+  analytics: null
+  slugs:
+    stripDiacritics: true
+  fonts:
+    fontOrigin: selfHosted
+  theme:
+    cdnCaching: false
+  publishAssets: referenced
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - publish
+    - journal
+    - inbox
+    - scripts
+plugins:
+  - source: "@quartz-community/explicit-publish"
+    enabled: true

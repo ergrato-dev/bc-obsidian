@@ -13,6 +13,12 @@ __pycache__/
 **/3-proyecto/remote.git/
 **/.obsidian/plugins/obsidian-livesync/data.json
 
+# Semana 14: Quartz instalado (trabajo/quartz), sitios generados y copias de trabajo
+/trabajo/
+.pnpm-store/
+**/2-practicas/*/sitio/
+**/3-proyecto/sitio/
+
 # Papelera local de Obsidian
 .trash/
 

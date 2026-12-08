@@ -115,6 +115,21 @@ class VaultcheckTest(unittest.TestCase):
         code, out = run("cssclasses", self.v)
         self.assertEqual((code, sorted(out.splitlines())), (0, ["A.md\tdos", "A.md\tuno", "B.md\ttres"]))
 
+    def test_site_links_and_publish_state(self):
+        site = Path(self.v, "site")
+        Path(site, "d").mkdir(parents=True)
+        Path(site, "index.html").write_text('<a href="./d/x">ok</a><a href="https://e.com/x">fuera</a><a href="./falta">mal</a><h2 id="t">', encoding="utf-8")
+        Path(site, "d", "x.html").write_text('<a href="../index#t">ok</a><a href="../index#nada">mal</a><img src="../a%20b.png">', encoding="utf-8")
+        Path(site, "a b.png").write_text("", encoding="utf-8")
+        code, out = run("site-links", str(site))
+        self.assertEqual((code, out), (1, "falta  <- 1 página(s), p. ej. index.html"))
+        code, out = run("site-links", str(site), "--strict")
+        self.assertEqual(out.splitlines(), ["falta  <- 1 página(s), p. ej. index.html", "index.html#nada  <- 1 página(s), p. ej. d/x.html"])
+        Path(self.v, "P.md").write_text("---\npublish: true\n---\n", encoding="utf-8")
+        code, out = run("publish-state", self.v)
+        self.assertIn("P.md\ttrue", out.splitlines())
+        self.assertIn("Home.md\tfalse", out.splitlines())
+
 
 if __name__ == "__main__":
     unittest.main()

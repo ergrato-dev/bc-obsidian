@@ -1,0 +1,54 @@
+{
+  "nodes": [
+    {
+      "id": "a",
+      "type": "file",
+      "file": "domain/Júpiter.md",
+      "x": 0,
+      "y": 0,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "b",
+      "type": "file",
+      "file": "domain/Telescopio refractor.md",
+      "x": -500,
+      "y": 0,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "c",
+      "type": "file",
+      "file": "domain/Pléyades.md",
+      "x": 0,
+      "y": 300,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "d",
+      "type": "file",
+      "file": "domain/Binoculares 10x50.md",
+      "x": -500,
+      "y": 300,
+      "width": 300,
+      "height": 160
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "b",
+      "toNode": "a",
+      "label": "muestra las bandas"
+    },
+    {
+      "id": "e2",
+      "fromNode": "d",
+      "toNode": "c",
+      "label": "muestra decenas de estrellas"
+    }
+  ]
+}

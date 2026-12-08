@@ -51,6 +51,8 @@ knowledge-vault/
 ├── scripts/              # funciones JavaScript de Templater (semana 10)
 ├── views/                # vistas reutilizables de DataviewJS (semana 10)
 ├── attachments/          # imágenes y PDF
+├── publish/              # configuración y lockfile de Quartz (semana 14)
+├── .github/workflows/    # flujo de publicación en GitHub Pages (semana 14)
 └── vault-companion/      # plugin propio (semanas 16-19)
 ```
 

@@ -10,7 +10,7 @@ Instrucciones de proyecto para Claude Code. Este archivo se carga automáticamen
 - **Tipo:** Bootcamp técnico orientado a la práctica
 - **Duración:** 20 semanas × 14 horas = 280 horas (Zero to Advanced: de abrir Obsidian por primera vez a publicar un plugin propio)
 - **Herramienta central:** Obsidian **≥ 1.15.0** en el equipo del estudiante. Interfaz de Obsidian **en inglés** (los nombres de menús y ajustes se citan tal cual)
-- **Laboratorio:** Docker `ubuntu:24.04` (`compose.yaml` + `lab/Dockerfile`) con jq, git, uv y `vaultcheck`; ahí corre el autograding
+- **Laboratorio:** Docker `ubuntu:24.04` (`compose.yaml` + `lab/Dockerfile`) con jq, git, uv, Node, pnpm y `vaultcheck`; ahí corre el autograding (y Quartz 5.3.1 desde la semana 14, con `scripts/quartz.sh`)
 - **Repositorio de referencia de estructura:** ergrato-dev/bc-tmux
 
 ## Audiencia objetivo

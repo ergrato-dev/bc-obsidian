@@ -17,9 +17,17 @@ Versiones fijadas para todo el bootcamp. Cada una tiene **7 días o más** desde
 | Tasks (community plugin, id `obsidian-tasks-plugin`) | **8.6.0** (2026-10-16) | Vault, desde la semana 11 | La última es 8.7.0. Mismo script e igual comprobación de hashes |
 | QuickAdd (community plugin, id `quickadd`) | **2.33.3** (2026-11-17) | Vault, desde la semana 11 | La última es 2.34.1. Mismo script e igual comprobación de hashes |
 | Self-hosted LiveSync (community plugin, id `obsidian-livesync`) | **1.0.50** (2026-11-12) | Vault, desde la semana 13 | La última es 1.0.54. Mismo script e igual comprobación de hashes |
+| Node.js | **24.22.3** (2026-11-10, LTS Krypton) | Laboratorio (semana 14), flujo de GitHub Actions | La última de la rama 24 es 24.23.0. La imagen comprueba el SHA-256 del tarball (x64 y arm64). Quartz pide 22.22 o superior |
+| pnpm | **11.28.12** (2026-11-13) | Laboratorio (semana 14), flujo de GitHub Actions | La última es 12.28.0. Binario de la release de GitHub con SHA-256 comprobado. `minimumReleaseAge: 10080` en `~/.config/pnpm/config.yaml` del laboratorio |
+| Quartz | **5.3.1** (2026-11-27, commit `5a740b3ae06569c5d67a911fcd58cb1353db8110`) | `scripts/quartz.sh`, semana 14 | La última es 5.5.0. El script comprueba el commit; las dependencias salen de `lab/quartz/pnpm-lock.yaml` (con `pnpm-workspace.yaml`) y se instalan con `--frozen-lockfile` |
+| actions/checkout | **v6.1.0** (2026-07-20) | `.github/workflows/publish.yml`, semana 14 | La última es v7.0.1 |
+| actions/setup-node | **v7.1.0** (2026-10-08) | Ídem | La última es v7.2.0 |
+| pnpm/action-setup | **v6.1.0** (2026-09-05) | Ídem | La última es v6.1.1 |
+| actions/upload-pages-artifact | **v4.0.0** (2025-08-14) | Ídem | La última es v5.0.0 |
+| actions/deploy-pages | **v5.0.0** (2026-03-25) | Ídem | La última es v5.0.1 |
 | CouchDB | **3.5.2** (imagen `couchdb:3.5.2`, 2026-10-06) | Laboratorio, servicio `couchdb` (perfil `sync`), semana 13 | La última es 3.5.3. Se construye desde `lab/couchdb/Dockerfile`, que añade `livesync.ini` |
 
-Herramientas que entran en semanas posteriores (se fijan al escribir esas semanas, con la misma regla): Node.js y **pnpm** (nunca npm) para Quartz y el desarrollo de plugins; **PostgreSQL** (nunca MySQL) y FastAPI con uv para la integración de la semana 15.
+Herramientas que entran en semanas posteriores (se fijan al escribir esas semanas, con la misma regla): **PostgreSQL** (nunca MySQL) y FastAPI con uv para la integración de la semana 15, y las dependencias de TypeScript del plugin desde la semana 16 (con pnpm, nunca npm).
 
 ## Hashes de los community plugins
 
@@ -43,7 +51,11 @@ Herramientas que entran en semanas posteriores (se fijan al escribir esas semana
 | obsidian-livesync 1.0.50 | `manifest.json` | `00010e7ccf600208b0089b565c4808abc718a99895b3172c2058d22af447ac2e` |
 | obsidian-livesync 1.0.50 | `styles.css` | `b6af9d214c08f00583eb3fe35a291bed19a88c9ce4ef9e778c2df0afb3f3ab7d` |
 
-Para fijar otra versión: descarga sus tres archivos, calcula los hashes con `sha256sum` y actualiza esta tabla y el script a la vez.
+## Quartz: lockfile y commit
+
+Quartz no se instala por hashes de archivos sino por **commit** y **lockfile**: `scripts/quartz.sh` y el flujo de GitHub Actions comprueban que la etiqueta `v5.3.1` apunta al commit de la tabla de arriba y copian `lab/quartz/pnpm-lock.yaml` y `pnpm-workspace.yaml` antes de `pnpm install --frozen-lockfile`. Para cambiar de versión: comprueba su fecha, genera el lockfile con `pnpm install` (con `minimumReleaseAge` activo), copia el resultado a `lab/quartz/` y actualiza `quartz.sh`, el flujo del proyecto y esta tabla a la vez.
+
+Para fijar otra versión de un community plugin: descarga sus tres archivos, calcula los hashes con `sha256sum` y actualiza esta tabla y el script a la vez.
 
 ## Comprobar la fecha de una versión
 

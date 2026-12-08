@@ -1,0 +1,195 @@
+{
+  "semana": "14",
+  "titulo": "Publicar el vault con Quartz",
+  "checks": [
+    {
+      "id": "home-publica",
+      "descripcion": "Home.md se publica como portada del sitio (permalink: index) y no tiene marcadores TODO",
+      "cmd": "grep -q \"^permalink: index\" {proyecto}/Home.md && ! grep -q TODO {proyecto}/Home.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "domain-notas",
+      "descripcion": "domain/ tiene al menos 21 notas con type, status y created",
+      "cmd": "test $(vaultcheck notes {proyecto} --folder domain) -ge 21 && vaultcheck require-props {proyecto} --folder domain --keys type,status,created",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "sin-enlaces-rotos-vault",
+      "descripcion": "Ningún enlace interno roto en el vault, tampoco a encabezados ni bloques",
+      "cmd": "test $(vaultcheck notes {proyecto}) -ge 21 && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "config-valida",
+      "descripcion": "publish/quartz.config.yaml es YAML válido y ya no tiene marcadores TODO",
+      "cmd": "vaultcheck yaml {proyecto}/publish/quartz.config.yaml >/dev/null && ! grep -q TODO {proyecto}/publish/quartz.config.yaml",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "titulo-e-idioma",
+      "descripcion": "El sitio tiene título propio y locale en español",
+      "cmd": "vaultcheck yaml {proyecto}/publish/quartz.config.yaml | jq -e '.configuration | (.pageTitle | type == \"string\" and length > 0 and . != \"Quartz 5\") and (.locale | type == \"string\" and test(\"^es\"))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "base-url",
+      "descripcion": "baseUrl es un dominio (con ruta si hace falta), sin https:// y distinto del de Quartz",
+      "cmd": "vaultcheck yaml {proyecto}/publish/quartz.config.yaml | jq -e '.configuration.baseUrl | type == \"string\" and test(\"^[a-z0-9-]+(\\\\.[a-z0-9-]+)+(/[a-z0-9._-]+)*$\") and . != \"quartz.jzhao.xyz\"'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "sin-analiticas",
+      "descripcion": "analytics está desactivado explícitamente (null)",
+      "cmd": "vaultcheck yaml {proyecto}/publish/quartz.config.yaml | jq -e '.configuration | has(\"analytics\") and .analytics == null'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "fuentes-propias",
+      "descripcion": "Las fuentes no se piden a Google en cada visita (selfHosted o local, y sin CDN de Google)",
+      "cmd": "vaultcheck yaml {proyecto}/publish/quartz.config.yaml | jq -e '.configuration | (.fonts.fontOrigin | IN(\"selfHosted\", \"local\")) and .theme.cdnCaching == false'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "publicacion-explicita",
+      "descripcion": "El plugin explicit-publish está activado: solo sale lo que lleva publish: true",
+      "cmd": "vaultcheck yaml {proyecto}/publish/quartz.config.yaml | jq -e '[.plugins[]? | select(.source == \"@quartz-community/explicit-publish\" and .enabled == true)] | length == 1'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "assets-referenciados",
+      "descripcion": "publishAssets es referenced: solo salen las imágenes que usa una nota publicada",
+      "cmd": "vaultcheck yaml {proyecto}/publish/quartz.config.yaml | jq -e '.configuration.publishAssets == \"referenced\"'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "carpetas-privadas",
+      "descripcion": "ignorePatterns deja fuera journal, inbox, templates, .obsidian y publish",
+      "cmd": "vaultcheck yaml {proyecto}/publish/quartz.config.yaml | jq -e '.configuration.ignorePatterns | type == \"array\" and (index(\"journal\") and index(\"inbox\") and index(\"templates\") and index(\".obsidian\") and index(\"publish\"))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "sitio-compila",
+      "descripcion": "El vault compila con Quartz y el sitio tiene portada en la raíz (index.html)",
+      "cmd": "d=$({raiz}/scripts/quartz.sh cached {proyecto}) && test -f \"$d/index.html\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "sin-fugas-de-notas",
+      "descripcion": "Ninguna nota sin publish: true aparece en el sitio",
+      "cmd": "d=$({raiz}/scripts/quartz.sh cached {proyecto}) && jq -r '.[].filePath' \"$d/static/contentIndex.json\" | sort -u > /tmp/sitio-notas.$$ && vaultcheck publish-state {proyecto} | awk -F'\\t' '$2 == \"false\" { print $1 }' | sort -u | comm -12 - /tmp/sitio-notas.$$ | tee /tmp/fugas.$$ | grep -q . ; r=$?; rm -f /tmp/sitio-notas.$$ /tmp/fugas.$$; test $r -ne 0",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "sin-fugas-de-carpetas",
+      "descripcion": "El sitio no tiene journal, inbox, templates, scripts, views ni .obsidian",
+      "cmd": "d=$({raiz}/scripts/quartz.sh cached {proyecto}) && for c in journal inbox templates scripts views publish .obsidian; do test ! -e \"$d/$c\" || exit 1; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "paginas-del-dominio",
+      "descripcion": "El sitio publica al menos 15 notas de domain/",
+      "cmd": "d=$({raiz}/scripts/quartz.sh cached {proyecto}) && jq -e '[.[] | select(.filePath | startswith(\"domain/\"))] | length >= 15' \"$d/static/contentIndex.json\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "sin-credenciales",
+      "descripcion": "Ninguna página ni archivo del sitio contiene un token ni una clave privada",
+      "cmd": "d=$({raiz}/scripts/quartz.sh cached {proyecto}) && test -f \"$d/index.html\" && ! grep -rEqI 'ghp_[A-Za-z0-9]{20}|github_pat_|-----BEGIN [A-Z ]*PRIVATE KEY' \"$d\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "sin-dataview-en-el-sitio",
+      "descripcion": "Ninguna página publicada muestra consultas dataview, dataviewjs o tasks sin ejecutar",
+      "cmd": "d=$({raiz}/scripts/quartz.sh cached {proyecto}) && test -f \"$d/index.html\" && ! grep -rqE 'data-language=\"(dataview|dataviewjs|tasks)\"' \"$d\" --include=*.html",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "sin-enlaces-rotos-sitio",
+      "descripcion": "El sitio no tiene enlaces rotos ni enlaces a notas no publicadas",
+      "cmd": "d=$({raiz}/scripts/quartz.sh cached {proyecto}) && vaultcheck site-links \"$d\" && ! grep -rqE 'class=\"[^\"]*internal[^\"]*broken' \"$d\" --include=*.html",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "sin-fuentes-de-google",
+      "descripcion": "Las páginas no cargan nada de Google Fonts",
+      "cmd": "d=$({raiz}/scripts/quartz.sh cached {proyecto}) && ! grep -rqE 'fonts\\.googleapis\\.com/css|fonts\\.gstatic\\.com' \"$d\" --include=*.html --include=*.css",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "sitemap-con-base-url",
+      "descripcion": "sitemap.xml usa el baseUrl de tu configuración",
+      "cmd": "d=$({raiz}/scripts/quartz.sh cached {proyecto}) && b=$(vaultcheck yaml {proyecto}/publish/quartz.config.yaml | jq -r '.configuration.baseUrl') && grep -q \"<loc>https://$b\" \"$d/sitemap.xml\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "flujo-pages",
+      "descripcion": "Hay un flujo de GitHub Actions que sube el sitio y lo despliega en Pages con permisos mínimos",
+      "cmd": "vaultcheck yaml {proyecto}/.github/workflows/publish.yml | jq -e '.permissions.pages == \"write\" and .permissions[\"id-token\"] == \"write\" and .permissions.contents == \"read\" and ([.jobs[].steps[]?.uses // empty] | (any(startswith(\"actions/upload-pages-artifact@\")) and any(startswith(\"actions/deploy-pages@\"))))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "flujo-versiones-fijas",
+      "descripcion": "Cada action, Node, pnpm y Quartz están fijados a una versión exacta, sin latest ni ramas",
+      "cmd": "vaultcheck yaml {proyecto}/.github/workflows/publish.yml | jq -e '[.jobs[].steps[]?.uses // empty] | all(test(\"@v[0-9]+\\\\.[0-9]+\\\\.[0-9]+$\"))' && grep -q '24.22.3' {proyecto}/.github/workflows/publish.yml && grep -q '11.28.12' {proyecto}/.github/workflows/publish.yml && grep -q 'branch v5.3.1' {proyecto}/.github/workflows/publish.yml && grep -q 5a740b3ae06569c5d67a911fcd58cb1353db8110 {proyecto}/.github/workflows/publish.yml && ! grep -qiE 'latest|@main|@master' {proyecto}/.github/workflows/publish.yml",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "flujo-pnpm",
+      "descripcion": "El flujo instala con pnpm y el lockfile, nunca con npm",
+      "cmd": "grep -q 'pnpm install --frozen-lockfile' {proyecto}/.github/workflows/publish.yml && ! grep -qE '(^|[^a-z])(npm|npx) ' {proyecto}/.github/workflows/publish.yml",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "lockfile-fijado",
+      "descripcion": "publish/ trae el pnpm-lock.yaml y el pnpm-workspace.yaml de Quartz 5.3.1 sin cambios",
+      "cmd": "cmp -s {proyecto}/publish/pnpm-lock.yaml {raiz}/lab/quartz/pnpm-lock.yaml && cmp -s {proyecto}/publish/pnpm-workspace.yaml {raiz}/lab/quartz/pnpm-workspace.yaml",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "publicacion-en-git",
+      "descripcion": "La configuración, el lockfile y el flujo están en git",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && git -C {proyecto} ls-files --error-unmatch publish/quartz.config.yaml publish/pnpm-lock.yaml publish/pnpm-workspace.yaml .github/workflows/publish.yml >/dev/null",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "arbol-limpio",
+      "descripcion": "No quedan cambios sin commit",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test -z \"$(git -C {proyecto} status --porcelain)\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "historial",
+      "descripcion": "Todos los commits tienen mensaje tipo feat:, fix:, docs:, chore: o refactor: (un Revert de git también vale)",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test $(git -C {proyecto} rev-list --count HEAD) -ge 6 && test -z \"$(git -C {proyecto} log --no-merges --format=%s | grep -vE '^((feat|fix|docs|chore|refactor)(\\\\([a-z0-9-]+\\\\))?: .+|Revert \\\".+\\\")$')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    }
+  ]
+}
