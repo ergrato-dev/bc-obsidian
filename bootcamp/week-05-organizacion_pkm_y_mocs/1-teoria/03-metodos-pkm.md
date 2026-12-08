@@ -15,21 +15,12 @@ El riesgo: dividir de más. Una nota de dos líneas que no se entiende sola no e
 
 ## PARA: organizar por accionabilidad
 
-Método de Tiago Forte. Cuatro carpetas según **para qué** usas la información:
-
-| Carpeta | Contiene | Ejemplo |
-|---|---|---|
-| **Projects** | Trabajo con objetivo y fecha | "Preparar la noche de Perseidas" |
-| **Areas** | Responsabilidades sin fecha de fin | "Mantenimiento del telescopio" |
-| **Resources** | Temas de interés | Notas sobre planetas |
-| **Archive** | Lo inactivo de las otras tres | Proyectos terminados |
-
-Funciona bien para **trabajo** con entregas. Para un vault de conocimiento de un dominio, casi todo cae en Resources y la estructura no ayuda.
+Método de Tiago Forte: cuatro carpetas (Projects, Areas, Resources, Archive) según **cuándo vas a usar** la información, no según su tema. Funciona bien para trabajo con entregas; en un vault de un solo dominio, casi todo cae en Resources. Lo ves a fondo, junto con su ciclo CODE, en la [teoría 04](04-second-brain-code-y-para.md).
 
 ## Ideas de otros métodos
 
 - **MOCs** (de *Linking Your Thinking*, de Nick Milo): teoría 02.
-- **Inbox** (de *Getting Things Done*, de David Allen): capturar rápido en un solo sitio y procesar después (teoría 04).
+- **Inbox** (de *Getting Things Done*, de David Allen): capturar rápido en un solo sitio y procesar después (teoría 05).
 - **Notas de fuente frente a notas propias**: separar lo que dice un libro de lo que tú piensas sobre él.
 
 ## La estructura de `knowledge-vault`
@@ -66,6 +57,6 @@ Cualquiera de estas es motivo para simplificar, no para añadir carpetas.
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Teoría — Mapas de contenido (MOCs)](02-mapas-de-contenido.md) | [Teoría — Inbox y adjuntos](04-inbox-y-adjuntos.md) → |
+| ← [Teoría — Mapas de contenido (MOCs)](02-mapas-de-contenido.md) | [Teoría — Second Brain: CODE y PARA](04-second-brain-code-y-para.md) → |
 
 [↑ Semana 05](../README.md)

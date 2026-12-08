@@ -6,7 +6,10 @@
 | MOC | Nota que enlaza y comenta las notas de un tema | `maps/Mapa del cielo.md` |
 | Nota atómica | Nota que trata una sola idea y se entiende sola | **Tycho** separada de **Luna** |
 | Zettelkasten | Método de notas atómicas, con tus palabras y enlazadas al crearlas | Fichero de Luhmann |
-| PARA | Método que ordena por accionabilidad: Projects, Areas, Resources, Archive | `Projects/Preparar Perseidas` |
+| Second Brain | Sistema externo donde guardas lo que quieres recordar, para pensar con él | Un vault de Obsidian |
+| CODE | Ciclo del Second Brain: Capture, Organize, Distill, Express | Captura en `inbox/` → `resources/` → resumen → artículo |
+| PARA | Método que ordena por accionabilidad: Projects, Areas, Resources, Archive | `projects/Noche de Perseidas/` |
+| Resumen progresivo | Destilar una nota en capas: negrita, `==resaltado==` y resumen arriba | `> [!summary]` en **Luna** |
 | Inbox | Carpeta donde se captura sin decidir todavía dónde va | `inbox/Idea suelta.md` |
 | Capturar | Escribir una idea rápido, sin pensar en la estructura | `Ctrl+N` → cae en `inbox/` |
 | Procesar | Decidir qué hacer con una captura: borrar, fundir o convertir | Captura → `domain/Saturno.md` |

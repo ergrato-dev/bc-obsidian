@@ -8,7 +8,7 @@ Pasar de carpetas por tema a la estructura de `knowledge-vault` (`inbox/`, `doma
 
 ## Contexto
 
-- Carpetas frente a tags y enlaces en la [teoría 01](../../1-teoria/01-carpetas-tags-y-enlaces.md); adjuntos en la [teoría 04](../../1-teoria/04-inbox-y-adjuntos.md).
+- Carpetas frente a tags y enlaces en la [teoría 01](../../1-teoria/01-carpetas-tags-y-enlaces.md); adjuntos en la [teoría 05](../../1-teoria/05-inbox-y-adjuntos.md).
 - `starter/` tiene carpetas por tema (`planetas/`, `luna/`, `técnicas/`, `instrumentos/`), enlaces escritos con ruta, una idea suelta en la raíz y una imagen pegada con nombre automático.
 
 ## Instrucciones

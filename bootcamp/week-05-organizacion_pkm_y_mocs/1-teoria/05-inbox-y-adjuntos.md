@@ -5,9 +5,9 @@
 Cuando aparece una idea, decidir dónde va, qué properties lleva y con qué enlazarla interrumpe lo que estabas haciendo. Por eso se separan:
 
 1. **Capturar**: escribir rápido en `inbox/`, sin pensar en la estructura. En la semana 01 configuraste **Default location for new notes** en `inbox/`: `Ctrl+N` ya captura ahí.
-2. **Procesar**: más tarde, con calma, decidir qué hacer con cada nota del inbox.
+2. **Procesar** (la O de CODE, teoría 04): más tarde, con calma, decidir qué hacer con cada nota del inbox.
 
-![Flujo del inbox: cada nota capturada se borra si no sirve, se funde con una nota existente si repite algo, o se convierte en nota del dominio con properties, enlaces y un lugar en un MOC](../0-assets/03-flujo-del-inbox.svg)
+![Flujo del inbox: cada nota capturada se borra si no sirve, se funde con una nota existente si repite algo, o se convierte en nota del dominio con properties, enlaces y un lugar en un MOC](../0-assets/04-flujo-del-inbox.svg)
 
 ## Procesar una nota del inbox
 
@@ -63,6 +63,6 @@ for f in attachments/*; do grep -rqF "$(basename "$f")" --include=*.md . || echo
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Teoría — Métodos PKM: Zettelkasten, PARA y los tuyos](03-metodos-pkm.md) | [Índice de labs](../2-practicas/README.md) → |
+| ← [Teoría — Second Brain: CODE y PARA](04-second-brain-code-y-para.md) | [Índice de labs](../2-practicas/README.md) → |
 
 [↑ Semana 05](../README.md)

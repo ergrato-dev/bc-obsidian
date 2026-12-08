@@ -15,6 +15,12 @@ QuickAdd organiza su trabajo en **choices** (opciones), que se guardan en `.obsi
 
 Una choice con **Add to command palette** activado aparece en `Ctrl+P` con su nombre. Las demás solo se ejecutan desde el comando **QuickAdd: Run**, que abre la lista.
 
+## Capturar desde el navegador: Web Clipper
+
+**Obsidian Web Clipper** es la extensión oficial y gratuita de Obsidian para Chrome, Firefox, Safari y Edge. Su botón **Add to Obsidian** guarda la página que estás leyendo como una nota Markdown en tu vault: el artículo limpio, sin menús ni anuncios, con la URL de origen en las properties. Es la C de CODE (*Capture*, semana 05) para lo que lees en la web, igual que QuickAdd lo es para lo que piensas.
+
+Cada plantilla de Web Clipper tiene un campo **Note location**, que por defecto es `Clippings`. Si lo cambias a `inbox`, lo que recortas cae en el mismo sitio que el resto de tus capturas, a la espera de procesarlo. Las imágenes quedan enlazadas a su URL y no se descargan; el comando **Download attachments for current file** las baja al vault. El código es abierto y no envía nada fuera de tu equipo, salvo si activas **Interpreter**, que manda el contenido de la página al proveedor de modelos de lenguaje que configures.
+
 ## Una Capture, ajuste a ajuste
 
 Una Capture decide tres cosas: **dónde** escribe, **en qué punto** del archivo y **qué** escribe.

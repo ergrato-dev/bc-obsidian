@@ -11,7 +11,7 @@ Responde por escrito, con tus palabras, en un archivo `respuestas-semana-05.md` 
 3. ¿Qué aporta un MOC que no aporta un tag con las mismas notas?
 4. ¿Cuándo crearías un MOC y cuándo sería demasiado pronto?
 5. ¿Qué es una nota atómica y cuál es el riesgo de dividir de más?
-6. ¿Por qué PARA encaja peor en un vault de conocimiento que en uno de proyectos?
+6. ¿Cuándo elegirías PARA y cuándo una estructura por dominio como `domain/` con MOCs? Justifícalo con un vault concreto.
 7. ¿Por qué conviene separar capturar de procesar?
 8. ¿Qué hace Note composer con los enlaces al fundir dos notas?
 9. ¿Por qué un adjunto sin uso o con nombre automático es un problema a largo plazo?
@@ -26,7 +26,7 @@ Cada lab vale 8 puntos: 8 si cumples todos sus criterios de éxito, 4 si cumples
 | [Lab 01 — Reorganizar carpetas](2-practicas/lab-01-reorganizar-carpetas/README.md) | Estructura `domain/`, `inbox/`, `attachments/` sin enlaces rotos |
 | [Lab 02 — Crear un MOC](2-practicas/lab-02-crear-un-moc/README.md) | Tres MOCs enlazados desde Home y sin huérfanas |
 | [Lab 03 — Notas atómicas](2-practicas/lab-03-notas-atomicas/README.md) | Tycho y Fotografía lunar extraídas; Prismáticos fundida como alias |
-| [Lab 04 — Procesar el inbox](2-practicas/lab-04-procesar-el-inbox/README.md) | Inbox vacío; notas convertidas con properties, enlaces y MOC |
+| [Lab 04 — Second Brain con PARA](2-practicas/lab-04-second-brain-con-para/README.md) | Inbox vacío y repartido en PARA; Luna destilada en tres capas; proyecto archivado sin enlaces rotos |
 | [Lab 05 — Adjuntos y limpieza](2-practicas/lab-05-adjuntos-y-limpieza/README.md) | Tres adjuntos con nombre descriptivo en `attachments/`, ninguno sin uso |
 
 ## 📦 Producto (30%)

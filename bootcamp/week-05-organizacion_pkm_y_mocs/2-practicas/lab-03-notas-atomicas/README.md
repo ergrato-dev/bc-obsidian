@@ -8,7 +8,7 @@ Dividir una nota que trata varias ideas en notas atómicas, y fundir dos notas q
 
 ## Contexto
 
-- Notas atómicas en la [teoría 03](../../1-teoria/03-metodos-pkm.md); Note composer en la [teoría 04](../../1-teoria/04-inbox-y-adjuntos.md).
+- Notas atómicas en la [teoría 03](../../1-teoria/03-metodos-pkm.md); Note composer en la [teoría 05](../../1-teoria/05-inbox-y-adjuntos.md).
 - `starter/domain/` tiene cuatro notas. **Observar la Luna** mezcla tres ideas. **Prismáticos** y **Binoculares 10x50** hablan de lo mismo.
 
 ## Instrucciones
@@ -92,6 +92,6 @@ Prueba **Text after extraction → Embed new file** y extrae una frase de **Fase
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Lab 02 — Crear un MOC](../lab-02-crear-un-moc/README.md) | [Lab 04 — Procesar el inbox](../lab-04-procesar-el-inbox/README.md) → |
+| ← [Lab 02 — Crear un MOC](../lab-02-crear-un-moc/README.md) | [Lab 04 — Second Brain con PARA](../lab-04-second-brain-con-para/README.md) → |
 
 [↑ Semana 05](../../README.md)

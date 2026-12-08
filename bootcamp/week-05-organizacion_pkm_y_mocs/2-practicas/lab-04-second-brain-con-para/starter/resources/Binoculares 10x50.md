@@ -1,8 +1,6 @@
 ---
 type: instrument
 status: done
-tags:
-  - topic/instruments
 ---
 # Binoculares 10x50
 

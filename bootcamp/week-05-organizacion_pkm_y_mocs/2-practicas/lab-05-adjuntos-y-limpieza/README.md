@@ -8,7 +8,7 @@ Reunir los adjuntos dispersos en `attachments/`, darles nombres descriptivos sin
 
 ## Contexto
 
-- Adjuntos en la [teoría 04](../../1-teoria/04-inbox-y-adjuntos.md).
+- Adjuntos en la [teoría 05](../../1-teoria/05-inbox-y-adjuntos.md).
 - `starter/` tiene imágenes y un PDF repartidos por la raíz, `domain/` e `inbox/`, con nombres automáticos (`Pasted image ...`, `IMG_4471`). Dos no los usa ninguna nota.
 
 ## Instrucciones
@@ -113,6 +113,6 @@ Mira el tamaño de los adjuntos con `du -h starter/attachments/*`. ¿Qué pasar�
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Lab 04 — Procesar el inbox](../lab-04-procesar-el-inbox/README.md) | [Proyecto — Vault organizado con MOCs](../../3-proyecto/README.md) → |
+| ← [Lab 04 — Second Brain con PARA](../lab-04-second-brain-con-para/README.md) | [Proyecto — Vault organizado con MOCs](../../3-proyecto/README.md) → |
 
 [↑ Semana 05](../../README.md)

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img">
+  <title>CODE sobre PARA: el ciclo Capture, Organize, Distill, Express arriba; Organize reparte cada captura del inbox en projects, areas o resources según cuándo la vas a usar, y lo que termina pasa a archive</title>
+  <defs>
+    <marker id="a58a6ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="af78166" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f78166"/></marker>
+  </defs>
+  <rect width="900" height="400" fill="#0d1117"/>
+  <text x="450" y="34" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">CODE: qué haces con la información</text>
+  <rect x="30" y="52" width="180" height="62" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="120" y="76" text-anchor="middle" fill="#a882ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Capture</text>
+  <text x="120" y="98" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">captura en inbox/</text>
+  <line x1="210" y1="83" x2="248" y2="83" stroke="#f78166" stroke-width="2" marker-end="url(#af78166)"/>
+  <rect x="250" y="52" width="180" height="62" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="340" y="76" text-anchor="middle" fill="#a882ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Organize</text>
+  <text x="340" y="98" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">¿cuándo lo voy a usar?</text>
+  <line x1="430" y1="83" x2="468" y2="83" stroke="#f78166" stroke-width="2" marker-end="url(#af78166)"/>
+  <rect x="470" y="52" width="180" height="62" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="560" y="76" text-anchor="middle" fill="#a882ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Distill</text>
+  <text x="560" y="98" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">negrita, resaltado, resumen</text>
+  <line x1="650" y1="83" x2="688" y2="83" stroke="#f78166" stroke-width="2" marker-end="url(#af78166)"/>
+  <rect x="690" y="52" width="180" height="62" rx="8" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="780" y="76" text-anchor="middle" fill="#a882ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Express</text>
+  <text x="780" y="98" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">algo nuevo con lo reunido</text>
+  <text x="450" y="200" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">PARA: dónde lo guardas</text>
+  <text x="350" y="134" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">reparte cada captura</text>
+  <line x1="340" y1="114" x2="340" y2="172" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="120" y1="172" x2="560" y2="172" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="120" y1="172" x2="120" y2="218" stroke="#58a6ff" stroke-width="2" marker-end="url(#a58a6ff)"/>
+  <line x1="340" y1="172" x2="340" y2="218" stroke="#58a6ff" stroke-width="2" marker-end="url(#a58a6ff)"/>
+  <line x1="560" y1="172" x2="560" y2="218" stroke="#58a6ff" stroke-width="2" marker-end="url(#a58a6ff)"/>
+  <rect x="30" y="220" width="180" height="62" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="120" y="244" text-anchor="middle" fill="#58a6ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">projects/</text>
+  <text x="120" y="266" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">con fin: Noche de Perseidas</text>
+  <rect x="250" y="220" width="180" height="62" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="340" y="244" text-anchor="middle" fill="#58a6ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">areas/</text>
+  <text x="340" y="266" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">sin fin: Telescopio</text>
+  <rect x="470" y="220" width="180" height="62" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="560" y="244" text-anchor="middle" fill="#58a6ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">resources/</text>
+  <text x="560" y="266" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">interés: Luna, Saturno</text>
+  <rect x="690" y="220" width="180" height="62" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="780" y="244" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">archive/</text>
+  <text x="780" y="266" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">lo inactivo de los tres</text>
+  <path d="M120 282 V320 H780 V284" fill="none" stroke="#8b949e" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="340" y1="282" x2="340" y2="320" stroke="#8b949e" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="560" y1="282" x2="560" y2="320" stroke="#8b949e" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="450" y="344" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">cuando un proyecto termina o algo deja de interesarte, pasa a archive/ sin borrarse</text>
+  <text x="450" y="380" text-anchor="middle" fill="#3fb950" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">Organize pregunta: ¿proyecto activo? ¿área que mantienes? ¿tema de interés? Si no, se borra</text>
+</svg>

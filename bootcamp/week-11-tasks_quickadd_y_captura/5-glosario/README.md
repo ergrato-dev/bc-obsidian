@@ -23,6 +23,6 @@
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Recursos — web](../4-recursos/webgrafia/README.md) | — |
+| ← [Recursos — web](../4-recursos/webgrafia/README.md) | [Semana 12 — CSS snippets y temas](../../week-12-css_snippets_y_temas/README.md) → |
 
 [↑ Semana 11](../README.md)
