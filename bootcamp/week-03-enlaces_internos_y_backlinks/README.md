@@ -69,6 +69,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 02 — Obsidian Flavored Markdown](../week-02-obsidian_flavored_markdown/README.md) | **Semana 03 — Enlaces internos y backlinks** | Semana 04 — Properties, tags y búsqueda |
+| [← Semana 02 — Obsidian Flavored Markdown](../week-02-obsidian_flavored_markdown/README.md) | **Semana 03 — Enlaces internos y backlinks** | [Semana 04 — Properties, tags y búsqueda →](../week-04-properties_tags_y_busqueda/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)

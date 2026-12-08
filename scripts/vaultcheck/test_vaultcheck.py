@@ -10,7 +10,7 @@ import vaultcheck
 
 NOTES = {
     "Home.md": "---\ntags: [moc]\n---\n# Home\nVer [[Idea]], [[sub/Otra#Detalle]] y [md](sub/Otra.md).\n![[img.png]]\n",
-    "Idea.md": "---\ntype: concept\nstatus: draft\n---\nTexto #idea/semilla y #2026.\n`[[NoCuenta]]`\nLinea ^b1\n",
+    "Idea.md": "---\ntype: concept\nstatus: draft\nrelated:\n  - \"[[Home]]\"\n---\nTexto #idea/semilla y #2026.\n`[[NoCuenta]]`\nLinea ^b1\n",
     "sub/Otra.md": "## Detalle\nVuelve a [[Idea#^b1]] y a [[Falta]].\n",
     "Rota.md": "---\ntype: [\n---\nsola\n",
     "img.png": "",
@@ -42,6 +42,7 @@ class VaultcheckTest(unittest.TestCase):
         self.assertEqual(run("broken-links", self.v), (1, "sub/Otra.md -> Falta"))
         self.assertEqual(run("backlinks", self.v, "Idea", "--min", "2"), (0, "Home.md\nsub/Otra.md"))
         self.assertEqual(run("orphans", self.v), (1, "Rota.md"))
+        self.assertEqual(run("backlinks", self.v, "Home"), (0, "Idea.md"))
 
     def test_props_and_tags(self):
         self.assertEqual(run("prop", self.v, "Idea", "type"), (0, '"concept"'))

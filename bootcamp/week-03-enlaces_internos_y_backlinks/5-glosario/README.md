@@ -24,6 +24,6 @@
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Recursos — web](../4-recursos/webgrafia/README.md) | — |
+| ← [Recursos — web](../4-recursos/webgrafia/README.md) | [Semana 04 — Properties, tags y búsqueda](../../week-04-properties_tags_y_busqueda/README.md) → |
 
 [↑ Semana 03](../README.md)

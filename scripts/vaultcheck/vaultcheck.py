@@ -63,7 +63,10 @@ class Vault:
         try:
             data = yaml.safe_load(m.group(1))
         except yaml.YAMLError as e:
-            return None, str(e).splitlines()[0]
+            # +2: la linea 1 del archivo es "---" y PyYAML cuenta desde 0.
+            mark = getattr(e, "problem_mark", None)
+            where = f"linea {mark.line + 2}: " if mark else ""
+            return None, where + str(e).splitlines()[0]
         if data is None:
             return {}, None
         if not isinstance(data, dict):
@@ -78,9 +81,15 @@ class Vault:
         return text
 
     def links(self, p: Path):
-        """Lista de (target, fragmento) de wikilinks y enlaces markdown internos."""
+        """Lista de (target, fragmento) de wikilinks y enlaces markdown internos.
+
+        Incluye los wikilinks escritos como valor de una property
+        (related: "[[Luna]]"): Obsidian tambien los cuenta como enlaces.
+        """
         body = self.body(p)
-        out = [split_fragment(m.group(2)) for m in WIKILINK.finditer(body)]
+        fm, _ = self.frontmatter(p)
+        out = [split_fragment(m.group(2)) for v in walk(fm or {}) for m in WIKILINK.finditer(v)]
+        out += [split_fragment(m.group(2)) for m in WIKILINK.finditer(body)]
         for m in MDLINK.finditer(body):
             target = unquote(m.group(2))
             if re.match(r"^[a-z][a-z0-9+.-]*:", target):
@@ -136,6 +145,18 @@ class Vault:
             found |= {str(t).lstrip("#") for t in items if str(t).strip()}
         found |= set(TAG.findall(HEADING.sub("", self.body(p))))
         return {t.lower() for t in found}
+
+
+def walk(value):
+    """Todos los textos de un valor YAML (mapas y listas anidados)."""
+    if isinstance(value, dict):
+        for v in value.values():
+            yield from walk(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from walk(v)
+    elif isinstance(value, str):
+        yield value
 
 
 def split_fragment(target: str):

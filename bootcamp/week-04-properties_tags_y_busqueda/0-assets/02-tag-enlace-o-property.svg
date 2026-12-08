@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img">
+  <title>Decidir entre enlace, tag o property: si la relación apunta a una nota concreta con contenido, enlace; si es un dato con valores para filtrar u ordenar, property; si solo agrupa notas por tema, tag</title>
+  <rect width="800" height="360" fill="#0d1117"/>
+  <rect x="270" y="24" width="260" height="56" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="400" y="50" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Quiero relacionar esta nota</text>
+  <text x="400" y="70" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">con algo más</text>
+  <rect x="40" y="130" width="220" height="80" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="150" y="160" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">¿Apunta a una nota</text>
+  <text x="150" y="182" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">con contenido propio?</text>
+  <rect x="290" y="130" width="220" height="80" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="400" y="160" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">¿Es un dato que vas a</text>
+  <text x="400" y="182" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">filtrar u ordenar?</text>
+  <rect x="540" y="130" width="220" height="80" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="650" y="160" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">¿Solo agrupa notas</text>
+  <text x="650" y="182" text-anchor="middle" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">por tema?</text>
+  <rect x="40" y="250" width="220" height="80" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="150" y="282" text-anchor="middle" fill="#58a6ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Enlace</text>
+  <text x="150" y="308" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">[[Telescopio refractor]]</text>
+  <rect x="290" y="250" width="220" height="80" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="400" y="282" text-anchor="middle" fill="#3fb950" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Property</text>
+  <text x="400" y="308" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">status: draft</text>
+  <rect x="540" y="250" width="220" height="80" rx="10" fill="#161b22" stroke="#f78166" stroke-width="2"/>
+  <text x="650" y="282" text-anchor="middle" fill="#f78166" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Tag</text>
+  <text x="650" y="308" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">#topic/planets</text>
+  <g stroke="#8b949e" stroke-width="2" fill="#8b949e">
+    <line x1="330" y1="80" x2="170" y2="124"/><polygon points="166,118 158,128 170,130"/>
+    <line x1="400" y1="80" x2="400" y2="122"/><polygon points="394,122 400,130 406,122"/>
+    <line x1="470" y1="80" x2="630" y2="124"/><polygon points="628,118 640,128 626,130"/>
+    <line x1="150" y1="210" x2="150" y2="242"/><polygon points="144,242 150,250 156,242"/>
+    <line x1="400" y1="210" x2="400" y2="242"/><polygon points="394,242 400,250 406,242"/>
+    <line x1="650" y1="210" x2="650" y2="242"/><polygon points="644,242 650,250 656,242"/>
+  </g>
+  <text x="166" y="232" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">sí</text>
+  <text x="416" y="232" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">sí</text>
+  <text x="666" y="232" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12">sí</text>
+</svg>

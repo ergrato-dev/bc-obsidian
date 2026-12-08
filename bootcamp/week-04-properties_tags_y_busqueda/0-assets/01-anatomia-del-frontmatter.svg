@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img">
+  <title>Anatomía del frontmatter: líneas de tres guiones al principio del archivo, properties con nombre, dos puntos y valor, una lista con guiones sangrados y un enlace entre comillas; a la derecha, el tipo de cada property guardado en types.json</title>
+  <rect width="800" height="400" fill="#0d1117"/>
+  <rect x="30" y="30" width="400" height="340" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="50" y="62" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">línea 1</text>
+  <text x="110" y="62" fill="#a882ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">---</text>
+  <text x="110" y="92" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">type:</text><text x="170" y="92" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">concept</text>
+  <text x="110" y="120" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">status:</text><text x="190" y="120" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">draft</text>
+  <text x="110" y="148" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">created:</text><text x="200" y="148" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">2026-12-07</text>
+  <text x="110" y="176" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">rating:</text><text x="190" y="176" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">4</text>
+  <text x="110" y="204" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">tags:</text>
+  <text x="128" y="230" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">- type/concept</text>
+  <text x="110" y="258" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">related:</text>
+  <text x="128" y="284" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">- "[[Luna]]"</text>
+  <text x="110" y="312" fill="#a882ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">---</text>
+  <text x="110" y="345" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15"># Telescopio refractor</text>
+  <rect x="470" y="30" width="300" height="340" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="490" y="62" fill="#a882ff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Tipo (types.json)</text>
+  <text x="490" y="92" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Text</text>
+  <text x="490" y="120" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Text, valores cerrados</text>
+  <text x="490" y="148" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Date · formato ISO</text>
+  <text x="490" y="176" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Number</text>
+  <text x="490" y="204" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">Tags · sin #</text>
+  <text x="490" y="230" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">un elemento por línea, 2 espacios</text>
+  <text x="490" y="258" fill="#f0f6fc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14">List</text>
+  <text x="490" y="284" fill="#3fb950" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">enlace real: comillas obligatorias</text>
+  <text x="490" y="312" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">fin del frontmatter</text>
+  <text x="490" y="345" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">aquí empieza el cuerpo</text>
+  <g stroke="#30363d" stroke-dasharray="4 4">
+    <line x1="430" y1="88" x2="470" y2="88"/><line x1="430" y1="116" x2="470" y2="116"/><line x1="430" y1="144" x2="470" y2="144"/>
+    <line x1="430" y1="172" x2="470" y2="172"/><line x1="430" y1="200" x2="470" y2="200"/><line x1="430" y1="280" x2="470" y2="280"/>
+  </g>
+  <text x="400" y="392" text-anchor="middle" fill="#8b949e" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13">nombre + dos puntos + espacio + valor · el tipo es por nombre, para todo el vault</text>
+</svg>

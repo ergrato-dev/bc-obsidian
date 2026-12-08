@@ -1,0 +1,69 @@
+{
+  "semana": "04",
+  "titulo": "Properties, tags y búsqueda",
+  "checks": [
+    {
+      "id": "home-copiado",
+      "descripcion": "Home.md viene de la semana 03, sin marcadores TODO",
+      "cmd": "test -f {proyecto}/Home.md && ! grep -q TODO {proyecto}/Home.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "frontmatter-valido",
+      "descripcion": "Al menos 8 notas en domain/ y todas con YAML válido",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 8 && vaultcheck frontmatter {proyecto}",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "properties-basicas",
+      "descripcion": "Todas las notas de domain/ tienen type, status y created",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 8 && vaultcheck require-props {proyecto} --keys type,status,created --folder domain",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "status-cerrado",
+      "descripcion": "status solo vale draft, review o done",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 8 && for f in {proyecto}/domain/*.md; do vaultcheck prop {proyecto} \"$(basename \"$f\" .md)\" status | grep -qxE '\"(draft|review|done)\"' || { echo \"$f\"; exit 1; }; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "created-fecha",
+      "descripcion": "created es una fecha AAAA-MM-DD con tipo Date",
+      "cmd": "jq -e '.types.created == \"date\"' {proyecto}/.obsidian/types.json && for f in {proyecto}/domain/*.md; do vaultcheck prop {proyecto} \"$(basename \"$f\" .md)\" created | grep -qxE '\"[0-9]{4}-[0-9]{2}-[0-9]{2}\"' || { echo \"$f\"; exit 1; }; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "tags-jerarquicos",
+      "descripcion": "Cada nota de domain/ tiene al menos un tag con prefijo (prefijo/valor)",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 8 && for f in {proyecto}/domain/*.md; do vaultcheck tags {proyecto} --note \"$(basename \"$f\" .md)\" | grep -q / || { echo \"$f\"; exit 1; }; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "relacion-en-property",
+      "descripcion": "Al menos una property guarda un enlace a otra nota",
+      "cmd": "grep -lE '^[a-z_]+: \"\\[\\[|^  - \"\\[\\[' {proyecto}/domain/*.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "panel-en-home",
+      "descripcion": "Home tiene al menos 2 búsquedas embebidas (bloques query)",
+      "cmd": "test \"$(grep -c '^```query' {proyecto}/Home.md)\" -ge 2",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "sin-enlaces-rotos",
+      "descripcion": "Ningún enlace roto, tampoco en properties",
+      "cmd": "test \"$(vaultcheck notes {proyecto} --folder domain)\" -ge 8 && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    }
+  ]
+}
