@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img">
+  <title>Las capas de knowledge-vault, de abajo arriba: contenido (domain, maps, journal, attachments), configuración (.obsidian, plantillas, snippets), vistas y plugins (canvas, bases, Dataview, Templater, Tasks, vault-companion), historia y copia (git, CouchDB) y salida (Quartz, API, agentes). Cada capa lee la de abajo: un error abajo se propaga hacia arriba</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f85149"/></marker>
+  </defs>
+  <rect width="960" height="600" fill="#0d1117"/>
+  <text x="480" y="44" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">knowledge-vault en capas: cada una lee la de abajo</text>
+  <rect x="60" y="80" width="740" height="66" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="84" y="108" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">Salida</text>
+  <text x="84" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">publish/ · .github/workflows/ · api/ · AGENTS.md</text>
+  <text x="780" y="108" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#58a6ff">sitio de Quartz, API, agentes</text>
+  <line x1="430" y1="170" x2="430" y2="152" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="60" y="176" width="740" height="66" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="84" y="204" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">Historia y copia</text>
+  <text x="84" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">.git/ · .gitignore · CouchDB</text>
+  <text x="780" y="204" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#3fb950">git, bundle, LiveSync</text>
+  <line x1="430" y1="266" x2="430" y2="248" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="60" y="272" width="740" height="66" rx="10" fill="#161b22" stroke="#e3b341" stroke-width="2"/>
+  <text x="84" y="300" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">Vistas y plugins</text>
+  <text x="84" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">.canvas · .base · scripts/ · views/ · .obsidian/plugins/</text>
+  <text x="780" y="300" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#e3b341">Dataview, Templater, Tasks, vault-companion</text>
+  <line x1="430" y1="362" x2="430" y2="344" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="60" y="368" width="740" height="66" rx="10" fill="#161b22" stroke="#f78166" stroke-width="2"/>
+  <text x="84" y="396" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">Configuración</text>
+  <text x="84" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">.obsidian/*.json · templates/ · snippets/</text>
+  <text x="780" y="396" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f78166">ajustes, plantillas, tema</text>
+  <line x1="430" y1="458" x2="430" y2="440" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="60" y="464" width="740" height="66" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="84" y="492" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">Contenido</text>
+  <text x="84" y="516" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">domain/ · maps/ · journal/ · attachments/</text>
+  <text x="780" y="492" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#a882ff">notas, properties, enlaces</text>
+  <line x1="860" y1="520" x2="860" y2="96" stroke="#f85149" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#r)"/>
+  <text x="860" y="560" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f85149">Un error abajo se nota en todas las capas de encima</text>
+</svg>

@@ -1,0 +1,223 @@
+{
+  "semana": "20",
+  "titulo": "Proyecto integrador",
+  "checks": [
+    {
+      "id": "domain-notas",
+      "descripcion": "domain/ tiene al menos 25 notas con type, status y created",
+      "cmd": "test $(vaultcheck notes {proyecto} --folder domain) -ge 25 && vaultcheck require-props {proyecto} --folder domain --keys type,status,created",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "frontmatter-valido",
+      "descripcion": "El frontmatter de todas las notas es YAML válido",
+      "cmd": "test $(vaultcheck notes {proyecto}) -ge 25 && vaultcheck frontmatter {proyecto}",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "sin-enlaces-rotos-vault",
+      "descripcion": "Ningún enlace interno roto en el vault, tampoco a encabezados ni bloques",
+      "cmd": "test $(vaultcheck notes {proyecto}) -ge 25 && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "inbox-vacio",
+      "descripcion": "inbox/ existe y no tiene notas: la revisión las procesó todas",
+      "cmd": "test -d {proyecto}/inbox && test $(vaultcheck notes {proyecto} --folder inbox) -eq 0",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "sin-huerfanas-domain",
+      "descripcion": "Ninguna nota de domain/ está huérfana (sin enlaces de entrada ni de salida)",
+      "cmd": "test $(vaultcheck notes {proyecto} --folder domain) -ge 25 && ! vaultcheck orphans {proyecto} | grep -q '^domain/'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "configuracion-valida",
+      "descripcion": "Los JSON de .obsidian/ y de los canvas, los .base y los snippets activados no tienen errores de sintaxis",
+      "cmd": "cd {proyecto} && ls maps/*.canvas maps/*.base >/dev/null && for f in .obsidian/*.json .obsidian/plugins/*/manifest.json .obsidian/plugins/*/data.json maps/*.canvas; do test -e \"$f\" || continue; jq empty \"$f\" 2>/dev/null || exit 1; done && vaultcheck yaml maps/*.base >/dev/null && s=$(jq -r '.enabledCssSnippets[]? | \".obsidian/snippets/\" + . + \".css\"' .obsidian/appearance.json) && test -n \"$s\" && vaultcheck css $s >/dev/null",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "canvas-sin-rotos",
+      "descripcion": "Cada tarjeta de nota de los canvas apunta a un archivo que existe",
+      "cmd": "cd {proyecto} && ls maps/*.canvas >/dev/null && for c in maps/*.canvas; do jq -r '.nodes[] | select(.type == \"file\") | .file' \"$c\" | while IFS= read -r f; do test -e \"$f\" || exit 1; done || exit 1; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "plugins-comunidad",
+      "descripcion": "Dataview, Templater, Tasks, QuickAdd y vault-companion activados, y cada plugin activado tiene su carpeta con manifest.json",
+      "cmd": "cd {proyecto} && jq -e '. as $a | [\"dataview\", \"templater-obsidian\", \"obsidian-tasks-plugin\", \"quickadd\", \"vault-companion\"] | all(. as $x | $a | index($x))' .obsidian/community-plugins.json >/dev/null && jq -r '.[]' .obsidian/community-plugins.json | while IFS= read -r id; do test -f \".obsidian/plugins/$id/manifest.json\" || exit 1; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "piezas-del-hilo",
+      "descripcion": "Siguen las piezas de las semanas 01 a 19: Home.md, diario, plantillas, AGENTS.md, Quartz, la API y los dos flujos de GitHub Actions",
+      "cmd": "cd {proyecto} && test -f Home.md && test -f AGENTS.md && ls journal/*.md templates/*.md >/dev/null && test -f publish/quartz.config.yaml && test -f api/pyproject.toml && test -f .github/workflows/publish.yml && test -f .github/workflows/plugin.yml",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "flujos-fijados",
+      "descripcion": "Las acciones de los dos flujos van con versión exacta, sin latest, @main ni npm",
+      "cmd": "cd {proyecto}/.github/workflows && vaultcheck yaml publish.yml plugin.yml | jq -s -e 'length == 2 and ([.[].jobs[].steps[]?.uses // empty] | length > 0 and all(test(\"@v[0-9]+\\\\.[0-9]+\\\\.[0-9]+$\")))' >/dev/null && ! grep -qiE 'latest|@main|@master' publish.yml plugin.yml && ! grep -qE '(^|[^a-z])(npm|npx) ' publish.yml plugin.yml",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "sitio-compila",
+      "descripcion": "Quartz compila el vault y el sitio no tiene enlaces internos rotos",
+      "cmd": "d=$({raiz}/scripts/quartz.sh cached {proyecto}) && test -f \"$d/index.html\" && vaultcheck site-links \"$d\" >/dev/null && ! grep -rqE 'class=\"[^\"]*internal[^\"]*broken' \"$d\" --include=*.html",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "sin-fugas-de-notas",
+      "descripcion": "Ninguna nota sin publish: true llega al sitio (tampoco Estado del vault)",
+      "cmd": "d=$({raiz}/scripts/quartz.sh cached {proyecto}) && jq -e '[.[] | select(.filePath | startswith(\"domain/\"))] | length >= 15' \"$d/static/contentIndex.json\" >/dev/null && ! vaultcheck publish-state {proyecto} | awk -F'\\t' '$2 == \"false\" { print $1 }' | sort -u | comm -12 - <(jq -r '.[].filePath' \"$d/static/contentIndex.json\" | sort -u) | grep -q .",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "api-tests-pasan",
+      "descripcion": "Las pruebas de api/ pasan contra PostgreSQL (14 o más)",
+      "cmd": "cd {proyecto}/api && out=$(DATABASE_URL=$({raiz}/scripts/postgres.sh temp) uv run --frozen --quiet pytest -q -p no:cacheprovider 2>&1) && n=$(grep -oE '^[0-9]+ passed' <<<\"$out\" | cut -d' ' -f1) && test \"${n:-0}\" -ge 14",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "plugin-semanas-16-19",
+      "descripcion": "El plugin sigue activado, con los comandos, la vista, la extensión del editor y el bloque companion-list de las semanas 16 a 19",
+      "cmd": "jq -e 'index(\"vault-companion\")' {proyecto}/.obsidian/community-plugins.json >/dev/null && p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} info | jq -e '[.commands[].id] as $ids | ([\"new-inbox-note\", \"insert-date\", \"copy-obsidian-uri\", \"open-panel\", \"advance-status\", \"link-selection\"] | all(. as $x | $ids | index($x))) and (.views | index(\"vault-companion-panel\")) and (.editorExtensions | index(\"StateField\")) and (.codeBlocks | index(\"companion-list\"))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "resumen-puro",
+      "descripcion": "src/summary.ts exporta summarizeVault, ya implementada, sin importar obsidian ni CodeMirror",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && ! grep -qE \"from ['\\\"](obsidian|@codemirror/)\" \"$p/src/summary.ts\" && node --input-type=module -e \"const m = await import(process.argv[1]); process.exit(typeof m.summarizeVault === 'function' && m.summarizeVault([{ path: 'domain/A.md', status: 'draft', links: [] }], 'domain').total === 1 ? 0 : 1)\" \"$p/src/summary.ts\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "tests-pasan",
+      "descripcion": "pnpm test ejecuta 17 tests o más (los de logic.ts y los de summary.ts) y todos pasan",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && test -f \"$p/src/summary.test.ts\" && cd \"$p\" && out=$(node --test --test-reporter=tap 2>&1) && echo \"$out\" | awk '/^# pass /{p=$3} /^# fail /{f=$3} END{exit !(p >= 17 && f == 0)}'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "mutantes-semana-19",
+      "descripcion": "Tus tests de logic.ts siguen matando los seis mutantes de la semana 19",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && (cd \"$p\" && node --test >/dev/null 2>&1) && for f in {raiz}/bootcamp/week-19-calidad_y_release_de_plugins/3-proyecto/mutantes/*.ts; do m=$(mktemp -d) && cp -r \"$p/src\" \"$p/package.json\" \"$m/\" && ln -s \"$p/node_modules\" \"$m/node_modules\" && mv \"$m/src/logic.ts\" \"$m/src/logic.orig.ts\" && cp \"$f\" \"$m/src/logic.ts\" && ! (cd \"$m\" && node --test >/dev/null 2>&1) || exit 1; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "mutante-autoenlace-cuenta",
+      "descripcion": "Tus tests fallan si summarizeVault tiene un error: una nota enlazada solo a sí misma deja de ser huérfana (3-proyecto/mutantes/07-autoenlace-cuenta.ts)",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && m=$(mktemp -d) && cp -r \"$p/src\" \"$p/package.json\" \"$m/\" && ln -s \"$p/node_modules\" \"$m/node_modules\" && (cd \"$p\" && node --test >/dev/null 2>&1) && mv \"$m/src/summary.ts\" \"$m/src/summary.orig.ts\" && cp {raiz}/bootcamp/week-20-proyecto_integrador/3-proyecto/mutantes/07-autoenlace-cuenta.ts \"$m/src/summary.ts\" && ! (cd \"$m\" && node --test >/dev/null 2>&1)",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "mutante-solo-salientes",
+      "descripcion": "Tus tests fallan si summarizeVault tiene un error: ignora los enlaces de entrada (3-proyecto/mutantes/08-solo-salientes.ts)",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && m=$(mktemp -d) && cp -r \"$p/src\" \"$p/package.json\" \"$m/\" && ln -s \"$p/node_modules\" \"$m/node_modules\" && (cd \"$p\" && node --test >/dev/null 2>&1) && mv \"$m/src/summary.ts\" \"$m/src/summary.orig.ts\" && cp {raiz}/bootcamp/week-20-proyecto_integrador/3-proyecto/mutantes/08-solo-salientes.ts \"$m/src/summary.ts\" && ! (cd \"$m\" && node --test >/dev/null 2>&1)",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "mutante-sin-status-ignorada",
+      "descripcion": "Tus tests fallan si summarizeVault tiene un error: no cuenta las notas sin status (3-proyecto/mutantes/09-sin-status-ignorada.ts)",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && m=$(mktemp -d) && cp -r \"$p/src\" \"$p/package.json\" \"$m/\" && ln -s \"$p/node_modules\" \"$m/node_modules\" && (cd \"$p\" && node --test >/dev/null 2>&1) && mv \"$m/src/summary.ts\" \"$m/src/summary.orig.ts\" && cp {raiz}/bootcamp/week-20-proyecto_integrador/3-proyecto/mutantes/09-sin-status-ignorada.ts \"$m/src/summary.ts\" && ! (cd \"$m\" && node --test >/dev/null 2>&1)",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "bloque-health",
+      "descripcion": "companion-health está registrado y cuenta las notas de la carpeta, por status y huérfanas, como el MetadataCache",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && t=$(mktemp -d) && tar -C {proyecto} --exclude=./.git --exclude=./.obsidian --exclude=./api -cf - . | tar -C \"$t\" -xf - && printf -- '---\\ntype: concept\\n---\\nSin enlaces.\\n' > \"$t/domain/Prueba huérfana 20.md\" && printf -- '---\\nstatus: draft\\n---\\nSolo [[Prueba autoenlace 20]].\\n' > \"$t/domain/Prueba autoenlace 20.md\" && c=$(vaultcheck cache \"$t\") && n=$(jq '[.files | keys[] | select(startswith(\"domain/\"))] | length' <<<\"$c\") && st=$(jq -c '[.files | to_entries[] | select(.key | startswith(\"domain/\")) | .value.frontmatter.status | if type == \"string\" and . != \"\" then . else \"none\" end] | group_by(.) | map(\"\\(.[0]): \\(length)\")' <<<\"$c\") && orf=$(jq -c '.resolvedLinks as $r | [$r | to_entries[] | .key as $s | .value | keys[] | select(. != $s)] as $in | [.files | keys[] | select(startswith(\"domain/\")) | select(. as $f | ($in | index($f) | not) and ([$r[$f] // {} | keys[] | select(. != $f)] | length == 0))] | sort' <<<\"$c\") && node {raiz}/scripts/plugin-harness.cjs \"$p\" \"$t\" info | jq -e '.codeBlocks | index(\"companion-health\")' >/dev/null && node {raiz}/scripts/plugin-harness.cjs \"$p\" \"$t\" render --lang companion-health --source 'folder: domain' | jq -e --argjson n \"$n\" --argjson st \"$st\" --argjson orf \"$orf\" '.blocks[0] | (.lines[0].text == \"\\($n) notes in domain\") and ([.lines[] | select(.tag == \"li\") | .text] | .[0:($st | length)] == $st) and (any(.lines[]; .text == \"Orphans\")) and ((.links | map(.dataHref) | sort) == $orf) and ($orf | length >= 2)'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "bloque-health-errores",
+      "descripcion": "companion-health sin línea folder muestra Missing line y con una línea mal escrita, Invalid line",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && H=\"node {raiz}/scripts/plugin-harness.cjs $p {proyecto}\" && $H render --lang companion-health --source 'status: draft' | jq -e '.blocks[0].lines == [{\"tag\": \"p\", \"text\": \"Missing line: folder: <folder>\"}]' >/dev/null && $H render --lang companion-health --source $'folder: domain\\nesto no' | jq -e '.blocks[0].lines == [{\"tag\": \"p\", \"text\": \"Invalid line: esto no\"}]'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "estado-del-vault",
+      "descripcion": "Una nota de maps/ usa companion-health con folder: domain y no se publica",
+      "cmd": "f=$(vaultcheck blocks {proyecto} --lang companion-health --folder maps | jq -r 'select(.code | test(\"^\\\\s*folder:\\\\s*domain/?\\\\s*$\"; \"m\")) | .file' | head -1) && test -n \"$f\" && test \"$(vaultcheck publish-state {proyecto} | awk -F'\\t' -v f=\"$f\" '$1 == f { print $2 }')\" = false",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "version-1-1",
+      "descripcion": "package.json y manifest.json tienen la misma versión, 1.1.0 o mayor, y versions.json guarda la 1.0.0 y la nueva",
+      "cmd": "cd {proyecto}/.obsidian/plugins/vault-companion && v=$(jq -r .version manifest.json) && [[ \"$v\" =~ ^([1-9][0-9]*)\\.([0-9]+)\\.([0-9]+)$ ]] && (( BASH_REMATCH[1] > 1 || BASH_REMATCH[2] >= 1 )) && test \"$(jq -r .version package.json)\" = \"$v\" && jq -e --arg v \"$v\" --slurpfile m manifest.json 'has(\"1.0.0\") and .[$v] == $m[0].minAppVersion' versions.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "changelog-y-readme",
+      "descripcion": "CHANGELOG.md del plugin tiene una sección por versión (la actual y la 1.0.0) y el README del plugin explica companion-health",
+      "cmd": "cd {proyecto}/.obsidian/plugins/vault-companion && v=$(jq -r .version manifest.json) && grep -qE \"^## \\[?${v//./\\\\.}\\]?( |$)\" CHANGELOG.md && grep -qE '^## \\[?1\\.0\\.0\\]?( |$)' CHANGELOG.md && grep -q companion-health CHANGELOG.md && grep -q companion-health README.md",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "lint-sin-errores",
+      "descripcion": "pnpm lint no da errores, tampoco en summary.ts y health.ts",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && test -f \"$p/src/health.ts\" && jq -e '.scripts.lint == \"eslint .\"' \"$p/package.json\" >/dev/null && cd \"$p\" && pnpm exec eslint . -f json | jq -e '[.[].messages[] | select(.severity == 2)] == []'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "readme-repo",
+      "descripcion": ".github/README.md tiene las secciones Qué es, Estructura, Cómo reconstruir y vault-companion, sin TODO y con enlaces relativos que existen",
+      "cmd": "f={proyecto}/.github/README.md && for h in 'Qué es' 'Estructura' 'Cómo reconstruir' 'vault-companion'; do grep -qE \"^## $h\\s*$\" \"$f\" || exit 1; done && ! grep -q TODO \"$f\" && grep -q 'pnpm install --frozen-lockfile' \"$f\" && grep -oE '\\]\\([^)#:]+' \"$f\" | cut -c3- | while IFS= read -r l; do test -e \"{proyecto}/.github/$l\" || exit 1; done",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "clon-limpio",
+      "descripcion": "Un clon del repositorio trae lo de esta semana y las mismas notas, sin enlaces rotos; el plugin compila y no trae secretos ni código generado",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && t=$(mktemp -d) && git clone -q {proyecto} \"$t/v\" && test -f \"$t/v/.github/README.md\" && test -f \"$t/v/.obsidian/plugins/vault-companion/src/summary.ts\" && test \"$(vaultcheck notes \"$t/v\")\" -eq \"$(vaultcheck notes {proyecto})\" && vaultcheck broken-links \"$t/v\" --strict >/dev/null && {raiz}/scripts/plugin.sh cached \"$t/v\" >/dev/null && test -z \"$(cd \"$t/v\" && git ls-files | grep -E '(^|/)(node_modules|\\.venv)/|(^|/)\\.env$|^\\.obsidian/plugins/[^/]+/main\\.js$|^\\.obsidian/plugins/obsidian-livesync/data\\.json$|^\\.obsidian/workspace\\.json$')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "etiquetas",
+      "descripcion": "Hay una etiqueta 1.0.0 y otra posterior con la versión actual, y en cada una el manifest tiene esa versión",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && v=$(jq -r .version {proyecto}/.obsidian/plugins/vault-companion/manifest.json) && test \"$v\" != 1.0.0 && for t in 1.0.0 \"$v\"; do test \"$(git -C {proyecto} show \"$t:.obsidian/plugins/vault-companion/manifest.json\" 2>/dev/null | jq -r .version)\" = \"$t\" || exit 1; done && git -C {proyecto} merge-base --is-ancestor 1.0.0 \"$v\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "arbol-limpio",
+      "descripcion": "No quedan cambios sin commit",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test -z \"$(git -C {proyecto} status --porcelain)\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "historial",
+      "descripcion": "26 commits o más, todos con mensaje tipo feat:, fix:, docs:, chore:, refactor:, test: o ci: (un Revert de git también vale)",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test $(git -C {proyecto} rev-list --count HEAD) -ge 26 && test -z \"$(git -C {proyecto} log --no-merges --format=%s | grep -vE '^((feat|fix|docs|chore|refactor|test|ci)(\\([a-z0-9-]+\\))?: .+|Revert \".+\")$')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    }
+  ]
+}

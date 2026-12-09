@@ -1,0 +1,9 @@
+/* Las notas con cssclasses: ficha se leen como una ficha: más estrechas y con el título subrayado. */
+.ficha {
+  --file-line-width: 640px;
+}
+
+.ficha h1 {
+  border-bottom: 2px solid var(--interactive-accent);
+  padding-bottom: 0.2em;
+}

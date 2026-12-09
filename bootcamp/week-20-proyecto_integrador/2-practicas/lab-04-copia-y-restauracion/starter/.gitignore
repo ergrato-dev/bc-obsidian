@@ -1,0 +1,9 @@
+# Estado de las ventanas de Obsidian: cambia cada vez que mueves un panel.
+.obsidian/workspace.json
+# Papelera local de Obsidian.
+.trash/
+# Código de los community plugins: se reinstala con scripts/instalar-plugin.sh.
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/styles.css
+# Claves: nunca a git.
+.env

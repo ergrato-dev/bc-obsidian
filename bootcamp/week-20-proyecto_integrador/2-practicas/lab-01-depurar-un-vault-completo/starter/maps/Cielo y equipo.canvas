@@ -1,0 +1,65 @@
+{
+	"nodes": [
+		{
+			"id": "luna",
+			"type": "file",
+			"file": "domain/Luna.md",
+			"x": 0,
+			"y": 0,
+			"width": 300,
+			"height": 160
+		},
+		{
+			"id": "jupiter",
+			"type": "file",
+			"file": "domain/Júpiter.md",
+			"x": 0,
+			"y": 220,
+			"width": 300,
+			"height": 160
+		},
+		{
+			"id": "binoculares",
+			"type": "file",
+			"file": "domain/Binoculares 10x50.md",
+			"x": 420,
+			"y": 0,
+			"width": 300,
+			"height": 160
+		},
+		{
+			"id": "telescopio",
+			"type": "file",
+			"file": "domain/Telescopio.md",
+			"x": 420,
+			"y": 220,
+			"width": 300,
+			"height": 160
+		},
+		{
+			"id": "nota",
+			"type": "text",
+			"text": "Cada flecha: con qué instrumento se ve bien cada objeto.",
+			"x": 0,
+			"y": -120,
+			"width": 720,
+			"height": 80
+		}
+	],
+	"edges": [
+		{
+			"id": "e1",
+			"fromNode": "binoculares",
+			"fromSide": "left",
+			"toNode": "luna",
+			"toSide": "right"
+		},
+		{
+			"id": "e2",
+			"fromNode": "telescopio",
+			"fromSide": "left",
+			"toNode": "jupiter",
+			"toSide": "right"
+		}
+	]
+}

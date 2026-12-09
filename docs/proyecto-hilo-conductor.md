@@ -52,10 +52,11 @@ knowledge-vault/
 ├── views/                # vistas reutilizables de DataviewJS (semana 10)
 ├── attachments/          # imágenes y PDF
 ├── publish/              # configuración y lockfile de Quartz (semana 14)
-├── .github/workflows/    # flujo de publicación en GitHub Pages (semana 14)
+├── .github/workflows/    # flujos de publicación (semana 14) y del plugin (semana 19)
+├── .github/README.md     # portada del repositorio: qué es y cómo reconstruirlo (semana 20)
 ├── AGENTS.md             # reglas del vault para agentes de IA (semana 15)
 ├── api/                  # indexador en PostgreSQL y API FastAPI (semana 15); excluida en Obsidian y Quartz
-└── .obsidian/plugins/vault-companion/   # plugin propio (semanas 16-19): src/, package.json, lockfile
+└── .obsidian/plugins/vault-companion/   # plugin propio (semanas 16-20): src/, tests, lockfile, CHANGELOG
 ```
 
 Los nombres de carpetas, properties y archivos técnicos del vault están en inglés; el contenido de las notas, en español.

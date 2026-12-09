@@ -24,6 +24,6 @@
 
 | Anterior | Siguiente |
 |---|---|
-| ← [Recursos — web](../4-recursos/webgrafia/README.md) | — |
+| ← [Recursos — web](../4-recursos/webgrafia/README.md) | [Semana 20 — Proyecto integrador](../../week-20-proyecto_integrador/README.md) → |
 
 [↑ Semana 19](../README.md)

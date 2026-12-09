@@ -1,0 +1,14 @@
+filters:
+  and:
+	- file.inFolder("domain")
+views:
+  - type: table
+    name: Por estado
+    order:
+      - file.name
+      - type
+      - status
+      - created
+    sort:
+      - property: status
+        direction: ASC

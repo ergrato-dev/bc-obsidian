@@ -75,6 +75,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 18 — Editor, CodeMirror 6 y post processors](../week-18-editor_codemirror_y_postprocessors/README.md) | **Semana 19 — Calidad y release de plugins** | Semana 20 — Proyecto integrador |
+| [← Semana 18 — Editor, CodeMirror 6 y post processors](../week-18-editor_codemirror_y_postprocessors/README.md) | **Semana 19 — Calidad y release de plugins** | [Semana 20 — Proyecto integrador →](../week-20-proyecto_integrador/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)

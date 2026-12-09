@@ -63,7 +63,7 @@ sin publicar no llevan enlace.
 
 | Semana | Tema | Estado |
 |:--:|---|:--:|
-| 20 | Proyecto integrador | ⏳ |
+| [20](week-20-proyecto_integrador/README.md) | [Proyecto integrador](week-20-proyecto_integrador/README.md) | ✅ |
 
 ---
 
