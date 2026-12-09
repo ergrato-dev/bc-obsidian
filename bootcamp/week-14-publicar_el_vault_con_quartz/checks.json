@@ -89,7 +89,7 @@
     {
       "id": "sin-fugas-de-notas",
       "descripcion": "Ninguna nota sin publish: true aparece en el sitio",
-      "cmd": "d=$({raiz}/scripts/quartz.sh cached {proyecto}) && jq -r '.[].filePath' \"$d/static/contentIndex.json\" | sort -u > /tmp/sitio-notas.$$ && vaultcheck publish-state {proyecto} | awk -F'\\t' '$2 == \"false\" { print $1 }' | sort -u | comm -12 - /tmp/sitio-notas.$$ | tee /tmp/fugas.$$ | grep -q . ; r=$?; rm -f /tmp/sitio-notas.$$ /tmp/fugas.$$; test $r -ne 0",
+      "cmd": "d=$({raiz}/scripts/quartz.sh cached {proyecto}) && ! vaultcheck publish-state {proyecto} | awk -F'\\t' '$2 == \"false\" { print $1 }' | sort -u | comm -12 - <(jq -r '.[].filePath' \"$d/static/contentIndex.json\" | sort -u) | grep -q .",
       "assert": "exit0",
       "pista": "3-proyecto/README.md, Paso a paso, paso 3"
     },
@@ -187,7 +187,7 @@
     {
       "id": "historial",
       "descripcion": "Todos los commits tienen mensaje tipo feat:, fix:, docs:, chore: o refactor: (un Revert de git también vale)",
-      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test $(git -C {proyecto} rev-list --count HEAD) -ge 6 && test -z \"$(git -C {proyecto} log --no-merges --format=%s | grep -vE '^((feat|fix|docs|chore|refactor)(\\\\([a-z0-9-]+\\\\))?: .+|Revert \\\".+\\\")$')\"",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test $(git -C {proyecto} rev-list --count HEAD) -ge 6 && test -z \"$(git -C {proyecto} log --no-merges --format=%s | grep -vE '^((feat|fix|docs|chore|refactor)(\\([a-z0-9-]+\\))?: .+|Revert \".+\")$')\"",
       "assert": "exit0",
       "pista": "3-proyecto/README.md, Paso a paso, paso 6"
     }
