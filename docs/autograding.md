@@ -83,6 +83,11 @@ Desde la semana 17, el harness añade:
 - Eventos: `on` de `vault`, `metadataCache` y `workspace` devuelve una referencia; `info` lista `events` (`source`, `name`, `registered`: si pasó por `registerEvent`).
 - Vistas: `info` lista los tipos de `registerView` en `views`; `run` añade `leaves` (`type`, `side`, `revealed`) si el plugin abrió hojas, y `--repeat N` ejecuta el comando N veces. `view TIPO` abre la vista en una hoja de la barra derecha y devuelve `type`, `display`, `icon` y `lines` (el texto visible en orden, `[{tag, text}]`); `--switch RUTA` activa otra nota y lanza `file-open` y `active-leaf-change` (`afterSwitch`), y `--frontmatter JSON` mezcla ese JSON en el frontmatter de la nota activa y lanza `changed` (`afterChange`). Un `innerHTML` asignado sale en `innerHTML`.
 
+Desde la semana 19:
+
+- Los checks `mutante-*` copian `src/` y `package.json` del plugin compilado a una carpeta temporal, renombran `src/logic.ts` a `logic.orig.ts` y ponen en su lugar un archivo de `3-proyecto/mutantes/`, que reexporta el original y cambia una sola función por una versión con un error. Pasan si `node --test` **falla** (y si antes pasa con el código del estudiante). Los mutantes son públicos: el estudiante los ejecuta con el bucle del paso 3 del proyecto.
+- `vaultcheck yaml` lee `on:` de un flujo de GitHub Actions como el booleano *true*: en jq, `.true` (o `.on // .true`).
+
 ## Reglas para escribir checks
 
 1. **El `checks.json` se escribe antes que el contenido** de la semana: define qué produce el proyecto.

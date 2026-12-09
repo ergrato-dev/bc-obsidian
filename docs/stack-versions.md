@@ -32,6 +32,10 @@ Versiones fijadas para todo el bootcamp. Cada una tiene **7 días o más** desde
 | @codemirror/state | **6.7.6** (2026-09-22) | `devDependencies` del plugin, semana 18 | Es la última publicada: excepción a la regla, porque `obsidian` 1.14.4 la declara como peer dependency exacta y ya estaba en el lockfile desde la semana 16. Solo tipos: en ejecución, Obsidian pone su copia |
 | @codemirror/view | **6.43.13** (2026-09-22) | Ídem | La última es 6.44.2. Misma versión exacta que pide `obsidian` 1.14.4 |
 | TypeScript | **5.9.3** (2025-09-30) | Ídem, y lab 01 de la semana 16 | La última es 7.0.2. No se usa la 6.x: con `esModuleInterop` siempre activo, `moment()` de `obsidian.d.ts` deja de ser invocable (`TS2349`) |
+| ESLint | **10.15.0** (2026-11-13) | `devDependencies` del plugin, semana 19 | La última es 10.16.0. `pnpm` avisa de peers sin cumplir: tres paquetes que trae `eslint-plugin-obsidianmd` aún no declaran ESLint 10; el lint funciona (lo documenta el propio plugin). La 9.39.5 está marcada como obsoleta |
+| eslint-plugin-obsidianmd | **0.5.1** (2026-11-06) | Ídem | La última es 0.6.0. Reglas de la revisión de plugins de Obsidian; su configuración `recommended` incluye ESLint y typescript-eslint |
+| typescript-eslint | **8.73.0** (2026-11-16) | Ídem | La última es 8.75.0 |
+| @types/node | **24.19.2** (2026-10-09) | Ídem (tipos de `node:test` y `node:assert`) | Rama 24, la de Node del laboratorio; la última de esa rama es 24.19.4 y la última en general, 26.6.11 |
 | esbuild | **0.28.1** (2026-06-11) | Ídem | La última es 0.28.2. Su script de instalación se ignora con `allowBuilds: esbuild: false` en `pnpm-workspace.yaml` |
 | PostgreSQL | 16 (Ubuntu 24.04, paquete `postgresql-16`) | Laboratorio: `scripts/postgres.sh` y servicio `db` (perfil `api`), semana 15 | Como jq y git, sigue las actualizaciones de seguridad de Ubuntu 24.04 |
 | FastAPI | **0.165.0** | `api/pyproject.toml` del proyecto, semana 15 | La última es 0.165.2 |

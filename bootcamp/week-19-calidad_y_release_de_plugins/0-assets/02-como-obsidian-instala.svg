@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img">
+  <title>Cómo instala Obsidian una versión: el directorio apunta al repositorio; Obsidian lee manifest.json de la rama principal, consulta versions.json si la app es más antigua que minAppVersion y descarga main.js y manifest.json de la release de GitHub cuya etiqueta es igual a version</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f78166"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <rect width="960" height="500" fill="#0d1117"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Cómo encuentra Obsidian la versión que instala</text>
+  <rect x="30" y="80" width="220" height="90" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="50" y="112" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">Obsidian</text>
+  <text x="50" y="136" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">Community plugins</text>
+  <text x="50" y="156" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">→ Install / Update</text>
+  <rect x="330" y="80" width="280" height="90" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="350" y="112" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc">Directorio de la comunidad</text>
+  <text x="350" y="136" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">id → repositorio de GitHub</text>
+  <text x="350" y="156" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">vault-companion → tu-cuenta/…</text>
+  <line x1="254" y1="125" x2="326" y2="125" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="30" y="220" width="580" height="250" rx="10" fill="none" stroke="#30363d" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="50" y="246" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#8b949e">Repositorio de GitHub del plugin</text>
+  <rect x="60" y="264" width="250" height="86" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="80" y="292" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#f0f6fc">manifest.json</text>
+  <text x="80" y="314" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">rama principal</text>
+  <text x="80" y="334" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">"version": "1.0.0"</text>
+  <rect x="340" y="264" width="250" height="86" rx="10" fill="#161b22" stroke="#e3b341" stroke-width="2"/>
+  <text x="360" y="292" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#f0f6fc">versions.json</text>
+  <text x="360" y="314" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">solo si tu app es antigua</text>
+  <text x="360" y="334" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">"1.0.0": "1.15.0"</text>
+  <rect x="60" y="370" width="530" height="82" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="80" y="398" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#f0f6fc">Release con etiqueta 1.0.0 (igual a version, sin v)</text>
+  <text x="80" y="424" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8b949e">main.js · manifest.json · styles.css (opcional)</text>
+  <line x1="470" y1="174" x2="290" y2="260" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="310" y1="307" x2="336" y2="307" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="185" y1="354" x2="185" y2="366" stroke="#3fb950" stroke-width="2" marker-end="url(#g)"/>
+  <text x="640" y="272" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">1. Lee version del manifest</text>
+  <text x="640" y="300" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">2. Si la app &lt; minAppVersion,</text>
+  <text x="660" y="322" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">busca en versions.json</text>
+  <text x="640" y="350" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">3. Descarga la release</text>
+  <text x="660" y="372" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#f0f6fc">cuya etiqueta es esa versión</text>
+  <text x="640" y="420" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f85149">Etiqueta ≠ version: no hay</text>
+  <text x="640" y="442" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f85149">archivos que descargar</text>
+</svg>

@@ -1,0 +1,181 @@
+{
+  "semana": "19",
+  "titulo": "Calidad y release de plugins",
+  "checks": [
+    {
+      "id": "domain-notas",
+      "descripcion": "domain/ tiene al menos 21 notas con type, status y created",
+      "cmd": "test $(vaultcheck notes {proyecto} --folder domain) -ge 21 && vaultcheck require-props {proyecto} --folder domain --keys type,status,created",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "sin-enlaces-rotos-vault",
+      "descripcion": "Ningún enlace interno roto en el vault, tampoco a encabezados ni bloques",
+      "cmd": "test $(vaultcheck notes {proyecto}) -ge 21 && vaultcheck broken-links {proyecto} --strict",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "plugin-semanas-16-18",
+      "descripcion": "El plugin sigue activado, con los comandos, la vista, la extensión del editor y el bloque companion-list de las semanas 16 a 18",
+      "cmd": "jq -e 'index(\"vault-companion\")' {proyecto}/.obsidian/community-plugins.json >/dev/null && p=$({raiz}/scripts/plugin.sh cached {proyecto}) && node {raiz}/scripts/plugin-harness.cjs \"$p\" {proyecto} info | jq -e '[.commands[].id] as $ids | ([\"new-inbox-note\", \"insert-date\", \"copy-obsidian-uri\", \"open-panel\", \"advance-status\", \"link-selection\"] | all(. as $x | $ids | index($x))) and (.views | index(\"vault-companion-panel\")) and (.editorExtensions | index(\"StateField\")) and (.codeBlocks | index(\"companion-list\"))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 0"
+    },
+    {
+      "id": "dependencias-calidad",
+      "descripcion": "eslint 10.15.0, eslint-plugin-obsidianmd 0.5.1, typescript-eslint 8.73.0 y @types/node 24.19.2 en devDependencies, con versión exacta y en el lockfile",
+      "cmd": "jq -e '.devDependencies | .eslint == \"10.15.0\" and .[\"eslint-plugin-obsidianmd\"] == \"0.5.1\" and .[\"typescript-eslint\"] == \"8.73.0\" and .[\"@types/node\"] == \"24.19.2\"' {proyecto}/.obsidian/plugins/vault-companion/package.json >/dev/null && grep -q \"eslint-plugin-obsidianmd@0.5.1\" {proyecto}/.obsidian/plugins/vault-companion/pnpm-lock.yaml",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "compila",
+      "descripcion": "pnpm install --frozen-lockfile y pnpm build terminan sin errores en una copia limpia, con strict",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && cd \"$p\" && pnpm exec tsc --showConfig | jq -e '.compilerOptions.strict == true'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 1"
+    },
+    {
+      "id": "logica-separada",
+      "descripcion": "src/logic.ts exporta nextStatus, linkableSelection, parseFilters, matchesFilter y findWikilinks sin importar obsidian ni CodeMirror",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && ! grep -qE \"from ['\\\"](obsidian|@codemirror/)\" \"$p/src/logic.ts\" && node --input-type=module -e \"const m = await import(process.argv[1]); const want = ['nextStatus', 'linkableSelection', 'parseFilters', 'matchesFilter', 'findWikilinks']; process.exit(want.every((f) => typeof m[f] === 'function') ? 0 : 1)\" \"$p/src/logic.ts\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "logica-en-uso",
+      "descripcion": "main.ts, editor.ts y codeblock.ts usan src/logic.ts en vez de repetir la lógica",
+      "cmd": "cd {proyecto}/.obsidian/plugins/vault-companion/src && grep -qE \"from ['\\\"]\\./logic\\.ts['\\\"]\" main.ts && grep -qE \"from ['\\\"]\\./logic\\.ts['\\\"]\" editor.ts && grep -qE \"from ['\\\"]\\./logic\\.ts['\\\"]\" codeblock.ts && ! grep -qE 'NEXT_STATUS|matchAll' main.ts editor.ts codeblock.ts",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "comportamiento-intacto",
+      "descripcion": "Tras separar la lógica, link-selection, las marcas vc-unresolved y companion-list (filtro y Invalid line) se comportan igual que en la semana 18",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && t=$(mktemp -d) && tar -C {proyecto} --exclude=./.git --exclude=./.obsidian -cf - . | tar -C \"$t\" -xf - && printf 'Telescopio grande\\nVer [[Nota que no existe 19]] y [[#Arriba]].\\n' > \"$t/Prueba.md\" && H=\"node {raiz}/scripts/plugin-harness.cjs $p $t\" && $H run link-selection --file Prueba.md --select 0:0-0:10 | jq -e '.editor.lines[0] == \"[[Telescopio]] grande\"' >/dev/null && $H editor --file Prueba.md | jq -e '[.decorations[] | select(.class == \"vc-unresolved\") | .text] == [\"[[Nota que no existe 19]]\"]' >/dev/null && $H render --lang companion-list --source $'status: draft\\nesto no' | jq -e '.blocks[0].lines == [{\"tag\": \"p\", \"text\": \"Invalid line: esto no\"}]' >/dev/null && want=$(vaultcheck cache \"$t\" | jq -c '[.files | to_entries[] | select((.key | startswith(\"domain/\")) and .value.frontmatter.status == \"draft\") | .key] | sort') && $H render --lang companion-list --source $'folder: domain\\nstatus: draft' | jq -e --argjson want \"$want\" '(.blocks[0].links | map(.dataHref) | sort) == $want'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 2"
+    },
+    {
+      "id": "tests-pasan",
+      "descripcion": "pnpm test (node --test) ejecuta 10 tests o más y todos pasan",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && jq -e '.scripts.test == \"node --test\"' \"$p/package.json\" >/dev/null && cd \"$p\" && out=$(node --test --test-reporter=tap 2>&1) && echo \"$out\" | awk '/^# pass /{p=$3} /^# fail /{f=$3} END{exit !(p >= 10 && f == 0)}'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "mutante-status-done",
+      "descripcion": "Tus tests fallan si nextStatus tiene un error: done avanza a done (3-proyecto/mutantes/01-status-done.ts)",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && m=$(mktemp -d) && cp -r \"$p/src\" \"$p/package.json\" \"$m/\" && ln -s \"$p/node_modules\" \"$m/node_modules\" && (cd \"$p\" && node --test >/dev/null 2>&1) && mv \"$m/src/logic.ts\" \"$m/src/logic.orig.ts\" && cp {raiz}/bootcamp/week-19-calidad_y_release_de_plugins/3-proyecto/mutantes/01-status-done.ts \"$m/src/logic.ts\" && ! (cd \"$m\" && node --test >/dev/null 2>&1)",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "mutante-seleccion-varias-lineas",
+      "descripcion": "Tus tests fallan si linkableSelection tiene un error: acepta varias líneas (3-proyecto/mutantes/02-seleccion-varias-lineas.ts)",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && m=$(mktemp -d) && cp -r \"$p/src\" \"$p/package.json\" \"$m/\" && ln -s \"$p/node_modules\" \"$m/node_modules\" && (cd \"$p\" && node --test >/dev/null 2>&1) && mv \"$m/src/logic.ts\" \"$m/src/logic.orig.ts\" && cp {raiz}/bootcamp/week-19-calidad_y_release_de_plugins/3-proyecto/mutantes/02-seleccion-varias-lineas.ts \"$m/src/logic.ts\" && ! (cd \"$m\" && node --test >/dev/null 2>&1)",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "mutante-filtro-sin-error",
+      "descripcion": "Tus tests fallan si parseFilters tiene un error: no lanza Invalid line (3-proyecto/mutantes/03-filtro-sin-error.ts)",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && m=$(mktemp -d) && cp -r \"$p/src\" \"$p/package.json\" \"$m/\" && ln -s \"$p/node_modules\" \"$m/node_modules\" && (cd \"$p\" && node --test >/dev/null 2>&1) && mv \"$m/src/logic.ts\" \"$m/src/logic.orig.ts\" && cp {raiz}/bootcamp/week-19-calidad_y_release_de_plugins/3-proyecto/mutantes/03-filtro-sin-error.ts \"$m/src/logic.ts\" && ! (cd \"$m\" && node --test >/dev/null 2>&1)",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "mutante-carpeta-por-prefijo",
+      "descripcion": "Tus tests fallan si matchesFilter tiene un error: folder: domain deja pasar domain-old/ (3-proyecto/mutantes/04-carpeta-por-prefijo.ts)",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && m=$(mktemp -d) && cp -r \"$p/src\" \"$p/package.json\" \"$m/\" && ln -s \"$p/node_modules\" \"$m/node_modules\" && (cd \"$p\" && node --test >/dev/null 2>&1) && mv \"$m/src/logic.ts\" \"$m/src/logic.orig.ts\" && cp {raiz}/bootcamp/week-19-calidad_y_release_de_plugins/3-proyecto/mutantes/04-carpeta-por-prefijo.ts \"$m/src/logic.ts\" && ! (cd \"$m\" && node --test >/dev/null 2>&1)",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "mutante-listas-ignoradas",
+      "descripcion": "Tus tests fallan si matchesFilter tiene un error: una property lista nunca casa (3-proyecto/mutantes/05-listas-ignoradas.ts)",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && m=$(mktemp -d) && cp -r \"$p/src\" \"$p/package.json\" \"$m/\" && ln -s \"$p/node_modules\" \"$m/node_modules\" && (cd \"$p\" && node --test >/dev/null 2>&1) && mv \"$m/src/logic.ts\" \"$m/src/logic.orig.ts\" && cp {raiz}/bootcamp/week-19-calidad_y_release_de_plugins/3-proyecto/mutantes/05-listas-ignoradas.ts \"$m/src/logic.ts\" && ! (cd \"$m\" && node --test >/dev/null 2>&1)",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "mutante-destino-con-alias",
+      "descripcion": "Tus tests fallan si findWikilinks tiene un error: el destino incluye el alias (3-proyecto/mutantes/06-destino-con-alias.ts)",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && m=$(mktemp -d) && cp -r \"$p/src\" \"$p/package.json\" \"$m/\" && ln -s \"$p/node_modules\" \"$m/node_modules\" && (cd \"$p\" && node --test >/dev/null 2>&1) && mv \"$m/src/logic.ts\" \"$m/src/logic.orig.ts\" && cp {raiz}/bootcamp/week-19-calidad_y_release_de_plugins/3-proyecto/mutantes/06-destino-con-alias.ts \"$m/src/logic.ts\" && ! (cd \"$m\" && node --test >/dev/null 2>&1)",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 3"
+    },
+    {
+      "id": "lint-sin-errores",
+      "descripcion": "pnpm lint ejecuta eslint . con la configuración recomendada de eslint-plugin-obsidianmd y no da errores",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && jq -e '.scripts.lint == \"eslint .\"' \"$p/package.json\" >/dev/null && grep -q 'obsidianmd.configs.recommended' \"$p/eslint.config.mjs\" && cd \"$p\" && pnpm exec eslint . -f json | jq -e '[.[].messages[] | select(.severity == 2)] == []'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 4"
+    },
+    {
+      "id": "manifest-y-licencia",
+      "descripcion": "manifest.json y LICENSE pasan validate-manifest y validate-license sin avisos, y el plugin tiene README.md",
+      "cmd": "p=$({raiz}/scripts/plugin.sh cached {proyecto}) && test -s \"$p/README.md\" && test -s \"$p/LICENSE\" && cd \"$p\" && pnpm exec eslint manifest.json LICENSE -f json | jq -e '[.[].messages[]] == []'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "versiones-coinciden",
+      "descripcion": "package.json y manifest.json tienen la misma versión x.y.z (1.0.0 o mayor) y versions.json la asocia al minAppVersion",
+      "cmd": "cd {proyecto}/.obsidian/plugins/vault-companion && v=$(jq -r .version manifest.json) && [[ \"$v\" =~ ^[1-9][0-9]*\\.[0-9]+\\.[0-9]+$ ]] && test \"$(jq -r .version package.json)\" = \"$v\" && jq -e --arg v \"$v\" --slurpfile m manifest.json '.[$v] == $m[0].minAppVersion' versions.json",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 5"
+    },
+    {
+      "id": "workflow-ci",
+      "descripcion": ".github/workflows/plugin.yml corre en push, etiquetas y pull requests, y ejecuta install --frozen-lockfile, lint, test y build en la carpeta del plugin",
+      "cmd": "vaultcheck yaml {proyecto}/.github/workflows/plugin.yml | jq -e '(.on // .true) as $on | ($on.push.tags | length > 0) and ($on | has(\"pull_request\")) and .defaults.run[\"working-directory\"] == \".obsidian/plugins/vault-companion\" and ([.jobs[] | select(has(\"if\") | not) | [.steps[].run // empty] | join(\"\\n\")] | any(test(\"pnpm install --frozen-lockfile\") and test(\"pnpm lint\") and test(\"pnpm test\") and test(\"pnpm build\")))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "workflow-release",
+      "descripcion": "Un job release, solo con etiquetas y tras el job de comprobación, crea la release con main.js y manifest.json; solo él puede escribir",
+      "cmd": "vaultcheck yaml {proyecto}/.github/workflows/plugin.yml | jq -e '.permissions.contents == \"read\" and ([.jobs[] | select((.[\"if\"] // \"\") | test(\"refs/tags/\"))] | length == 1 and (.[0] | (.needs | length > 0) and .permissions.contents == \"write\" and ([.steps[].run // empty] | join(\"\\n\") | test(\"gh release create\") and test(\"main\\\\.js\") and test(\"manifest\\\\.json\"))))'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "workflow-fijado",
+      "descripcion": "Las acciones, Node y pnpm del flujo van con versión exacta, sin latest, @main ni npm",
+      "cmd": "vaultcheck yaml {proyecto}/.github/workflows/plugin.yml | jq -e '[.jobs[].steps[]?.uses // empty] | length > 0 and all(test(\"@v[0-9]+\\\\.[0-9]+\\\\.[0-9]+$\"))' >/dev/null && grep -q '24.22.3' {proyecto}/.github/workflows/plugin.yml && grep -q '11.28.12' {proyecto}/.github/workflows/plugin.yml && ! grep -qiE 'latest|@main|@master' {proyecto}/.github/workflows/plugin.yml && ! grep -qE '(^|[^a-z])(npm|npx) ' {proyecto}/.github/workflows/plugin.yml",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 6"
+    },
+    {
+      "id": "plugin-en-git",
+      "descripcion": "logic.ts, logic.test.ts, eslint.config.mjs, versions.json, LICENSE, README.md y el flujo están en git, sin node_modules ni main.js",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && git -C {proyecto} ls-files --error-unmatch .obsidian/plugins/vault-companion/src/logic.ts .obsidian/plugins/vault-companion/src/logic.test.ts .obsidian/plugins/vault-companion/eslint.config.mjs .obsidian/plugins/vault-companion/versions.json .obsidian/plugins/vault-companion/LICENSE .obsidian/plugins/vault-companion/README.md .github/workflows/plugin.yml >/dev/null && test -z \"$(git -C {proyecto} ls-files | grep -E '(^|/)node_modules/|^\\.obsidian/plugins/vault-companion/main\\.js$')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "etiqueta-release",
+      "descripcion": "Hay una etiqueta git igual a la versión del manifest (sin v), y en ese commit el manifest tiene esa versión",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && v=$(jq -r .version {proyecto}/.obsidian/plugins/vault-companion/manifest.json) && git -C {proyecto} rev-parse -q --verify \"refs/tags/$v\" >/dev/null && git -C {proyecto} show \"$v:.obsidian/plugins/vault-companion/manifest.json\" | jq -e --arg v \"$v\" '.version == $v'",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "arbol-limpio",
+      "descripcion": "No quedan cambios sin commit",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test -z \"$(git -C {proyecto} status --porcelain)\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    },
+    {
+      "id": "historial",
+      "descripcion": "21 commits o más, todos con mensaje tipo feat:, fix:, docs:, chore:, refactor:, test: o ci: (un Revert de git también vale)",
+      "cmd": "test \"$(git -C {proyecto} rev-parse --show-toplevel 2>/dev/null)\" = \"$(cd {proyecto} && pwd -P)\" && test $(git -C {proyecto} rev-list --count HEAD) -ge 21 && test -z \"$(git -C {proyecto} log --no-merges --format=%s | grep -vE '^((feat|fix|docs|chore|refactor|test|ci)(\\([a-z0-9-]+\\))?: .+|Revert \\\".+\\\")$')\"",
+      "assert": "exit0",
+      "pista": "3-proyecto/README.md, Paso a paso, paso 7"
+    }
+  ]
+}

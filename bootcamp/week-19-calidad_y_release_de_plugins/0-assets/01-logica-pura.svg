@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img">
+  <title>El plugin en dos capas: main.ts, editor.ts y codeblock.ts hablan con la API de Obsidian y con CodeMirror y llaman a logic.ts; logic.ts solo recibe y devuelve datos, y node --test la prueba con logic.test.ts fuera de Obsidian</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f78166"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <rect width="960" height="470" fill="#0d1117"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0f6fc">Dos capas: conexión con Obsidian y lógica pura</text>
+  <rect x="30" y="70" width="900" height="150" rx="10" fill="none" stroke="#30363d" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="50" y="96" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#8b949e">Solo corre dentro de Obsidian</text>
+  <rect x="60" y="112" width="260" height="90" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="80" y="142" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#f0f6fc">main.ts</text>
+  <text x="80" y="166" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">comandos · ajustes · panel</text>
+  <text x="80" y="186" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">this.app · Notice</text>
+  <rect x="350" y="112" width="260" height="90" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="370" y="142" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#f0f6fc">editor.ts</text>
+  <text x="370" y="166" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">StateField · decoraciones</text>
+  <text x="370" y="186" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">@codemirror/*</text>
+  <rect x="640" y="112" width="260" height="90" rx="10" fill="#161b22" stroke="#a882ff" stroke-width="2"/>
+  <text x="660" y="142" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#f0f6fc">codeblock.ts</text>
+  <text x="660" y="166" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">bloque companion-list</text>
+  <text x="660" y="186" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">createEl · metadataCache</text>
+  <line x1="190" y1="204" x2="330" y2="286" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="480" y1="204" x2="480" y2="284" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="770" y1="204" x2="630" y2="286" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+  <text x="500" y="250" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#58a6ff">llaman con datos</text>
+  <rect x="330" y="288" width="300" height="110" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="350" y="318" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#f0f6fc">logic.ts</text>
+  <text x="350" y="342" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">nextStatus · parseFilters</text>
+  <text x="350" y="362" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">matchesFilter · findWikilinks</text>
+  <text x="350" y="384" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3fb950">sin imports de obsidian</text>
+  <rect x="680" y="300" width="250" height="86" rx="10" fill="#161b22" stroke="#f78166" stroke-width="2"/>
+  <text x="700" y="330" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#f0f6fc">logic.test.ts</text>
+  <text x="700" y="354" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f78166">node --test</text>
+  <text x="700" y="374" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#8b949e">en Node, sin Obsidian</text>
+  <line x1="676" y1="343" x2="634" y2="343" stroke="#f78166" stroke-width="2" marker-end="url(#o)"/>
+  <text x="60" y="330" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#8b949e">La conexión casi no decide;</text>
+  <text x="60" y="352" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#8b949e">la lógica tiene las ramas.</text>
+  <text x="60" y="374" text-anchor="start" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc">Eso es lo que se prueba.</text>
+  <text x="480" y="440" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#e3b341">Si un test importa obsidian, Node no encuentra código que ejecutar: el paquete solo trae tipos</text>
+</svg>

@@ -74,6 +74,6 @@ Detalle de cada check y de la evaluación: [rubrica-evaluacion.md](rubrica-evalu
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [← Semana 17 — Vault API, MetadataCache y vistas](../week-17-vault_api_metadatacache_y_vistas/README.md) | **Semana 18 — Editor, CodeMirror 6 y post processors** | Semana 19 — Calidad y release de plugins |
+| [← Semana 17 — Vault API, MetadataCache y vistas](../week-17-vault_api_metadatacache_y_vistas/README.md) | **Semana 18 — Editor, CodeMirror 6 y post processors** | [Semana 19 — Calidad y release de plugins →](../week-19-calidad_y_release_de_plugins/README.md) |
 
 [← Volver al índice del bootcamp](../README.md)
