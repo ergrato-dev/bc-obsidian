@@ -27,4 +27,8 @@ jobs:
       # Las soluciones viven en el repo privado del instructor: aqui solo se
       # prueba el checker que usan todos los checks.json.
       - name: Prueba de vaultcheck
-        run: docker compose run --rm -T lab bash -c 'cd scripts/vaultcheck && uv run --frozen python -m unittest'
+        # El runner no tiene el UID 1000 de alumno: uv no puede escribir en el repo montado.
+        run: >-
+          docker compose run --rm -T
+          -e UV_CACHE_DIR=/tmp/uv-cache -e UV_PROJECT_ENVIRONMENT=/opt/vaultcheck
+          lab bash -c 'cd scripts/vaultcheck && uv run --frozen python -m unittest'
