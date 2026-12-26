@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Que tu `knowledge-vault` tenga **su propio plugin**: `vault-companion`, escrito en TypeScript, compilado con versiones fijadas y guardado en el repositorio del vault. Esta semana trae tres comandos (capturar en `inbox/`, insertar la fecha, copiar la URI `obsidian://` de la nota) y una pestaña de ajustes que se guarda en `data.json`. Las semanas 17 a 19 le añaden una vista lateral, una extensión del editor, pruebas y una release.

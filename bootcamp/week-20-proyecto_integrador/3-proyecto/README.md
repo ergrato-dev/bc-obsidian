@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Cerrar el bootcamp con un vault que otra persona pueda entender, usar y reconstruir. Auditas todo lo construido en las semanas 01 a 19, haces una revisión del vault con cuatro notas nuevas, añades a `vault-companion` el bloque `companion-health` (con su lógica pura, sus tests y sus mutantes), publicas la versión `1.1.0` con su CHANGELOG y escribes el README del repositorio.

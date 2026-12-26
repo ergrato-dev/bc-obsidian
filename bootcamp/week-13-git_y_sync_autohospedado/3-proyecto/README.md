@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Que tu `knowledge-vault` tenga **historia** (git, con commits que cuentan lo que hiciste, una rama fusionada y una versión etiquetada), **una copia que se puede restaurar** (un remoto del que clonas un vault completo) y **sincronización entre dispositivos** (Self-hosted LiveSync contra tu CouchDB, cifrada de extremo a extremo), sin que la contraseña llegue nunca a un commit.

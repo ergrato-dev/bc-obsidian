@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Que `vault-companion` llegue a donde escribes. Un comando que convierte la selección en un enlace, una extensión de CodeMirror que subraya mientras escribes los enlaces que no llevan a ninguna nota, y un bloque de código, ````companion-list`, que convierte unas líneas `clave: valor` en una lista de notas que se mantiene sola.

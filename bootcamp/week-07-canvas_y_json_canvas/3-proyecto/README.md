@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Añadir a tu `knowledge-vault` un canvas en `maps/` que muestre las notas principales de tu dominio en grupos, unidas por conexiones con etiqueta, con título y leyenda, enlazado desde Home y sin una sola referencia rota.

@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Dar a cada nota de `knowledge-vault` datos que Obsidian pueda consultar: properties tipadas con valores cerrados, tags jerárquicos con un vocabulario propio de tu dominio, una relación guardada en una property y un panel en `Home` con búsquedas embebidas.

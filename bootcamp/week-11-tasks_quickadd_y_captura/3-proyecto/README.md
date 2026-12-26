@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Dar a tu `knowledge-vault` un flujo de captura: tareas reales de tu dominio con fechas, consultables desde una página de `maps/`, y choices de QuickAdd que capturan una idea, una tarea y una nota nueva sin que decidas dónde va cada una.

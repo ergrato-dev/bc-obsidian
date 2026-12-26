@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Convertir las notas de `knowledge-vault` en una red: ocho notas del dominio enlazadas entre sí dentro de las frases, `Home` como punto de entrada, enlaces finos a encabezados y bloques, aliases para los nombres alternativos de tu dominio y ningún enlace roto.

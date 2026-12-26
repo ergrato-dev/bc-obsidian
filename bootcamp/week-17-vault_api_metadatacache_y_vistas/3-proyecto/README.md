@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Que `vault-companion` tenga su primera vista: **Note panel**, en la barra derecha, con las properties, los tags, los enlaces, los backlinks y los enlaces sin resolver de la nota que estás leyendo, siempre al día. Y un comando que hace avanzar el `status` de una nota (`draft` → `review` → `done`) sin tocar el YAML a mano.

@@ -2,6 +2,13 @@
 
 **Primer plugin en TypeScript**. Se aprueba con **mínimo 70 % en cada evidencia**, no en el promedio.
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Condición para evaluar:** la entrega incluye `USO-IA.md` completo, según la
+> [política de uso de IA](../../docs/uso-de-ia.md). Si falta, se devuelve sin nota y se puede corregir una vez. Ocultar
+> el uso de IA se trata como plagio. Declararlo no baja la nota.
+<!-- uso-ia:fin -->
+
 ## 🧠 Conocimiento (30%)
 
 Responde por escrito, con tus palabras, en un archivo `respuestas-semana-16.md` fuera del vault del proyecto. Cada pregunta vale 3 puntos: 3 si explicas el porqué con un ejemplo, 2 si la idea es correcta pero sin ejemplo, 1 si es parcial, 0 si no responde.

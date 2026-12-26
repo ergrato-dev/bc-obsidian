@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Que tu `knowledge-vault` tenga una **cara pública**: un sitio estático compilado con Quartz 5.3.1, con una configuración tuya y versionada, que publica solo las notas que decidiste (y ninguna fuga), no muestra consultas a medias ni enlaces rotos, y se despliega con un flujo de GitHub Actions de versiones fijadas. Lo compruebas todo en tu equipo, sin subir nada.

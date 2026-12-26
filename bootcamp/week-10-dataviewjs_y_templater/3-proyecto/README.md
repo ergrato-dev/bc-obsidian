@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Pasar las plantillas de tu `knowledge-vault` a Templater para que pregunten lo que no pueden adivinar y calculen el resto, conseguir que toda nota nueva de `inbox/` nazca con su plantilla, y añadir al panel de la semana 09 las preguntas que DQL no responde bien, con DataviewJS y con una vista que reutilizan varias notas.

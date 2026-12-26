@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Cerrar la fase de fundamentos con un `knowledge-vault` ordenado: inbox vacío, adjuntos en su sitio, al menos dos mapas de contenido que cubren todas las notas del dominio, y una explicación en `Home` de por qué el vault está organizado así.

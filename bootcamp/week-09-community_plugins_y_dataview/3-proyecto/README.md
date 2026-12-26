@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Instalar Dataview con versión fijada en tu `knowledge-vault` y construir un panel en `maps/` que responda con consultas DQL tres preguntas sobre tu dominio: una tabla filtrada y ordenada, un resumen agrupado y las tareas pendientes de tu diario. Sumar campos inline donde un dato pertenece a un párrafo, una consulta inline y una consulta en Home.

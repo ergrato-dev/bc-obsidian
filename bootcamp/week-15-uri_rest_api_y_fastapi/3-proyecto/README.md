@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Que tu `knowledge-vault` se pueda consultar **sin Obsidian**: un indexador que lo guarda en PostgreSQL y una API con FastAPI que lista, filtra, busca en español y devuelve, para cada nota, su enlace `obsidian://` para volver a la app. Todo vive en `api/`, dentro del repositorio del vault, con dependencias fijadas, pruebas contra una base real y fuera de lo que ven Obsidian y Quartz. Además, el vault gana un `AGENTS.md` con sus reglas para agentes de IA.

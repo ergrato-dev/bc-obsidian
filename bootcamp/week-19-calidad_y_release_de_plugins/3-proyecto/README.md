@@ -2,6 +2,12 @@
 
 ⏱ Duración estimada: 4 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Objetivo
 
 Que `vault-companion` pueda publicarse sin miedo. Separas su lógica en un archivo que se prueba fuera de Obsidian, le escribes tests que atrapan errores de verdad, le pasas el lint de la revisión de plugins, preparas la versión `1.0.0` con su licencia y su README, y escribes el flujo de GitHub Actions que comprueba cada cambio y publica la release al subir una etiqueta.
