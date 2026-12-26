@@ -56,6 +56,8 @@ build() {
   # 0 notas. Se compila una copia fuera del repo, con su .git para las fechas.
   local copia
   copia="$(mktemp -d)"
+  # copia es local: se expande ahora porque al salir del script ya no existe.
+  # shellcheck disable=SC2064
   trap "rm -rf '$copia'" EXIT
   cp -a "$vault/." "$copia/"
   local args=(build -d "$copia" -o "$sitio")
